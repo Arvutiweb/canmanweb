@@ -449,17 +449,20 @@ def main():
                             updated_json_files.add(catalog_ref)
                         else:
                             updated_auto_products = True
+                # ID=t command is always considered executed: move marker to ido regardless
+                processed = processed_ids.setdefault(
+                    ods,
+                    {
+                        "rows": {},
+                        "id_column": list(df.columns).index(c_id),
+                        "ido_column": list(df.columns).index(cols["ido"]),
+                    },
+                )
+                processed["rows"][row_index] = action
                 if updated:
-                    processed = processed_ids.setdefault(
-                        ods,
-                        {
-                            "rows": {},
-                            "id_column": list(df.columns).index(c_id),
-                            "ido_column": list(df.columns).index(cols["ido"]),
-                        },
-                    )
-                    processed["rows"][row_index] = action
                     print(f"{ods.name}: {sku} t -> tekstid/kategooriad uuendatud")
+                else:
+                    print(f"{ods.name}: {sku} t -> toimitud (muudatusi ei olnud)")
                 continue
             raw = str(row[c_images]).strip()
             parts = [x.strip() for x in raw.replace(";", ",").split(",") if x.strip()]

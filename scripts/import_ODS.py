@@ -317,9 +317,8 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
     try:
         document.save(str(ods))
     except PermissionError as error:
-        raise PermissionError(
-            f"Cannot update {ods}; close the spreadsheet in Excel/LibreOffice and retry."
-        ) from error
+        print(f"HOIATUS: ei saanud salvestada {ods}; sulge fail Excelis/LibreOfficis ja proovi uuesti.")
+        return
     print(f"{ods.name}: moved {len(processed_rows)} processed ID marker(s) to ido")
 
 
@@ -350,9 +349,8 @@ def main():
                 with ods.open("r+b"):
                     pass
             except OSError as error:
-                raise PermissionError(
-                    f"Cannot update {ods}; close the spreadsheet in Excel/LibreOffice and retry."
-                ) from error
+                print(f"HOIATUS: ei saanud avada {ods} kirjutamiseks; sulge fail Excelis/LibreOfficis.")
+                continue
         if c_id and c_images:
             image_rows = (
                 df[c_id].str.strip().str.lower().isin(["i", "n"])

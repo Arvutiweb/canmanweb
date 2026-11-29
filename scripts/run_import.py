@@ -234,7 +234,11 @@ def import_ods_data(ods_files):
     importer = SCRIPTS / "import_ODS.py"
     ods_paths = [str(ods) for ods in ods_files]
     print(f"Käivitame andmeimporti: {importer.name} {' '.join(ods_paths)}")
-    result = subprocess.run([sys.executable, str(importer), *ods_paths], cwd=ROOT, check=True)
+    try:
+        result = subprocess.run([sys.executable, str(importer), *ods_paths], cwd=ROOT, check=True)
+    except subprocess.CalledProcessError as error:
+        print(f"Andmeimporti alalaprogramm lõpetas koodiga {error.returncode}.")
+        return error.returncode
     return result.returncode
 
 

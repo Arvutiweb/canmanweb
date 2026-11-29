@@ -212,11 +212,11 @@ def apply_text_update(product, row, cols):
             changed = True
 
     # Category / Category2 -> category hierarchy fields
-    category_raw = value("Category")
+    category_raw = value("category")
     if category_raw:
         categories = [part.strip() for part in category_raw.split(">") if part.strip()]
         if categories:
-            category2 = value("Category2")
+            category2 = value("category2")
             if category2 and len(categories) > 1:
                 categories[1] = category2
             category_l1 = categories[0]

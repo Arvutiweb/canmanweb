@@ -203,7 +203,6 @@ def apply_text_update(product, row, cols):
     set_field("color", value("color"))
     set_field("shortDescription", value("product short description"))
     set_field("description", value("description"))
-
     # Specs (CPU, RAM, Disk, OS)
     specs = product.setdefault("specs", {})
     for field, column in (("CPU", "cpu"), ("RAM", "ram"), ("Disk", "disk"), ("OS", "os")):
@@ -344,7 +343,7 @@ def main():
         cols = {c.lower(): c for c in df.columns}
         c_id = cols.get("id")
         c_images = cols.get("images")
-        if c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p"]).any():
+        if c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p", "t"]).any():
             if "ido" not in cols:
                 raise ValueError(f"ODS-failis puudub ido veerg: {ods}")
             try:

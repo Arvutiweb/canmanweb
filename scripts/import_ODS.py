@@ -232,7 +232,8 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
     for data_index, action in processed_rows.items():
         row_index = data_index + 1
         if row_index >= len(rows):
-            raise ValueError(f"ODS-rida {row_index + 1} puudub failis {ods}")
+            print(f"HOIATUS: ODS-rida {row_index + 1} puudub failis {ods}, jätame vahele.")
+            continue
         row = rows[row_index]
         id_cell = get_cell_at(row, id_column, row_index + 1)
         ido_cell = get_cell_at(row, ido_column, row_index + 1)

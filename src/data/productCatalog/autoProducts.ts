@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 91 toodet
+// 17 failist, 92 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -456,10 +456,12 @@ export const autoProducts: any[] = [
     "shortDescription": "Monitor 24\" Sam SyncMaster SA450 HD reg. kõrgusega",
     "description": "Monitor 24\" Sam SyncMaster SA450 HD reg. kõrgusega",
     "images": [
-      "/images/placeholder.webp"
+      "/images/Mon_Sam_S24E450b.webp",
+      "/images/Mon_Sam_S24E450B_label.webp",
+      "/images/Mon_Sam_S24E450B_taga.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Mon_Sam_S24E450b.webp",
+    "imageUrl": "/images/Mon_Sam_S24E450b.webp",
     "rawImages": []
   },
   {
@@ -507,7 +509,7 @@ export const autoProducts: any[] = [
     "title": "Monitor 22” ViwSonic",
     "name": "Monitor 22” ViwSonic",
     "slug": "monitor-22-viwsonic-555009",
-    "brand": "",
+    "brand": "ViwSonic",
     "price": 20.0,
     "regularPrice": 20.0,
     "salePrice": 15.0,
@@ -533,10 +535,11 @@ export const autoProducts: any[] = [
     "shortDescription": "Monitor 22” ViwSonic",
     "description": "Monitor 22” ViwSonic",
     "images": [
-      "/images/placeholder.webp"
+      "/images/Mon_ViewSonic_2216w.webp",
+      "/images/Mon_ViewSonic_VA2232w.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Mon_ViewSonic_2216w.webp",
+    "imageUrl": "/images/Mon_ViewSonic_2216w.webp",
     "rawImages": []
   },
   {
@@ -3380,35 +3383,35 @@ export const autoProducts: any[] = [
     "name": "Cartrige NT-C4092",
     "slug": "cartrige-nt-c4092-635604",
     "brand": "",
-    "price": 11.0,
-    "regularPrice": 11.0,
+    "price": 12.0,
+    "regularPrice": 12.0,
     "salePrice": null,
-    "finalPrice": 11.0,
-    "stock": 1,
+    "finalPrice": 12.0,
+    "stock": 0,
     "condition": "uus",
-    "category": "Raadio seadmed",
-    "categories": "Raadio seadmed > WiFi antenn",
-    "categorySlug": "raadio-seadmed/wifi-antenn",
-    "categoryL1": "Raadio seadmed",
-    "topCategory": "Raadio seadmed",
-    "categoryL2": "WiFi antenn",
-    "subCategory": "WiFi antenn",
+    "category": "Printerid, toonerid",
+    "categories": "Printerid, toonerid > Toonerid laserprindile",
+    "categorySlug": "printerid-toonerid/toonerid-laserprindile",
+    "categoryL1": "Printerid, toonerid",
+    "topCategory": "Printerid, toonerid",
+    "categoryL2": "Toonerid laserprindile",
+    "subCategory": "Toonerid laserprindile",
     "categoryL3": "",
     "categoryL4": "",
     "categoryPath": [
-      "Raadio seadmed",
-      "WiFi antenn"
+      "Printerid, toonerid",
+      "Toonerid laserprindile"
     ],
-    "tags": "Catridge",
+    "tags": "HP",
     "color": "",
     "specs": {},
     "shortDescription": "Cartrige NT-C4092 LaseJet 1100/3200 Canon 800/810/1110/1120",
     "description": "",
     "images": [
-      "/images/Cartrige_NT-C4092.webp"
+      "/images/Toner_Cartrige_NT-C4092.webp"
     ],
-    "image": "/images/Cartrige_NT-C4092.webp",
-    "imageUrl": "/images/Cartrige_NT-C4092.webp",
+    "image": "/images/Toner_Cartrige_NT-C4092.webp",
+    "imageUrl": "/images/Toner_Cartrige_NT-C4092.webp",
     "rawImages": []
   },
   {
@@ -3443,10 +3446,10 @@ export const autoProducts: any[] = [
     "shortDescription": "Printer HP LJ 1010 A4 must-valge kasutatud",
     "description": "Printer HP LJ 1010 A4 must-valge",
     "images": [
-      "/images/HP-LJ_1010.webp"
+      "/images/Toner_Catrige_HP-LJ_1010.webp"
     ],
-    "image": "/images/HP-LJ_1010.webp",
-    "imageUrl": "/images/HP-LJ_1010.webp",
+    "image": "/images/Toner_Catrige_HP-LJ_1010.webp",
+    "imageUrl": "/images/Toner_Catrige_HP-LJ_1010.webp",
     "rawImages": []
   },
   {
@@ -3561,6 +3564,41 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Cartridge-Samsung-ML1710D3.webp",
     "imageUrl": "/images/Cartridge-Samsung-ML1710D3.webp",
+    "rawImages": []
+  },
+  {
+    "id": "556028",
+    "sku": "556028",
+    "title": "Monitor_Acer_18-5-Wide_LCD",
+    "name": "Monitor_Acer_18-5-Wide_LCD",
+    "slug": "monitor-acer-18-5-wide-lcd-556028",
+    "brand": "",
+    "price": 12.0,
+    "regularPrice": 12.0,
+    "salePrice": null,
+    "finalPrice": 12.0,
+    "stock": 0,
+    "condition": "uus",
+    "category": "Muu",
+    "categories": "",
+    "categorySlug": "",
+    "categoryL1": "Muu",
+    "topCategory": "Muu",
+    "categoryL2": "",
+    "subCategory": "",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [],
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "",
+    "description": "",
+    "images": [
+      "/images/Monitor_Acer_18-5-Wide_LCD.webp"
+    ],
+    "image": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
+    "imageUrl": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
     "rawImages": []
   }
 ];

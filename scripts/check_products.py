@@ -2,9 +2,7 @@
 """check_products.py - Validate and clean product catalog.
 
 Checks:
-- Only SKUs listed in ODS files are valid
-- Removes unauthorized SKUs with underscore+number pattern
-- Removes products whose SKU is not in any ODS file
+- Removes duplicate products with underscore+number appended to SKU (ID=n pattern)
 - Deduplicates products (keeps first occurrence per SKU)
 - Cleans both autoProducts.ts and JSON files under src/data/products/
 """
@@ -107,7 +105,7 @@ def write_auto_products_ts(path, products, original_text, array_start, array_end
 
 
 def clean_json_product_files(valid_skus):
-    """Remove products with invalid SKUs from JSON files under src/data/products/."""
+    """Remove products with underscore+number pattern in SKU from JSON files under src/data/products/."""
     removed = 0
     for jf in CATALOG_ROOT.rglob("*.json"):
         try:
@@ -117,7 +115,11 @@ def clean_json_product_files(valid_skus):
         if not isinstance(data, list):
             continue
         original_len = len(data)
-        data[:] = [p for p in data if clean_text(p.get("sku", "")) in valid_skus]
+        data[:] = [
+            p
+            for p in data
+            if not bool(UNDERSCORE_SKU_RE.match(clean_text(p.get("sku", ""))))
+        ]
         if len(data) < original_len:
             removed += original_len - len(data)
             jf.write_text(
@@ -144,7 +146,7 @@ def main():
     products, original_text, array_start, array_end = parse_auto_products_ts(AUTO_PRODUCTS_FILE)
     print(f"Tooteid enne puhastust: {len(products)}")
 
-    # 3. Remove unauthorized SKUs with underscore+number pattern
+    # 3. Remove duplicate products with underscore+number pattern in SKU/ID
     underscore_skus = []
     cleaned = []
     seen_skus = set()
@@ -159,11 +161,6 @@ def main():
 
         if is_underscore:
             underscore_skus.append(sku or pid)
-            continue
-
-        # SKU must be in valid ODS set
-        if sku and sku not in valid_skus:
-            print(f"  Eemaldatud (ei ODS-is): SKU={sku}")
             continue
 
         # Deduplicate by SKU

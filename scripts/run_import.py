@@ -11,7 +11,6 @@ import pathlib
 import re
 import subprocess
 import sys
-import time
 
 import pandas as pd
 from odf.opendocument import load
@@ -23,36 +22,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 INCOMING = ROOT / "incoming"
 PUBLIC_IMAGES = ROOT / "public/images"
 SCRIPTS = ROOT / "scripts"
-
-# ---------------------------------------------------------------------------
-# Automatic ODS discovery (used when no file is passed on the command line)
-# ---------------------------------------------------------------------------
-
-# How far back (in hours) to look for ODS files when none are given explicitly.
-# Set to None to disable automatic discovery and require explicit arguments.
-RECENT_ODS_WINDOW_HOURS = 1
-ODS_SCAN_DIR = SCRIPTS
-
-
-def discover_recent_ods_files(scan_dir, hours):
-    """Return *.ods files under scan_dir modified within the last `hours` hours.
-
-    Files are sorted by modification time (oldest first) so the import order
-    is deterministic. Returns an empty list when no files match.
-    """
-    if hours is None:
-        return []
-    cutoff = time.time() - (hours * 3600)
-    recent = []
-    for path in scan_dir.glob("*.ods"):
-        try:
-            if path.is_file() and path.stat().st_mtime >= cutoff:
-                recent.append(path)
-        except OSError:
-            continue
-    recent.sort(key=lambda p: p.stat().st_mtime)
-    return recent
-
 
 # ---------------------------------------------------------------------------
 # ODS helper functions (same as in import_ODS.py)
@@ -250,13 +219,12 @@ def main():
         for arg in sys.argv[1:]
     ]
     if not ods_files:
-        ods_files = discover_recent_ods_files(ODS_SCAN_DIR, RECENT_ODS_WINDOW_HOURS)
+        ods_files = sorted(SCRIPTS.glob("*.ods"), key=lambda p: p.stat().st_mtime)
         if not ods_files:
-            window = f"the last {RECENT_ODS_WINDOW_HOURS} hour(s)"
-            print(f"No .ods files modified in {window} under {ODS_SCAN_DIR}.")
+            print(f"No .ods files found under {SCRIPTS}.")
             print("Nothing to import.")
             return 10
-        print(f"Leitud {len(ods_files)} ODS faili viimase {RECENT_ODS_WINDOW_HOURS} tunni jooksul:")
+        print(f"Leitud {len(ods_files)} ODS faili {SCRIPTS} kaustas:")
         for ods in ods_files:
             print(f"  {ods.name}")
 

@@ -174,6 +174,77 @@ def apply_price_update(product, row, cols):
     return True
 
 
+def apply_text_update(product, row, cols):
+    """Update text/category fields of an existing product from an ODS row (ID=t).
+
+    Overwrites, based on SKU, the fields: Brand, OS, Category2, Categories,
+    Tags, Condition, Name, CPU, RAM, Disk, Product short description,
+    Description. Recomputes slug when the name changes.
+
+    Returns True if any field was changed.
+    """
+    value = lambda column: clean_text(row[cols[column]]) if column in cols else ""
+    changed = False
+
+    def set_field(key, new_value):
+        nonlocal changed
+        if new_value and product.get(key) != new_value:
+            product[key] = new_value
+            changed = True
+
+    # Simple text fields
+    name = value("name")
+    if name:
+        set_field("name", name)
+        set_field("title", name)
+    set_field("brand", value("brand"))
+    set_field("condition", value("condition").lower() or "uus")
+    set_field("tags", value("tags"))
+    set_field("color", value("color"))
+    set_field("shortDescription", value("product short description"))
+    set_field("description", value("description"))
+
+    # Specs (CPU, RAM, Disk, OS)
+    specs = product.setdefault("specs", {})
+    for field, column in (("CPU", "cpu"), ("RAM", "ram"), ("Disk", "disk"), ("OS", "os")):
+        v = value(column)
+        if v and specs.get(field) != v:
+            specs[field] = v
+            changed = True
+
+    # Category / Category2 -> category hierarchy fields
+    category_raw = value("Category")
+    if category_raw:
+        categories = [part.strip() for part in category_raw.split(">") if part.strip()]
+        if categories:
+            category2 = value("Category2")
+            if category2 and len(categories) > 1:
+                categories[1] = category2
+            category_l1 = categories[0]
+            category_l2 = categories[1] if len(categories) > 1 else ""
+            category_l3 = categories[2] if len(categories) > 2 else ""
+            category_l4 = categories[3] if len(categories) > 3 else ""
+            categories_str = " > ".join(categories)
+            set_field("category", category_l1)
+            set_field("categoryL1", category_l1)
+            set_field("topCategory", category_l1)
+            set_field("categoryL2", category_l2)
+            set_field("subCategory", category_l2)
+            set_field("categoryL3", category_l3)
+            set_field("categoryL4", category_l4)
+            set_field("categories", categories_str)
+            set_field("categorySlug", "/".join(slugify(c) for c in categories))
+            set_field("categoryPath", categories)
+
+    # Recompute slug when the name changes
+    sku = clean_text(row[cols["sku"]]) if "sku" in cols else ""
+    if name:
+        new_slug = slugify(f"{name} {sku}") or sku
+        set_field("slug", new_slug)
+
+    return changed
+
+
 def get_cell_at(row, target_column, row_number):
     column_index = 0
     for cell in list(row.childNodes):
@@ -336,7 +407,7 @@ def main():
 
         for row_index, row in df.iterrows():
             action = clean_text(row[c_id]).lower()
-            if action not in ("i", "n", "p"):
+            if action not in ("i", "n", "p", "t"):
                 continue
             sku = clean_text(row[c_sku])
             if not sku:
@@ -365,6 +436,31 @@ def main():
                     )
                     processed["rows"][row_index] = action
                     print(f"{ods.name}: {sku} p -> hind/ladu uuendatud")
+                continue
+            if action == "t":
+                if sku not in sku_map:
+                    print(f"HOIATUS: ID=t SKU {sku} ({ods.name}) ei leidu tootekataloogis.")
+                    continue
+                updated = False
+                for catalog_type, catalog_ref, idx in sku_map[sku]:
+                    catalog = file_cache[catalog_ref] if catalog_type == "json" else catalog_ref
+                    if apply_text_update(catalog[idx], row, cols):
+                        updated = True
+                        if catalog_type == "json":
+                            updated_json_files.add(catalog_ref)
+                        else:
+                            updated_auto_products = True
+                if updated:
+                    processed = processed_ids.setdefault(
+                        ods,
+                        {
+                            "rows": {},
+                            "id_column": list(df.columns).index(c_id),
+                            "ido_column": list(df.columns).index(cols["ido"]),
+                        },
+                    )
+                    processed["rows"][row_index] = action
+                    print(f"{ods.name}: {sku} t -> tekstid/kategooriad uuendatud")
                 continue
             raw = str(row[c_images]).strip()
             parts = [x.strip() for x in raw.replace(";", ",").split(",") if x.strip()]

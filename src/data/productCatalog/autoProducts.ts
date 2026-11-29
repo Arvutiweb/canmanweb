@@ -3446,10 +3446,10 @@ export const autoProducts: any[] = [
     "shortDescription": "Printer HP LJ 1010 A4 must-valge kasutatud",
     "description": "Printer HP LJ 1010 A4 must-valge",
     "images": [
-      "/images/Toner_Catrige_HP-LJ_1010.webp"
+      "/images/Printer_HP-LJ_1010.webp"
     ],
-    "image": "/images/Toner_Catrige_HP-LJ_1010.webp",
-    "imageUrl": "/images/Toner_Catrige_HP-LJ_1010.webp",
+    "image": "/images/Printer_HP-LJ_1010.webp",
+    "imageUrl": "/images/Printer_HP-LJ_1010.webp",
     "rawImages": []
   },
   {

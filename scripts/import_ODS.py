@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG_ROOT = ROOT / "src/data/products"
 PUBLIC_IMAGES = ROOT / "public/images"
 AUTO_PRODUCTS_FILE = ROOT / "src/data/productCatalog/autoProducts.ts"
+CATEGORY_ORDER_FILE = ROOT / "scripts" / "category_order.json"
 
 def clean_text(v):
     """hoiab TEXT-ina, eemaldab .0 lõpu"""
@@ -46,6 +47,55 @@ def parse_number(value):
 def slugify(value):
     normalized = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", normalized.lower())).strip("-")
+
+
+_category_order_cache = None
+
+
+def load_category_order():
+    """Load category ordering config from category_order.json.
+
+    Returns a dict mapping category name -> {order, highlight, color}.
+    Categories not in the config get default_order, default_highlight, default_color.
+    """
+    global _category_order_cache
+    if _category_order_cache is not None:
+        return _category_order_cache
+    result = {}
+    try:
+        with open(CATEGORY_ORDER_FILE, encoding="utf-8") as f:
+            config = json.load(f)
+        default_order = config.get("default_order", 50)
+        default_highlight = config.get("default_highlight", False)
+        default_color = config.get("default_color", "")
+        for entry in config.get("categories", []):
+            name = entry.get("name", "").strip()
+            if name:
+                result[name] = {
+                    "order": entry.get("order", default_order),
+                    "highlight": entry.get("highlight", default_highlight),
+                    "color": entry.get("color", default_color),
+                }
+    except FileNotFoundError:
+        print(f"HOIATUS: {CATEGORY_ORDER_FILE.name} ei leitud, kasutan vaikeväärtusi.")
+    except Exception as e:
+        print(f"HOIATUS: ei saanud lugeda {CATEGORY_ORDER_FILE.name}: {e}")
+    _category_order_cache = result
+    return result
+
+
+def get_category_meta(category_name):
+    """Return {order, highlight, color} for a category name."""
+    config = load_category_order()
+    meta = config.get(category_name)
+    if meta:
+        return meta
+    config_all = load_category_order()
+    return {
+        "order": config_all.get("__default_order", 50) if "__default_order" in config_all else 50,
+        "highlight": False,
+        "color": "",
+    }
 
 
 def normalize_image_stem(name):
@@ -100,6 +150,10 @@ def create_product(row, cols, images):
     }
     slug = slugify(f"{title} {sku}") or sku
     primary_image = images[0] if images else "/images/placeholder.webp"
+
+    # Category ordering / highlighting
+    cat_meta = get_category_meta(category_l1)
+
     product = {
         "id": sku,
         "sku": sku,
@@ -123,6 +177,9 @@ def create_product(row, cols, images):
         "categoryL3": category_l3,
         "categoryL4": categories[3] if len(categories) > 3 else "",
         "categoryPath": categories,
+        "categoryOrder": cat_meta["order"],
+        "categoryHighlight": cat_meta["highlight"],
+        "categoryColor": cat_meta["color"],
         "tags": value("tags"),
         "color": value("color"),
         "specs": specs,
@@ -234,6 +291,11 @@ def apply_text_update(product, row, cols):
             set_field("categories", categories_str)
             set_field("categorySlug", "/".join(slugify(c) for c in categories))
             set_field("categoryPath", categories)
+            # Apply category ordering / highlighting metadata
+            cat_meta = get_category_meta(category_l1)
+            set_field("categoryOrder", str(cat_meta["order"]))
+            set_field("categoryHighlight", "true" if cat_meta["highlight"] else "false")
+            set_field("categoryColor", cat_meta["color"])
 
     # Recompute slug when the name changes
     sku = clean_text(row[cols["sku"]]) if "sku" in cols else ""

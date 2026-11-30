@@ -1,0 +1,19 @@
+{
+  "description": "Category ordering and highlighting configuration. Edit manually to define your preferred category order and visual emphasis.",
+  "categories": [
+    {"name": "Notebooks", "order": 1, "highlight": true, "color": "#FF6B6B"},
+    {"name": "Desktops", "order": 2, "highlight": true, "color": "#4ECDC4"},
+    {"name": "Monitors", "order": 3, "highlight": false, "color": ""},
+    {"name": "Parts", "order": 4, "highlight": true, "color": "#45B7D1"},
+    {"name": "Cables", "order": 5, "highlight": false, "color": ""},
+    {"name": "Printers", "order": 6, "highlight": false, "color": ""},
+    {"name": "Toner", "order": 7, "highlight": false, "color": ""},
+    {"name": "Multimedia", "order": 8, "highlight": false, "color": ""},
+    {"name": "Wifi", "order": 9, "highlight": false, "color": ""},
+    {"name": "Games", "order": 10, "highlight": false, "color": ""},
+    {"name": "Muu", "order": 99, "highlight": false, "color": ""}
+  ],
+  "default_order": 50,
+  "default_color": "",
+  "default_highlight": false
+}

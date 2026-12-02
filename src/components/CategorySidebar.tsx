@@ -127,15 +127,15 @@ export function CategorySidebar({
   );
 
   return (
-    <div className="space-y-2">
-      <section className="rounded-2xl border border-stone-100 bg-white p-3 shadow-sm">
-        <div className="space-y-1">
+    <div className="space-y-1">
+      <section className="rounded-2xl border border-stone-100 bg-white p-2 shadow-sm">
+        <div className="space-y-0.5">
           <button
             onClick={() => onSelectCategory(null, null, null)}
-            className={`flex w-full justify-between rounded-xl px-3 py-2.5 text-left text-sm ${!selectedL1 ? 'bg-[#5c4720] text-white' : 'hover:bg-stone-50'}`}
+            className={`flex w-full justify-between rounded-xl px-2 py-1.5 text-left text-xs ${!selectedL1 ? 'bg-[#5c4720] text-white' : 'hover:bg-stone-50'}`}
           >
             <span>{lang === 'en' ? 'All categories' : 'Kõik kategooriad'}</span>
-            <span>{products?.length || 0}</span>
+            <span className="text-[10px]">{products?.length || 0}</span>
           </button>
           {getSortedCategoryNames(Array.from(grouped.keys())).map((base) => {
             const data = grouped.get(base)!;
@@ -153,13 +153,13 @@ export function CategorySidebar({
                       setOpen((current) => ({ ...current, [base]: !current[base] }));
                       onSelectCategory(base, null, null);
                     }}
-                    className={`flex min-w-0 flex-1 justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${isActive ? 'bg-[#d99b26]/15 text-[#5c4720]' : 'hover:bg-stone-50'}`}
+                    className={`flex min-w-0 flex-1 justify-between rounded-xl px-2 py-1.5 text-left text-xs font-semibold ${isActive ? 'bg-[#d99b26]/15 text-[#5c4720]' : 'hover:bg-stone-50'}`}
                   >
-                    <span className="flex items-center gap-1 truncate">
-                      {meta.highlight && <Star className="h-3 w-3 fill-[#5c4720]" />}
+                    <span className="flex items-center gap-0.5 truncate">
+                      {meta.highlight && <Star className="h-2.5 w-2.5 fill-[#5c4720]" />}
                       › {base}
                     </span>
-                    <span className="ml-2 rounded-full bg-stone-100 px-2 text-xs">{data.count}</span>
+                    <span className="ml-1 rounded-full bg-stone-100 px-1.5 text-[10px]">{data.count}</span>
                   </button>
                   <button
                     type="button"
@@ -167,32 +167,32 @@ export function CategorySidebar({
                     aria-pressed={defaultCategory === base}
                     title={defaultCategory === base ? t('default_home_category') : t('set_default_home_category')}
                     onClick={() => onSetDefaultCategory(base)}
-                    className="ml-1 rounded-lg p-2 text-amber-500 transition hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="ml-0.5 rounded p-1.5 text-amber-500 transition hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
-                    <Star className={`h-4 w-4 ${defaultCategory === base ? 'fill-current' : ''}`} />
+                    <Star className={`h-3 w-3 ${defaultCategory === base ? 'fill-current' : ''}`} />
                   </button>
                 </div>
                 {isOpen && (
-                  <div className="ml-4 mt-1 space-y-1 border-l-2 border-stone-100 pl-3">
+                  <div className="ml-3 mt-0.5 space-y-0.5 border-l-2 border-stone-100 pl-2">
                     {Array.from(data.subs.entries()).map(([sub, subData]) => (
                       <div key={sub}>
                         <button
                           onClick={() => onSelectCategory(base, sub, null)}
-                          className={`flex w-full justify-between rounded-lg px-2 py-1.5 text-left text-sm ${safeLower(selectedL2) === safeLower(sub) && !selectedL3 ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-50'}`}
+                          className={`flex w-full justify-between rounded-lg px-1.5 py-1 text-left text-xs ${safeLower(selectedL2) === safeLower(sub) && !selectedL3 ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-50'}`}
                         >
                           <span>{sub}</span>
-                          <span>{subData.count}</span>
+                          <span className="text-[10px]">{subData.count}</span>
                         </button>
                         {subData.thirds.size > 0 && (
-                          <div className="ml-3 border-l border-stone-100 pl-2">
+                          <div className="ml-2 border-l border-stone-100 pl-1">
                             {Array.from(subData.thirds.entries()).map(([third, count]) => (
                               <button
                                 key={third}
                                 onClick={() => onSelectCategory(base, sub, third)}
-                                className={`flex w-full justify-between rounded-lg px-2 py-1 text-left text-xs ${safeLower(selectedL3) === safeLower(third) ? 'bg-[#d99b26]/15 text-[#5c4720]' : 'text-stone-500 hover:bg-stone-50'}`}
+                                className={`flex w-full justify-between rounded-lg px-1 py-0.5 text-left text-[10px] ${safeLower(selectedL3) === safeLower(third) ? 'bg-[#d99b26]/15 text-[#5c4720]' : 'text-stone-500 hover:bg-stone-50'}`}
                               >
                                 <span>{third}</span>
-                                <span>{count}</span>
+                                <span className="text-[10px]">{count}</span>
                               </button>
                             ))}
                           </div>

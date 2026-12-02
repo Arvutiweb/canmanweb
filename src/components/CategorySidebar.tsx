@@ -5,6 +5,7 @@ import { Star } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getProductFilterOptions, normalizeProductCondition } from '../lib/productFilters';
 import { getMainCategoryName } from '../lib/productCategories';
+import { getSortedCategoryNames, getCategoryMeta } from '../lib/categoryOrder';
 import type { Condition } from '../types';
 
 const safeLower = (value: unknown) => String(value || '').toLowerCase();
@@ -137,12 +138,17 @@ export function CategorySidebar({
             <span>{lang === 'en' ? 'All categories' : 'Kõik kategooriad'}</span>
             <span>{products?.length || 0}</span>
           </button>
-          {Array.from(grouped.entries()).map(([base, data]) => {
+          {getSortedCategoryNames(Array.from(grouped.keys())).map((base) => {
+            const data = grouped.get(base)!;
             const isActive = safeLower(selectedL1) === safeLower(base);
             const isOpen = open[base] ?? isActive;
+            const meta = getCategoryMeta(base);
+            const highlightStyle = meta.highlight
+              ? `border border-[${meta.color || '#d99b26'}]/30 ${meta.color ? `bg-[${meta.color}]/10` : ''}`
+              : '';
             return (
               <div key={base}>
-                <div className="flex items-center">
+                <div className={`flex items-center ${highlightStyle}`}>
                   <button
                     onClick={() => {
                       setOpen((current) => ({ ...current, [base]: !current[base] }));
@@ -150,7 +156,10 @@ export function CategorySidebar({
                     }}
                     className={`flex min-w-0 flex-1 justify-between rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${isActive ? 'bg-[#d99b26]/15 text-[#5c4720]' : 'hover:bg-stone-50'}`}
                   >
-                    <span className="truncate">› {base}</span>
+                    <span className="flex items-center gap-1 truncate">
+                      {meta.highlight && <Star className="h-3 w-3 fill-[#5c4720]" />}
+                      › {base}
+                    </span>
                     <span className="ml-2 rounded-full bg-stone-100 px-2 text-xs">{data.count}</span>
                   </button>
                   <button

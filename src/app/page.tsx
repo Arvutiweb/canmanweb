@@ -16,6 +16,7 @@ import { useThemePalette } from '../context/ThemePaletteContext';
 import { allProducts as PRODUCTS } from '../data/productCatalog';
 import { matchesProductFilter, normalizeProductCondition } from '../lib/productFilters';
 import { getMainCategoryName } from '../lib/productCategories';
+import { getSortedCategoryNames } from '../lib/categoryOrder';
 import { Product, Condition, OrderDetails } from '../types';
 import {
   Wrench,
@@ -58,7 +59,9 @@ const safeLower = (v: any) => String(v || '').toLowerCase();
 const safeStr = (v: any) => String(v || '');
 const local = (et: string, en: string, lang: string) => lang === 'en' ? en : et;
 const DEFAULT_CATEGORY_STORAGE_KEY = 'canman_default_home_category';
-const MAIN_CATEGORIES = Array.from(new Set((PRODUCTS as any[]).map(getMainCategoryName)));
+const MAIN_CATEGORIES = getSortedCategoryNames(
+  Array.from(new Set((PRODUCTS as any[]).map(getMainCategoryName))),
+);
 
 type NavigatorWithBrave = Navigator & {
   brave?: {

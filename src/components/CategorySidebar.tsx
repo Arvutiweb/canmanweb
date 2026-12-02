@@ -137,7 +137,7 @@ export function CategorySidebar({
             <span>{lang === 'en' ? 'All categories' : 'Kõik kategooriad'}</span>
             <span className="text-[10px]">{products?.length || 0}</span>
           </button>
-          {getSortedCategoryNames(Array.from(grouped.keys())).map((base) => {
+          {getSortedCategoryNames(Array.from(grouped.keys())).map((base, index) => {
             const data = grouped.get(base)!;
             const isActive = safeLower(selectedL1) === safeLower(base);
             const isOpen = open[base] ?? isActive;
@@ -146,7 +146,7 @@ export function CategorySidebar({
               ? `border border-[${meta.color || '#d99b26'}]/30 ${meta.color ? `bg-[${meta.color}]/10` : ''}`
               : '';
             return (
-              <div key={base}>
+              <div key={base} className={index === 0 ? 'mt-1' : ''}>
                 <div className={`flex items-center ${highlightStyle}`}>
                   <button
                     onClick={() => {

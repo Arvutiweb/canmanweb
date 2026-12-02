@@ -127,9 +127,8 @@ export function CategorySidebar({
   );
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-stone-100 bg-white p-5 shadow-sm">
-        <h3 className="mb-4 font-bold tracking-widest text-stone-800 uppercase">{lang === 'en' ? 'Categories' : 'Kategooriad'}</h3>
+    <div className="space-y-2">
+      <section className="rounded-2xl border border-stone-100 bg-white p-3 shadow-sm">
         <div className="space-y-1">
           <button
             onClick={() => onSelectCategory(null, null, null)}

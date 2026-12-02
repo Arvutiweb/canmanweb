@@ -1146,7 +1146,7 @@ export default function Home() {
       {/* ============================================================== */}
       <section id="pood" className="min-h-[75vh] border-b border-[#87682f]/10 bg-[#f5f0e8] pb-10 pt-0 sm:pb-12">
         <main className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">
-          <div className="mb-6 flex flex-col gap-5 rounded-2xl bg-gradient-to-r from-[#5c4720] to-[#3d2f1c] p-5 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="mb-3 flex flex-col gap-5 rounded-2xl bg-gradient-to-r from-[#5c4720] to-[#3d2f1c] p-5 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <h2 className="flex shrink-0 flex-col leading-none">
               <span className="text-xs font-semibold tracking-[0.24em] text-[#d99b26] sm:text-sm">
                 {t('shop_title')}

@@ -56,6 +56,7 @@ def load_category_order():
     """Load category ordering config from category_order.json.
 
     Returns a dict mapping category name -> {order, highlight, color}.
+    Also stores defaults under "__defaults__" key.
     Categories not in the config get default_order, default_highlight, default_color.
     """
     global _category_order_cache
@@ -68,6 +69,11 @@ def load_category_order():
         default_order = config.get("default_order", 50)
         default_highlight = config.get("default_highlight", False)
         default_color = config.get("default_color", "")
+        result["__defaults__"] = {
+            "order": default_order,
+            "highlight": default_highlight,
+            "color": default_color,
+        }
         for entry in config.get("categories", []):
             name = entry.get("name", "").strip()
             if name:
@@ -78,24 +84,24 @@ def load_category_order():
                 }
     except FileNotFoundError:
         print(f"HOIATUS: {CATEGORY_ORDER_FILE.name} ei leitud, kasutan vaikeväärtusi.")
+        result["__defaults__"] = {"order": 50, "highlight": False, "color": ""}
     except Exception as e:
         print(f"HOIATUS: ei saanud lugeda {CATEGORY_ORDER_FILE.name}: {e}")
+        result["__defaults__"] = {"order": 50, "highlight": False, "color": ""}
     _category_order_cache = result
     return result
 
 
 def get_category_meta(category_name):
-    """Return {order, highlight, color} for a category name."""
+    """Return {order, highlight, color} for a category name.
+
+    Categories not in the config get default_order, default_highlight, default_color.
+    """
     config = load_category_order()
     meta = config.get(category_name)
     if meta:
         return meta
-    config_all = load_category_order()
-    return {
-        "order": config_all.get("__default_order", 50) if "__default_order" in config_all else 50,
-        "highlight": False,
-        "color": "",
-    }
+    return dict(config.get("__defaults__", {"order": 50, "highlight": False, "color": ""}))
 
 
 def normalize_image_stem(name):

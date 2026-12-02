@@ -1986,17 +1986,20 @@ export const autoProducts: any[] = [
     "salePrice": 130.0,
     "finalPrice": 130.0,
     "stock": 1,
-    "condition": "uus",
-    "category": "Muu",
-    "categories": "",
-    "categorySlug": "",
-    "categoryL1": "Muu",
-    "topCategory": "Muu",
-    "categoryL2": "",
-    "subCategory": "",
+    "condition": "kasut.",
+    "category": "Desktop kasutatud",
+    "categories": "Desktop kasutatud > used, 7-gen",
+    "categorySlug": "desktop-kasutatud/used-7-gen",
+    "categoryL1": "Desktop kasutatud",
+    "topCategory": "Desktop kasutatud",
+    "categoryL2": "used, 7-gen",
+    "subCategory": "used, 7-gen",
     "categoryL3": "",
     "categoryL4": "",
-    "categoryPath": [],
+    "categoryPath": [
+      "Desktop kasutatud",
+      "used, 7-gen"
+    ],
     "tags": "Ordi Type-O7gen Game",
     "color": "Black",
     "specs": {
@@ -2014,7 +2017,9 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Ordi-Type-O-7gen_Game.webp",
     "imageUrl": "/images/Ordi-Type-O-7gen_Game.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "50",
+    "categoryHighlight": "false"
   },
   {
     "id": "320124",

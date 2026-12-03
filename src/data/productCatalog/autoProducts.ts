@@ -2167,8 +2167,8 @@ export const autoProducts: any[] = [
     "brand": "ORDI",
     "price": 50.0,
     "regularPrice": 50.0,
-    "salePrice": 34.0,
-    "finalPrice": 34.0,
+    "salePrice": 36.0,
+    "finalPrice": 36.0,
     "stock": 4,
     "condition": "kasut.",
     "category": "Desktop kasutatud",
@@ -2184,8 +2184,8 @@ export const autoProducts: any[] = [
       "Desktop kasutatud",
       "used, 3-gen"
     ],
-    "categoryOrder": "19",
-    "categoryHighlight": "false",
+    "categoryOrder": 19,
+    "categoryHighlight": false,
     "categoryColor": "",
     "tags": "Desktop,",
     "color": "",
@@ -2197,11 +2197,10 @@ export const autoProducts: any[] = [
     "shortDescription": "",
     "description": "Kasutatud Desktop 2-3 gen",
     "images": [
-      "/images/placeholder.webp",
-      "/images/placeholder.webp"
+      "/images/Desktops_used.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Desktops_used.webp",
+    "imageUrl": "/images/Desktops_used.webp",
     "rawImages": []
   },
   {

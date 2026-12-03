@@ -4,6 +4,7 @@ cd /d "%~dp0"
 python "run_import.py" "WPI_Desktops.ods"
 set "IMPORT_EXIT_CODE=%ERRORLEVEL%"
 echo.
+echo ============================================
 if "%IMPORT_EXIT_CODE%"=="10" (
     echo No spreadsheet command was completed.
 ) else if not "%IMPORT_EXIT_CODE%"=="0" (
@@ -11,7 +12,7 @@ if "%IMPORT_EXIT_CODE%"=="10" (
 ) else (
     echo Importer finished.
 )
-if not "%IMPORT_EXIT_CODE%"=="0" pause
+echo ============================================
+pause
 if "%IMPORT_EXIT_CODE%"=="10" set "IMPORT_EXIT_CODE=0"
 exit /b %IMPORT_EXIT_CODE%
-pause

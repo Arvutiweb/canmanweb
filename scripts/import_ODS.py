@@ -392,10 +392,16 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
 
 def main():
     global stem_map, normalized_stem_map
-    ods_files = [
-        pathlib.Path(arg) if pathlib.Path(arg).is_absolute() else ROOT / arg
-        for arg in sys.argv[1:]
-    ]
+    ods_files = []
+    for arg in sys.argv[1:]:
+        p = pathlib.Path(arg)
+        if p.is_absolute():
+            ods_files.append(p)
+        else:
+            candidate = ROOT / arg
+            if not candidate.is_file():
+                candidate = SCRIPTS / arg
+            ods_files.append(candidate)
     if not ods_files:
         print("HOIATUS: ODS-faile ei antud käsurea argumendina.")
         return
@@ -429,7 +435,7 @@ def main():
 
     if image_rows_found:
         converter = ROOT / "scripts" / "convert-to-webp.py"
-        subprocess.run([sys.executable, str(converter)], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(converter)], cwd=ROOT, check=False)
         stem_map, normalized_stem_map = refresh_image_maps()
     
     sku_map = {}

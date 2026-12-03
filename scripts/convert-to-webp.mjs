@@ -121,4 +121,4 @@ if (cleanupFailed > 0) {
   console.warn(`HOIATUS: ${cleanupFailed} sisendfaili jäi kustutamata; WebP-väljundid on loodud.`);
 }
 console.log(`Uued webp: ${OUT_DIR}`);
-if (conversionFailed > 0 || cleanupFailed > 0) process.exitCode = 1;
+if (conversionFailed > 0) process.exitCode = 1;

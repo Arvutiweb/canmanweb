@@ -248,10 +248,17 @@ def import_ods_data(ods_files):
 
 def main():
     # Determine which ODS files to process
-    ods_files = [
-        pathlib.Path(arg) if pathlib.Path(arg).is_absolute() else ROOT / arg
-        for arg in sys.argv[1:]
-    ]
+    ods_files = []
+    for arg in sys.argv[1:]:
+        p = pathlib.Path(arg)
+        if p.is_absolute():
+            ods_files.append(p)
+        else:
+            # Resolve relative to project root first, then fall back to scripts dir
+            candidate = ROOT / arg
+            if not candidate.is_file():
+                candidate = SCRIPTS / arg
+            ods_files.append(candidate)
     if not ods_files:
         ods_files = discover_recent_ods_files(SCRIPTS, RECENT_ODS_WINDOW_HOURS)
         if not ods_files:

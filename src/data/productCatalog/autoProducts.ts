@@ -2184,8 +2184,8 @@ export const autoProducts: any[] = [
       "Desktop kasutatud",
       "used, 3-gen"
     ],
-    "categoryOrder": 19,
-    "categoryHighlight": false,
+    "categoryOrder": "19",
+    "categoryHighlight": "false",
     "categoryColor": "",
     "tags": "Desktop,",
     "color": "",

@@ -166,7 +166,10 @@ export function CategorySidebar({
                     aria-label={`${defaultCategory === base ? t('default_home_category') : t('set_default_home_category')}: ${base}`}
                     aria-pressed={defaultCategory === base}
                     title={defaultCategory === base ? t('default_home_category') : t('set_default_home_category')}
-                    onClick={() => onSetDefaultCategory(base)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onSetDefaultCategory(base);
+                    }}
                     className="ml-0.5 rounded p-1.5 text-amber-500 transition hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     <Star className={`h-3 w-3 ${defaultCategory === base ? 'fill-current' : ''}`} />

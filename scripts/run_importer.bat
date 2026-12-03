@@ -14,3 +14,4 @@ if "%IMPORT_EXIT_CODE%"=="10" (
 if not "%IMPORT_EXIT_CODE%"=="0" pause
 if "%IMPORT_EXIT_CODE%"=="10" set "IMPORT_EXIT_CODE=0"
 exit /b %IMPORT_EXIT_CODE%
+pause

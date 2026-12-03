@@ -129,7 +129,7 @@ export function CategorySidebar({
   return (
     <div className="space-y-1">
       <section className="rounded-2xl border border-stone-100 bg-white p-2 shadow-sm">
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           <button
             onClick={() => onSelectCategory(null, null, null)}
             className={`flex w-full justify-between rounded-xl px-2 py-1.5 text-left text-xs ${!selectedL1 ? 'bg-[#5c4720] text-white' : 'hover:bg-stone-50'}`}

@@ -1,12 +1,12 @@
 {
   "description": "Category ordering and highlighting configuration. Edit manually to define your preferred category order and visual emphasis. Category names must match the L1 category names used in the product data.",
   "categories": [
-    {"name": "Sülearvutid", "order": 1, "highlight": true, "color": "#FF6B6B"},
+    {"name": "Sülearvutid", "order": 1, "highlight": true, "color": ""},
     {"name": "Monitorid", "order": 5, "highlight": false, "color": ""},
     {"name": "Arvuti lisaseadmed", "order": 3, "highlight": true, "color": "#4ECDC4"},
     {"name": "Lauarvuti osad", "order": 8, "highlight": false, "color": ""},
     {"name": "Lauarvuti osad kasut.", "order": 5, "highlight": false, "color": ""},
-    {"name": "Sülearvutid kasut.", "order": 2, "highlight": true, "color": "#45B7D1"},
+    {"name": "Sülearvutid kasut.", "order": 2, "highlight": true, "color": "#AF7644"},
     {"name": "Sülearvuti osad kasut.", "order": 7, "highlight": false, "color": ""},
     {"name": "Toiteseadmed", "order": 11, "highlight": false, "color": ""},
     {"name": "Printerid, toonerid", "order": 9, "highlight": false, "color": ""},
@@ -19,7 +19,7 @@
     {"name": "Adapter", "order": 16, "highlight": false, "color": ""},
     {"name": "Adapterid", "order": 17, "highlight": false, "color": ""},
     {"name": "Kassaseadmed", "order": 18, "highlight": false, "color": ""},
-    {"name": "Desktop kasutatud", "order": 4, "highlight": false, "color": ""},
+    {"name": "Desktop kasutatud", "order": 4, "highlight": false, "color": "#AF7644"},
     {"name": "Muu", "order": 99, "highlight": false, "color": ""}
   ],
   "default_order": 50,

@@ -2548,7 +2548,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E5470.webp",
     "imageUrl": "/images/DELL-E5470.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340018",
@@ -2588,7 +2591,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/dell-E7440_ees.webp",
     "imageUrl": "/images/dell-E7440_ees.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340001",
@@ -2627,7 +2633,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/E6410_4_250.webp",
     "imageUrl": "/images/E6410_4_250.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340019",
@@ -2670,7 +2679,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/dell-E6420_w10.webp",
     "imageUrl": "/images/dell-E6420_w10.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340005",
@@ -2708,7 +2720,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E6330_W10.webp",
     "imageUrl": "/images/DELL-E6330_W10.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340003",
@@ -2752,7 +2767,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E6220.webp",
     "imageUrl": "/images/DELL-E6220.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340004",
@@ -2796,7 +2814,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E6320.webp",
     "imageUrl": "/images/DELL-E6320.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340002",
@@ -2839,7 +2860,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E4310.webp",
     "imageUrl": "/images/DELL-E4310.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340006",
@@ -2877,7 +2901,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Dell-E4320.webp",
     "imageUrl": "/images/Dell-E4320.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340017",
@@ -2915,7 +2942,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-Latitude-E5520_2h.webp",
     "imageUrl": "/images/DELL-Latitude-E5520_2h.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340022",
@@ -2953,7 +2983,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/HP-250_G7.webp",
     "imageUrl": "/images/HP-250_G7.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340010",
@@ -2991,7 +3024,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Lenovo-x250.webp",
     "imageUrl": "/images/Lenovo-x250.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340012",
@@ -3032,7 +3068,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/x260_veel.webp",
     "imageUrl": "/images/x260_veel.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340015",
@@ -3070,7 +3109,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E6420.webp",
     "imageUrl": "/images/DELL-E6420.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340400",
@@ -3109,7 +3151,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL_E6400.webp",
     "imageUrl": "/images/DELL_E6400.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340440",
@@ -3147,7 +3192,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL-E6440_4h_aku_i5_4300M.webp",
     "imageUrl": "/images/DELL-E6440_4h_aku_i5_4300M.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340021",
@@ -3193,7 +3241,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL_Inspiron-N411Z.webp",
     "imageUrl": "/images/DELL_Inspiron-N411Z.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "340023",
@@ -3239,7 +3290,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/ASUS-X551C.webp",
     "imageUrl": "/images/ASUS-X551C.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "990230",
@@ -3285,7 +3339,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/HP_Compaq_C2D.webp",
     "imageUrl": "/images/HP_Compaq_C2D.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "990231",
@@ -3327,7 +3384,10 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/IBM_T61.webp",
     "imageUrl": "/images/IBM_T61.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "2",
+    "categoryHighlight": "true",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "648001",

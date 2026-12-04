@@ -30,6 +30,13 @@ export const CATEGORIES: CategoryL1[] = [
     ],
   },
   {
+    id: 'sulearvutid',
+    name: 'Sülearvutid',
+    subcategories: [
+      { id: 'laptop-14', name: 'Laptop 14"' },
+    ],
+  },
+  {
     id: 'printerid-toonerid',
     name: 'Printerid, toonerid',
     subcategories: [

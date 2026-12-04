@@ -1680,17 +1680,17 @@ export const autoProducts: any[] = [
     "stock": 1,
     "condition": "kasut.",
     "category": "Desktop kasutatud",
-    "categories": "Desktop kasutatud > used, 2-gen",
+    "categories": "Desktop kasutatud > used 2-gen",
     "categorySlug": "desktop-kasutatud/used-2-gen",
     "categoryL1": "Desktop kasutatud",
     "topCategory": "Desktop kasutatud",
-    "categoryL2": "used, 2-gen",
-    "subCategory": "used, 2-gen",
+    "categoryL2": "used 2-gen",
+    "subCategory": "used 2-gen",
     "categoryL3": "",
     "categoryL4": "",
     "categoryPath": [
       "Desktop kasutatud",
-      "used, 2-gen"
+      "used 2-gen"
     ],
     "tags": "Desktop, Fsprimo",
     "color": "Gray",

@@ -2,6 +2,7 @@ import pathlib, json
 import pandas as pd
 import subprocess
 import sys
+import time
 import re
 import unicodedata
 from odf.opendocument import load
@@ -15,6 +16,28 @@ CATALOG_ROOT = ROOT / "src/data/products"
 PUBLIC_IMAGES = ROOT / "public/images"
 AUTO_PRODUCTS_FILE = ROOT / "src/data/productCatalog/autoProducts.ts"
 CATEGORY_ORDER_FILE = ROOT / "scripts" / "category_order.json"
+
+RECENT_ODS_WINDOW_HOURS = 1
+
+
+def discover_recent_ods_files(scan_dir, hours):
+    """Return *.ods files under scan_dir modified within the last `hours` hours.
+
+    Files are sorted by modification time (oldest first) for deterministic order.
+    Returns an empty list when no files match.
+    """
+    if hours is None:
+        return []
+    cutoff = time.time() - (hours * 3600)
+    recent = []
+    for path in scan_dir.glob("*.ods"):
+        try:
+            if path.is_file() and path.stat().st_mtime >= cutoff:
+                recent.append(path)
+        except OSError:
+            continue
+    recent.sort(key=lambda p: p.stat().st_mtime)
+    return recent
 
 def clean_text(v):
     """hoiab TEXT-ina, eemaldab .0 lõpu"""
@@ -393,23 +416,36 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
 
 def main():
     global stem_map, normalized_stem_map
-    ods_files = []
-    for arg in sys.argv[1:]:
-        p = pathlib.Path(arg)
-        if p.is_absolute():
-            ods_files.append(p)
-        else:
-            candidate = ROOT / arg
-            if not candidate.is_file():
-                candidate = SCRIPTS / arg
-            ods_files.append(candidate)
-    if not ods_files:
-        # Auto-discover all ODS files in scripts/ directory when no args given
-        ods_files = sorted(SCRIPTS.glob("*.ods"))
+
+    # --recent: scan all ODS files in scripts/ modified within the last hour
+    if "--recent" in sys.argv:
+        ods_files = discover_recent_ods_files(SCRIPTS, RECENT_ODS_WINDOW_HOURS)
         if not ods_files:
-            print("HOIATUS: ODS-faile ei leitud scripts/ kaustas.")
+            window = f"the last {RECENT_ODS_WINDOW_HOURS} hour(s)"
+            print(f"No .ods files modified in {window} under {SCRIPTS}.")
+            print("Nothing to import.")
             return
-        print(f"Leitud {len(ods_files)} ODS-faili automaatselt:")
+        print(f"Leitud {len(ods_files)} ODS faili viimase {RECENT_ODS_WINDOW_HOURS} tunni jooksul:")
+        for ods in ods_files:
+            print(f"  {ods.name}")
+    else:
+        ods_files = []
+        for arg in sys.argv[1:]:
+            p = pathlib.Path(arg)
+            if p.is_absolute():
+                ods_files.append(p)
+            else:
+                candidate = ROOT / arg
+                if not candidate.is_file():
+                    candidate = SCRIPTS / arg
+                ods_files.append(candidate)
+        if not ods_files:
+            # Auto-discover all ODS files in scripts/ directory when no args given
+            ods_files = sorted(SCRIPTS.glob("*.ods"))
+            if not ods_files:
+                print("HOIATUS: ODS-faile ei leitud scripts/ kaustas.")
+                return
+            print(f"Leitud {len(ods_files)} ODS-faili automaatselt:")
         for ods in ods_files:
             print(f"  - {ods.name}")
     for ods in ods_files:

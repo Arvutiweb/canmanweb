@@ -635,6 +635,36 @@ def main():
                 processed["rows"][row_index] = action
                 print(f"{ods.name}: {sku} n -> olemasoleva toodu andmed uuendatud")
                 continue
+            if action == "i" and sku in sku_map:
+                # ID=i = images only update for existing product
+                updated = False
+                if parts:
+                    imgs = [resolve_image(x) for x in parts]
+                    for catalog_type, catalog_ref, idx in sku_map[sku]:
+                        catalog = file_cache[catalog_ref] if catalog_type == "json" else catalog_ref
+                        catalog[idx]["images"] = imgs
+                        if catalog_type == "json":
+                            updated_json_files.add(catalog_ref)
+                        else:
+                            catalog[idx]["image"] = imgs[0]
+                            catalog[idx]["imageUrl"] = imgs[0]
+                            updated_auto_products = True
+                    updated = True
+                # ID=i is always considered executed: move marker to ido regardless
+                processed = processed_ids.setdefault(
+                    ods,
+                    {
+                        "rows": {},
+                        "id_column": list(df.columns).index(c_id),
+                        "ido_column": list(df.columns).index(cols["ido"]),
+                    },
+                )
+                processed["rows"][row_index] = action
+                if updated:
+                    print(f"{ods.name}: {sku} i -> pildid uuendatud")
+                else:
+                    print(f"{ods.name}: {sku} i -> toimitud (muudatusi ei olnud)")
+                continue
             if sku not in sku_map:
                 print(f"HOIATUS: ID={action} SKU {sku} ({ods.name}) ei leidu tootekataloogis.")
                 continue

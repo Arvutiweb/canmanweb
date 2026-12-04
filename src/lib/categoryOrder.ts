@@ -35,7 +35,6 @@ const CATEGORY_ORDER_CONFIG: CategoryOrderConfig = {
     { name: "Adapterid", order: 17, highlight: false, color: "" },
     { name: "Kassaseadmed", order: 18, highlight: false, color: "" },
     { name: "Desktop kasutatud", order: 19, highlight: false, color: "" },
-    { name: "Desktop kasutatud / used", order: 19, highlight: false, color: "" },
     { name: "Muu", order: 99, highlight: false, color: "" },
   ],
   default_order: 50,

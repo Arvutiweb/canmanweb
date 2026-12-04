@@ -7,7 +7,5 @@ export function getMainCategoryName(product: any): string {
       || 'Muu',
   ).trim();
 
-  return rawCategory.toLowerCase().includes('desktop kasutatud')
-    ? 'Desktop kasutatud / used'
-    : rawCategory;
+  return rawCategory;
 }

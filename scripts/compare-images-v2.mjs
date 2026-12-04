@@ -85,7 +85,7 @@ console.log('\n--- SOOVITUS ---');
 if (byCat['Laptops used'] || Object.keys(byCat).some(k=>k.toLowerCase().includes('laptops used'))) {
   console.log('Laptops used kategooria leitud - vaata kas XLSis on image2,image3 tühjad');
 }
-if (byCat['Desktop kasutatud / used'] || Object.keys(byCat).some(k=>k.toLowerCase().includes('desktop'))) {
+if (byCat['Desktop kasutatud'] || Object.keys(byCat).some(k=>k.toLowerCase().includes('desktop'))) {
   console.log('Desktop kasutatud leitud - sama teema');
 }
 

@@ -70,7 +70,7 @@ export function CategorySidebar({
       const rawL2 = String(product.categoryL2 || product.subCategory || product.categoryPath?.[1] || '').trim();
       const rawL3 = String(product.categoryL3 || product.sub2Category || product.categoryPath?.[2] || '').trim();
       let generation: string | null = null;
-      if (baseL1 === 'Desktop kasutatud / used') {
+      if (baseL1 === 'Desktop kasutatud') {
         const rawL1 = String(product.categoryL1 || product.topCategory || product.categoryPath?.[0] || product.category || '').trim();
         if (rawL1.includes(',')) generation = rawL1.split(',')[1]?.trim() || null;
         if (!generation && rawL2 && /\d+-gen/i.test(rawL2)) generation = rawL2;

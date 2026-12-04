@@ -1663,7 +1663,7 @@ export const autoProducts: any[] = [
     "image": "/images/Esprimo-P700.webp",
     "imageUrl": "/images/Esprimo-P700.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1708,7 +1708,7 @@ export const autoProducts: any[] = [
     "image": "/images/Esprimo-P700.webp",
     "imageUrl": "/images/Esprimo-P700.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1752,7 +1752,7 @@ export const autoProducts: any[] = [
     "image": "/images/Ordi-Metal_must.webp",
     "imageUrl": "/images/Ordi-Metal_must.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1796,7 +1796,7 @@ export const autoProducts: any[] = [
     "image": "/images/DellOptiPlex3010SFF_2.webp",
     "imageUrl": "/images/DellOptiPlex3010SFF_2.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1840,7 +1840,7 @@ export const autoProducts: any[] = [
     "image": "/images/HP6300Pro_2.webp",
     "imageUrl": "/images/HP6300Pro_2.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1884,7 +1884,7 @@ export const autoProducts: any[] = [
     "image": "/images/HP-ProDesk-G1-i5_4570.webp",
     "imageUrl": "/images/HP-ProDesk-G1-i5_4570.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1928,7 +1928,7 @@ export const autoProducts: any[] = [
     "image": "/images/Dell_Optiplex-7020.webp",
     "imageUrl": "/images/Dell_Optiplex-7020.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -1972,7 +1972,7 @@ export const autoProducts: any[] = [
     "image": "/images/ProDesk-600-G3.webp",
     "imageUrl": "/images/ProDesk-600-G3.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -2016,7 +2016,7 @@ export const autoProducts: any[] = [
     "image": "/images/ProDesk-600-G3.webp",
     "imageUrl": "/images/ProDesk-600-G3.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -2063,7 +2063,7 @@ export const autoProducts: any[] = [
     "image": "/images/Ordi-Type-O-7gen_Game.webp",
     "imageUrl": "/images/Ordi-Type-O-7gen_Game.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -2109,7 +2109,7 @@ export const autoProducts: any[] = [
     "image": "/images/HP_i5_2500_ees.webp",
     "imageUrl": "/images/HP_i5_2500_ees.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {
@@ -2155,7 +2155,7 @@ export const autoProducts: any[] = [
     "image": "/images/HP_i5_2500_ees.webp",
     "imageUrl": "/images/HP_i5_2500_ees.webp",
     "rawImages": [],
-    "categoryOrder": "19",
+    "categoryOrder": "4",
     "categoryHighlight": "false"
   },
   {

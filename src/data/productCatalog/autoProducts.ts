@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 92 toodet
+// 17 failist, 93 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -3666,6 +3666,53 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
     "imageUrl": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
+    "rawImages": []
+  },
+  {
+    "id": "340075",
+    "sku": "340075",
+    "title": "Lenovo IdeaPad Slim 5 16ARP10",
+    "name": "Lenovo IdeaPad Slim 5 16ARP10",
+    "slug": "lenovo-ideapad-slim-5-16arp10-340075",
+    "brand": "",
+    "price": 799.0,
+    "regularPrice": 799.0,
+    "salePrice": 745.0,
+    "finalPrice": 745.0,
+    "stock": 0,
+    "condition": "uus",
+    "category": "Sülearvutid",
+    "categories": "Sülearvutid > Laptop 14",
+    "categorySlug": "sulearvutid/laptop-14",
+    "categoryL1": "Sülearvutid",
+    "topCategory": "Sülearvutid",
+    "categoryL2": "Laptop 14",
+    "subCategory": "Laptop 14",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Sülearvutid",
+      "Laptop 14"
+    ],
+    "categoryOrder": 1,
+    "categoryHighlight": true,
+    "categoryColor": "#FF6B6B",
+    "tags": "",
+    "color": "Silver",
+    "specs": {
+      "CPU": "AMD Ryzen 5 7535HS",
+      "RAM": "16GB DDR5",
+      "Disk": "512GB NVMe.webp"
+    },
+    "shortDescription": "",
+    "description": "AMD Ryzen 5 7535HS | 16GB DDR5 | 512GB SSD | Radeon 660M | Windows 11 Home",
+    "images": [
+      "/images/IdeaPad-Slim-5_R5.webp",
+      "/images/IdeaPad-Slim-5_R5_2.webp",
+      "/images/IdeaPad-Slim-5_R5_left.webp"
+    ],
+    "image": "/images/IdeaPad-Slim-5_R5.webp",
+    "imageUrl": "/images/IdeaPad-Slim-5_R5.webp",
     "rawImages": []
   }
 ];

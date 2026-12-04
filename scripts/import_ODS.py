@@ -426,8 +426,6 @@ def main():
             print("Nothing to import.")
             return
         print(f"Leitud {len(ods_files)} ODS faili viimase {RECENT_ODS_WINDOW_HOURS} tunni jooksul:")
-        for ods in ods_files:
-            print(f"  {ods.name}")
     else:
         ods_files = []
         for arg in sys.argv[1:]:
@@ -446,8 +444,6 @@ def main():
                 print("HOIATUS: ODS-faile ei leitud scripts/ kaustas.")
                 return
             print(f"Leitud {len(ods_files)} ODS-faili automaatselt:")
-        for ods in ods_files:
-            print(f"  - {ods.name}")
     for ods in ods_files:
         if not ods.is_file():
             raise FileNotFoundError(f"ODS-faili ei leitud: {ods}")
@@ -459,6 +455,16 @@ def main():
         cols = {c.lower(): c for c in df.columns}
         c_id = cols.get("id")
         c_images = cols.get("images")
+
+        # Skip files that have no active ID commands (nothing to process)
+        has_active_ids = c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p", "t"]).any()
+        has_image_rows = c_id and c_images and (
+            df[c_id].str.strip().str.lower().isin(["i", "n"])
+            & df[c_images].str.strip().ne("")
+        ).any()
+        if not has_active_ids and not has_image_rows:
+            continue
+
         if c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p", "t"]).any():
             if "ido" not in cols:
                 raise ValueError(f"ODS-failis puudub ido veerg: {ods}")

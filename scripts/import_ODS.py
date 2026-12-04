@@ -10,6 +10,7 @@ from odf.teletype import extractText
 from odf.text import P
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
 CATALOG_ROOT = ROOT / "src/data/products"
 PUBLIC_IMAGES = ROOT / "public/images"
 AUTO_PRODUCTS_FILE = ROOT / "src/data/productCatalog/autoProducts.ts"
@@ -403,8 +404,14 @@ def main():
                 candidate = SCRIPTS / arg
             ods_files.append(candidate)
     if not ods_files:
-        print("HOIATUS: ODS-faile ei antud käsurea argumendina.")
-        return
+        # Auto-discover all ODS files in scripts/ directory when no args given
+        ods_files = sorted(SCRIPTS.glob("*.ods"))
+        if not ods_files:
+            print("HOIATUS: ODS-faile ei leitud scripts/ kaustas.")
+            return
+        print(f"Leitud {len(ods_files)} ODS-faili automaatselt:")
+        for ods in ods_files:
+            print(f"  - {ods.name}")
     for ods in ods_files:
         if not ods.is_file():
             raise FileNotFoundError(f"ODS-faili ei leitud: {ods}")

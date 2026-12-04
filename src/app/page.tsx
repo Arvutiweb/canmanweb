@@ -77,6 +77,7 @@ export default function Home() {
   const [selectedL3, setSelectedL3] = useState<string | null>(null);
   const [defaultCategory, setDefaultCategory] = useState<string | null>(MAIN_CATEGORIES[0] || null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchScope, setSearchScope] = useState<'all' | 'category' | 'sku'>('all');
   const [conditionFilter, setConditionFilter] = useState<'all' | Condition>('all');
   const [selectedBrand, setSelectedBrand] = useState('');
   const [minPrice, setMinPrice] = useState<number>(0);
@@ -194,7 +195,27 @@ export default function Home() {
         const matchesCat = safeLower(p.categoryL1 || p.topCategory || p.category).includes(query)
           || safeLower(p.categoryL2 || p.subCategory).includes(query)
           || safeLower(p.categoryL3 || p.sub2Category || p.categoryPath?.[2]).includes(query);
-        if (!matchesTitle && !matchesBrand && !matchesSpecs && !matchesCat) return false;
+        const matchesSku = safeLower(p.sku || p.id).includes(query);
+
+        let matches = false;
+        if (searchScope === 'all') {
+          matches = matchesTitle || matchesBrand || matchesSpecs || matchesCat;
+        } else if (searchScope === 'category') {
+          // Only search within the currently selected L1 category
+          if (selectedL1) {
+            const sel = safeLower(selectedL1);
+            const pL1 = safeLower(p.categoryL1 || p.topCategory || p.category);
+            const inCategory = sel.includes('desktop kasutatud')
+              ? pL1.startsWith('desktop kasutatud')
+              : pL1 === sel;
+            matches = inCategory && (matchesTitle || matchesBrand || matchesSpecs || matchesCat || matchesSku);
+          }
+          // If no category selected, matches stays false (no results)
+        } else if (searchScope === 'sku') {
+          matches = matchesSku;
+        }
+
+        if (!matches) return false;
       }
       if (selectedL1) {
         const sel = safeLower(selectedL1);
@@ -1164,6 +1185,43 @@ export default function Home() {
                 className="w-full rounded-xl border border-white/30 bg-white py-3.5 pl-12 pr-4 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-[#d99b26] focus:ring-4 focus:ring-[#d99b26]/30 sm:py-4"
               />
             </label>
+
+            {/* Search scope radio buttons */}
+            <div className="flex items-center gap-2 text-sm mt-2 sm:mt-0">
+              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+                <input
+                  type="radio"
+                  name="searchScope"
+                  value="all"
+                  checked={searchScope === 'all'}
+                  onChange={() => setSearchScope('all')}
+                  className="accent-[#5c4720] text-stone-600"
+                />
+                <span className="text-stone-700">{t('search_scope_all')}</span>
+              </label>
+              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+                <input
+                  type="radio"
+                  name="searchScope"
+                  value="category"
+                  checked={searchScope === 'category'}
+                  onChange={() => setSearchScope('category')}
+                  className="accent-[#5c4720] text-stone-600"
+                />
+                <span className="text-stone-700">{t('search_scope_category')}</span>
+              </label>
+              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+                <input
+                  type="radio"
+                  name="searchScope"
+                  value="sku"
+                  checked={searchScope === 'sku'}
+                  onChange={() => setSearchScope('sku')}
+                  className="accent-[#5c4720] text-stone-600"
+                />
+                <span className="text-stone-700">{t('search_scope_sku')}</span>
+              </label>
+            </div>
           </div>
 
           {/* Catalog Layout: Left Category Sidebar + Right Product Grid */}

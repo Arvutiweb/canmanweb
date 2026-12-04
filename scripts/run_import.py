@@ -233,7 +233,6 @@ def import_ods_data(ods_files):
     """Run import_ODS.py on the given ODS files."""
     importer = SCRIPTS / "import_ODS.py"
     ods_paths = [str(ods) for ods in ods_files]
-    print(f"Käivitame andmeimporti: {importer.name} {' '.join(ods_paths)}")
     try:
         result = subprocess.run([sys.executable, str(importer), *ods_paths], cwd=ROOT, check=True)
     except subprocess.CalledProcessError as error:

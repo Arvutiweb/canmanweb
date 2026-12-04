@@ -1195,9 +1195,9 @@ export default function Home() {
                   value="all"
                   checked={searchScope === 'all'}
                   onChange={() => setSearchScope('all')}
-                  className="accent-[#5c4720] text-stone-600"
+                  className="accent-white text-white"
                 />
-                <span className="text-stone-700">{t('search_scope_all')}</span>
+                <span className="text-white">{t('search_scope_all')}</span>
               </label>
               <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
                 <input
@@ -1206,9 +1206,9 @@ export default function Home() {
                   value="category"
                   checked={searchScope === 'category'}
                   onChange={() => setSearchScope('category')}
-                  className="accent-[#5c4720] text-stone-600"
+                  className="accent-white text-white"
                 />
-                <span className="text-stone-700">{t('search_scope_category')}</span>
+                <span className="text-white">{t('search_scope_category')}</span>
               </label>
               <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
                 <input
@@ -1217,9 +1217,9 @@ export default function Home() {
                   value="sku"
                   checked={searchScope === 'sku'}
                   onChange={() => setSearchScope('sku')}
-                  className="accent-[#5c4720] text-stone-600"
+                  className="accent-white text-white"
                 />
-                <span className="text-stone-700">{t('search_scope_sku')}</span>
+                <span className="text-white">{t('search_scope_sku')}</span>
               </label>
             </div>
           </div>

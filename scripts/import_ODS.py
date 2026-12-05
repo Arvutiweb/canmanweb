@@ -601,7 +601,22 @@ def main():
                 continue
             if action == "t":
                 if sku not in sku_map:
-                    print(f"HOIATUS: ID=t SKU {sku} ({ods.name}) ei leidu tootekataloogis.")
+                    # SKU not found: create a new product from ODS row (same as ID=n)
+                    print(f"HOIATUS: ID=t SKU {sku} ({ods.name}) ei leidu tootekataloogis; loon uue toote.")
+                    product = create_product(row, cols, [resolve_image(name) for name in parts])
+                    auto_products.append(product)
+                    sku_map[sku] = [("auto", auto_products, len(auto_products) - 1)]
+                    updated_auto_products = True
+                    processed = processed_ids.setdefault(
+                        ods,
+                        {
+                            "rows": {},
+                            "id_column": list(df.columns).index(c_id),
+                            "ido_column": list(df.columns).index(cols["ido"]),
+                        },
+                    )
+                    processed["rows"][row_index] = action
+                    print(f"{ods.name}: {sku} t -> uus toode lisatud (SKU puudus kataloogis)")
                     continue
                 updated = False
                 for catalog_type, catalog_ref, idx in sku_map[sku]:
@@ -633,7 +648,11 @@ def main():
             # Validate required fields for ID=n before creating/updating
             if action == "n":
                 if not validate_new_product_fields(row, cols, sku, ods.name):
-                    continue  # ID marker stays as 'n', will be retried after ODS repair
+                    # Validation failed: use defaults instead of skipping so ID marker moves to ido
+                    print(
+                        f"HOIATUS: ID=n SKU {sku} ({ods.name}) - puuduvad kohustuslikud väljad; "
+                        f"kasutan vaikeväärtusi ja jätkan edasi."
+                    )
 
             if action in ("n", "i") and sku not in sku_map:
                 product = create_product(row, cols, [resolve_image(name) for name in parts])

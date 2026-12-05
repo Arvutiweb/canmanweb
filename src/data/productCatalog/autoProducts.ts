@@ -2462,8 +2462,8 @@ export const autoProducts: any[] = [
     "brand": "",
     "price": 30.0,
     "regularPrice": 30.0,
-    "salePrice": 24.0,
-    "finalPrice": 24.0,
+    "salePrice": 25.0,
+    "finalPrice": 25.0,
     "stock": 3,
     "condition": "uus",
     "category": "Mälukaartid",
@@ -2491,7 +2491,7 @@ export const autoProducts: any[] = [
     "image": "/images/Mälukaart_CompactFlash_4.0_GB_Extreme_III_SanDisk.webp",
     "imageUrl": "/images/Mälukaart_CompactFlash_4.0_GB_Extreme_III_SanDisk.webp",
     "rawImages": [],
-    "sale_price": 24.0
+    "sale_price": 25.0
   },
   {
     "id": "525133",

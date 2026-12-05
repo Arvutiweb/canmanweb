@@ -179,9 +179,10 @@ def validate_new_product_fields(row, cols, sku, ods_name):
         errors.append("hind (Price) puudub või on vigane")
 
     if errors:
+        name = value("name")
         print(
-            f"HOIATUS: ID=n SKU {sku} ({ods_name}) - {', '.join(errors)}; "
-            f"ID j\u00e4\u00e4b 'n' ja ootab ODS parandamist."
+            f"HOIATUS: ID=n SKU {sku} (nimi: {name or '(puuduv)'}) ({ods_name}) - "
+            f"{', '.join(errors)}; k\u00e4sku ei t\u00f6\u00f6tatud, ID j\u00e4\u00e4b 'n' ja ootab ODS parandamist."
         )
         return False
     return True
@@ -576,7 +577,10 @@ def main():
                 continue
             if action == "p":
                 if sku not in sku_map:
-                    print(f"HOIATUS: ID=p SKU {sku} ({ods.name}) ei leidu tootekataloogis.")
+                    name = clean_text(row[cols.get("name", "")]) if cols.get("name") else ""
+                    print(
+                        f"HOIATUS: ID=p SKU {sku} (nimi: {name or '(puuduv)'}) ({ods.name}) ei leidu tootekataloogis; k\u00e4sku ei t\u00f6\u00f6tatud."
+                    )
                     continue
                 updated = False
                 for catalog_type, catalog_ref, idx in sku_map[sku]:
@@ -724,7 +728,10 @@ def main():
                     print(f"{ods.name}: {sku} i -> toimitud (muudatusi ei olnud)")
                 continue
             if sku not in sku_map:
-                print(f"HOIATUS: ID={action} SKU {sku} ({ods.name}) ei leidu tootekataloogis.")
+                name = clean_text(row[cols.get("name", "")]) if cols.get("name") else ""
+                print(
+                    f"HOIATUS: ID={action} SKU {sku} (nimi: {name or '(puuduv)'}) ({ods.name}) ei leidu tootekataloogis; k\u00e4sku ei t\u00f6\u00f6tatud."
+                )
                 continue
             if not raw:
                 continue

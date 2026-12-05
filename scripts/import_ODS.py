@@ -157,6 +157,36 @@ def resolve_image(name):
     return f"/images/{real}"
 
 
+def validate_new_product_fields(row, cols, sku, ods_name):
+    """Validate required fields for ID=n (new product).
+    
+    Returns True if all required fields are present. Logs an error and returns
+    False if any required field is missing, so the ID marker stays as 'n'
+    and the row can be retried after the ODS is repaired.
+    """
+    value = lambda column: clean_text(row[cols[column]]) if column in cols else ""
+
+    category = value("category")
+    name = value("name")
+    price = parse_number(value("price"))
+
+    errors = []
+    if not category:
+        errors.append("kategooria (Category) puudub")
+    if not name:
+        errors.append("nimi (Name) puudub")
+    if price is None:
+        errors.append("hind (Price) puudub või on vigane")
+
+    if errors:
+        print(
+            f"HOIATUS: ID=n SKU {sku} ({ods_name}) - {', '.join(errors)}; "
+            f"ID j\u00e4\u00e4b 'n' ja ootab ODS parandamist."
+        )
+        return False
+    return True
+
+
 def create_product(row, cols, images):
     value = lambda column: clean_text(row[cols[column]]) if column in cols else ""
     sku = value("sku")
@@ -599,6 +629,12 @@ def main():
                 continue
             raw = str(row[c_images]).strip()
             parts = [x.strip() for x in raw.replace(";", ",").split(",") if x.strip()]
+
+            # Validate required fields for ID=n before creating/updating
+            if action == "n":
+                if not validate_new_product_fields(row, cols, sku, ods.name):
+                    continue  # ID marker stays as 'n', will be retried after ODS repair
+
             if action in ("n", "i") and sku not in sku_map:
                 product = create_product(row, cols, [resolve_image(name) for name in parts])
                 auto_products.append(product)

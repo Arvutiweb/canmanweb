@@ -454,12 +454,23 @@ def main():
         df = pd.read_excel(ods, engine='odf', dtype=str).fillna("")
         cols = {c.lower(): c for c in df.columns}
         c_id = cols.get("id")
+        c_ido = cols.get("ido")
         c_images = cols.get("images")
 
-        # Skip files that have no active ID commands (nothing to process)
-        has_active_ids = c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p", "t"]).any()
+        _id_actions = ["i", "n", "p", "t"]
+        id_actions = df[c_id].str.strip().str.lower().isin(_id_actions) if c_id else pd.Series([False] * len(df))
+        ido_actions = df[c_ido].str.strip().str.lower().isin(_id_actions) if c_ido else pd.Series([False] * len(df))
+
+        # Skip files that have no active ID commands (nothing to process).
+        # Active actions may live in either the "id" column or, after a prior run,
+        # moved to the "ido" column.
+        has_active_ids = (id_actions | ido_actions).any()
+        image_id_mask = df[c_id].str.strip().str.lower().isin(["i", "n"]) if c_id else pd.Series([False] * len(df))
+        image_id_mask = image_id_mask | (
+            df[c_ido].str.strip().str.lower().isin(["i", "n"]) if c_ido else pd.Series([False] * len(df))
+        )
         has_image_rows = c_id and c_images and (
-            df[c_id].str.strip().str.lower().isin(["i", "n"])
+            image_id_mask
             & df[c_images].str.strip().ne("")
         ).any()
         if not has_active_ids and not has_image_rows:

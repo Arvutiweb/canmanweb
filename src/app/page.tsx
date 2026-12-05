@@ -199,7 +199,7 @@ export default function Home() {
 
         let matches = false;
         if (searchScope === 'all') {
-          matches = matchesTitle || matchesBrand || matchesSpecs || matchesCat;
+          matches = matchesTitle || matchesBrand || matchesSpecs || matchesCat || matchesSku;
         } else if (searchScope === 'category') {
           // Only search within the currently selected L1 category
           if (selectedL1) {

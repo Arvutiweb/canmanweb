@@ -457,20 +457,12 @@ def main():
         c_ido = cols.get("ido")
         c_images = cols.get("images")
 
-        _id_actions = ["i", "n", "p", "t"]
-        id_actions = df[c_id].str.strip().str.lower().isin(_id_actions) if c_id else pd.Series([False] * len(df))
-        ido_actions = df[c_ido].str.strip().str.lower().isin(_id_actions) if c_ido else pd.Series([False] * len(df))
-
-        # Skip files that have no active ID commands (nothing to process).
-        # Active actions may live in either the "id" column or, after a prior run,
-        # moved to the "ido" column.
-        has_active_ids = (id_actions | ido_actions).any()
-        image_id_mask = df[c_id].str.strip().str.lower().isin(["i", "n"]) if c_id else pd.Series([False] * len(df))
-        image_id_mask = image_id_mask | (
-            df[c_ido].str.strip().str.lower().isin(["i", "n"]) if c_ido else pd.Series([False] * len(df))
-        )
+        # Skip files that have no active ID commands in the "id" column.
+        # The "ido" column is history (already-processed markers moved there by
+        # move_processed_ids) and must not trigger re-processing.
+        has_active_ids = c_id and df[c_id].str.strip().str.lower().isin(["i", "n", "p", "t"]).any()
         has_image_rows = c_id and c_images and (
-            image_id_mask
+            df[c_id].str.strip().str.lower().isin(["i", "n"])
             & df[c_images].str.strip().ne("")
         ).any()
         if not has_active_ids and not has_image_rows:

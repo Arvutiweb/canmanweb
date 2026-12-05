@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 93 toodet
+// 17 failist, 94 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -105,6 +105,9 @@ export const autoProducts: any[] = [
       "Mälu DIMM",
       "PC2"
     ],
+    "categoryOrder": 5,
+    "categoryHighlight": false,
+    "categoryColor": "",
     "tags": "DDR2",
     "color": "",
     "specs": {},
@@ -3773,6 +3776,49 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/IdeaPad-Slim-5_R5.webp",
     "imageUrl": "/images/IdeaPad-Slim-5_R5.webp",
+    "rawImages": []
+  },
+  {
+    "id": "571091",
+    "sku": "571091",
+    "title": "PC Cooler AMD Wraith Stealth Socket AM4 ja AM5",
+    "name": "PC Cooler AMD Wraith Stealth Socket AM4 ja AM5",
+    "slug": "pc-cooler-amd-wraith-stealth-socket-am4-ja-am5-571091",
+    "brand": "",
+    "price": 5.0,
+    "regularPrice": 5.0,
+    "salePrice": null,
+    "finalPrice": 5.0,
+    "stock": 0,
+    "condition": "uus",
+    "category": "Lauarvuti osad kasut.",
+    "categories": "Lauarvuti osad kasut. > Jahuti AMD > Socket AM4, AM5",
+    "categorySlug": "lauarvuti-osad-kasut/jahuti-amd/socket-am4-am5",
+    "categoryL1": "Lauarvuti osad kasut.",
+    "topCategory": "Lauarvuti osad kasut.",
+    "categoryL2": "Jahuti AMD",
+    "subCategory": "Jahuti AMD",
+    "categoryL3": "Socket AM4, AM5",
+    "categoryL4": "",
+    "categoryPath": [
+      "Lauarvuti osad kasut.",
+      "Jahuti AMD",
+      "Socket AM4, AM5"
+    ],
+    "categoryOrder": 5,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Jahuti",
+    "color": "",
+    "specs": {},
+    "shortDescription": "PC Cooler AMD Wraith Stealth Socket AM4 ja AM5 65W",
+    "description": "",
+    "images": [
+      "/images/AMD_Cooler.webp",
+      "/images/AMD_Cooler_org.webp"
+    ],
+    "image": "/images/AMD_Cooler.webp",
+    "imageUrl": "/images/AMD_Cooler.webp",
     "rawImages": []
   }
 ];

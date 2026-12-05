@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 94 toodet
+// 17 failist, 95 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -1667,7 +1667,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Esprimo-P700.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320002",
@@ -1712,7 +1713,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Esprimo-P700.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320075",
@@ -1756,7 +1758,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Ordi-Metal_must.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320103",
@@ -1800,7 +1803,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/DellOptiPlex3010SFF_2.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320100",
@@ -1844,7 +1848,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/HP6300Pro_2.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320101",
@@ -1888,7 +1893,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/HP-ProDesk-G1-i5_4570.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320102",
@@ -1932,7 +1938,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Dell_Optiplex-7020.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320120",
@@ -1976,7 +1983,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/ProDesk-600-G3.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320121",
@@ -2020,7 +2028,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/ProDesk-600-G3.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320130",
@@ -2067,7 +2076,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Ordi-Type-O-7gen_Game.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320124",
@@ -2113,7 +2123,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/HP_i5_2500_ees.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320125",
@@ -2159,7 +2170,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/HP_i5_2500_ees.webp",
     "rawImages": [],
     "categoryOrder": "4",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "categoryColor": "#AF7644"
   },
   {
     "id": "320000",
@@ -2232,6 +2244,9 @@ export const autoProducts: any[] = [
       "Mängud",
       "PC vanad"
     ],
+    "categoryOrder": 20,
+    "categoryHighlight": false,
+    "categoryColor": "",
     "tags": "",
     "color": "",
     "specs": {},
@@ -3819,6 +3834,48 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/AMD_Cooler.webp",
     "imageUrl": "/images/AMD_Cooler.webp",
+    "rawImages": []
+  },
+  {
+    "id": "870098",
+    "sku": "870098",
+    "title": "HALF-LIFEGame Ground Control",
+    "name": "HALF-LIFEGame Ground Control",
+    "slug": "half-lifegame-ground-control-870098",
+    "brand": "SIERRA",
+    "price": 25.0,
+    "regularPrice": 25.0,
+    "salePrice": null,
+    "finalPrice": 25.0,
+    "stock": 2,
+    "condition": "uus",
+    "category": "Mängud",
+    "categories": "Mängud > PC vanad",
+    "categorySlug": "mangud/pc-vanad",
+    "categoryL1": "Mängud",
+    "topCategory": "Mängud",
+    "categoryL2": "PC vanad",
+    "subCategory": "PC vanad",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Mängud",
+      "PC vanad"
+    ],
+    "categoryOrder": 20,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "HALF-LIFEGame Ground Control",
+    "description": "",
+    "images": [
+      "/images/Game_Ground_Control.webp",
+      "/images/Game_Half-Life_OPPOSING_FORCE.webp"
+    ],
+    "image": "/images/Game_Ground_Control.webp",
+    "imageUrl": "/images/Game_Ground_Control.webp",
     "rawImages": []
   }
 ];

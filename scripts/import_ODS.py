@@ -160,9 +160,10 @@ def resolve_image(name):
 def validate_new_product_fields(row, cols, sku, ods_name):
     """Validate required fields for ID=n (new product).
     
-    Returns True if all required fields are present. Logs an error and returns
-    False if any required field is missing, so the ID marker stays as 'n'
-    and the row can be retried after the ODS is repaired.
+    Returns True if all required fields are present.
+    Returns False and logs a single warning if any required field is missing,
+    so the ID marker stays as 'n' and the row can be retried after the ODS
+    is repaired.
     """
     value = lambda column: clean_text(row[cols[column]]) if column in cols else ""
 
@@ -172,20 +173,21 @@ def validate_new_product_fields(row, cols, sku, ods_name):
 
     errors = []
     if not category:
-        errors.append("kategooria (Category) puudub")
+        errors.append(("kategooria (Category) puudub", "C"))
     if not name:
-        errors.append("nimi (Name) puudub")
+        errors.append(("nimi (Name) puudub", "N"))
     if price is None:
-        errors.append("hind (Price) puudub või on vigane")
+        errors.append(("hind (Price) puudub või on vigane", "P"))
 
     if errors:
         name = value("name")
+        first_col_letter = errors[0][1]
         print(
             f"HOIATUS: ID=n SKU {sku} (nimi: {name or '(puuduv)'}) ({ods_name}) - "
-            f"{', '.join(errors)}; k\u00e4sku ei t\u00f6\u00f6tatud, ID j\u00e4\u00e4b 'n' ja ootab ODS parandamist."
+            f"{', '.join(e[0] for e in errors)}; k\u00e4sku ei t\u00f6\u00f6tatud, ID j\u00e4\u00e4b 'n' ja ootab ODS parandamist."
         )
-        return False
-    return True
+        return False, first_col_letter
+    return True, None
 
 
 def create_product(row, cols, images):
@@ -445,6 +447,40 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
     print(f"{ods.name}: moved {len(processed_rows)} processed ID marker(s) to ido")
 
 
+def fix_failed_ids(ods, failed_rows, id_column):
+    """Change ID marker from 'n' to 'nX' (e.g. 'nP') for rows where validation failed.
+    
+    X is the first letter of the problematic column (P=Price, C=Category, N=Name).
+    This signals to the user that the ODS file needs fixing before re-import.
+    """
+    if not failed_rows:
+        return
+
+    document = load(str(ods))
+    tables = document.spreadsheet.getElementsByType(Table)
+    if not tables:
+        raise ValueError(f"Töölehte ei leitud: {ods}")
+    rows = tables[0].getElementsByType(TableRow)
+    for data_index, col_letter in failed_rows.items():
+        row_index = data_index + 1
+        if row_index >= len(rows):
+            print(f"HOIATUS: ODS-rida {row_index + 1} puudub failis {ods}, jätame vahele.")
+            continue
+        row = rows[row_index]
+        id_cell = get_cell_at(row, id_column, row_index + 1)
+        current_id = extractText(id_cell).strip().lower()
+        if current_id == "n":
+            new_id = f"n{col_letter}"
+            set_cell_text(id_cell, new_id)
+            print(f"{ods.name}: rida {row_index + 1} ID 'n' -> '{new_id}' (validation failed)")
+
+    try:
+        document.save(str(ods))
+    except PermissionError as error:
+        print(f"HOIATUS: ei saanud salvestada {ods}; sulge fail Excelis/LibreOfficis ja proovi uuesti.")
+        return
+
+
 def main():
     global stem_map, normalized_stem_map
 
@@ -552,6 +588,7 @@ def main():
 
     updated_auto_products = False
     processed_ids = {}
+    failed_ids = {}
     for ods, df, cols in spreadsheets:
         c_id = cols.get("id")
         c_sku = cols.get("sku")
@@ -651,12 +688,18 @@ def main():
 
             # Validate required fields for ID=n before creating/updating
             if action == "n":
-                if not validate_new_product_fields(row, cols, sku, ods.name):
-                    # Validation failed: use defaults instead of skipping so ID marker moves to ido
-                    print(
-                        f"HOIATUS: ID=n SKU {sku} ({ods.name}) - puuduvad kohustuslikud väljad; "
-                        f"kasutan vaikeväärtusi ja jätkan edasi."
+                valid, col_letter = validate_new_product_fields(row, cols, sku, ods.name)
+                if not valid:
+                    # Validation failed: skip execution, track ID for marker fix (n -> nX)
+                    failed = failed_ids.setdefault(
+                        ods,
+                        {
+                            "rows": {},
+                            "id_column": list(df.columns).index(c_id),
+                        },
                     )
+                    failed["rows"][row_index] = col_letter
+                    continue
 
             if action in ("n", "i") and sku not in sku_map:
                 product = create_product(row, cols, [resolve_image(name) for name in parts])
@@ -786,6 +829,9 @@ def main():
             processed["id_column"],
             processed["ido_column"],
         )
+
+    for ods, failed in failed_ids.items():
+        fix_failed_ids(ods, failed["rows"], failed["id_column"])
 
 if __name__ == "__main__":
     main()

@@ -1,27 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-python "run_import.py" ^
-    "WPI_Arvuti_lisaseadmed.ods" ^
-    "WPI_Arvutiosad.ods" ^
-    "WPI_Cables.ods" ^
-    "WPI_Connect.ods" ^
-    "WPI_Desktops.ods" ^
-    "WPI_Games.ods" ^
-    "WPI_Lisaseadmed.ods" ^
-    "WPI_Media.ods" ^
-    "WPI_Monitorid.ods" ^
-    "WPI_Multimedia.ods" ^
-    "WPI_Multimedia1.ods" ^
-    "WPI_Notebook_osad.ods" ^
-    "WPI_Notebooks.ods" ^
-    "WPI_NotebookU.ods" ^
-    "WPI_Side.ods" ^
-    "WPI_Toiteseadmed.ods" ^
-    "WPI_Toonerid.ods" ^
-    "WPI_Video.ods" ^
-    "WPI_Wifi.ods" ^
-    "WPimpnotebookU.ods"
+python "run_import.py"
 set "IMPORT_EXIT_CODE=%ERRORLEVEL%"
 echo.
 echo ============================================

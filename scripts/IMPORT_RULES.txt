@@ -1,0 +1,49 @@
+================================================================================
+IMPORT SCRIPT RULES - Canman Product Data Import Pipeline
+================================================================================
+
+1. NO HARDCODED .ods FILENAMES
+--------------------------------------------------------------------------------
+The script must NOT hardcode specific .ods filenames (e.g. WPI_Desktops.ods).
+Instead, when no file is passed on the command line, the script automatically
+discovers .ods files in the scripts/ directory that were modified within the
+last hour (RECENT_ODS_WINDOW_HOURS = 1 hour).
+
+Files are sorted by modification time (oldest first) for deterministic order.
+
+If no .ods files were modified in the last hour, the script prints a message
+and exits with code 10 (no work to do).
+
+2. IMPORT PIPELINE (3 steps)
+--------------------------------------------------------------------------------
+Step 1: Convert images from incoming/ to public/images/ (WebP via convert-to-webp.py)
+Step 2: Normalize ODS "Images" column — separator becomes ", ", every filename ends with .webp
+Step 3: Import ODS data based on ID field commands (ID=n new product, ID=p price update, ID=i images only)
+
+3. COMMAND-LINE USAGE
+--------------------------------------------------------------------------------
+  python run_import.py [ods_file1.ods] [ods_file2.ods] ...
+
+If specific .ods files are passed as arguments, only those files are processed
+(they are still validated to exist). The 1-hour discovery rule is skipped when
+files are explicitly provided.
+
+4. EXIT CODES
+--------------------------------------------------------------------------------
+  0   — Import completed successfully
+  10  — No .ods files modified in the last hour (nothing to import)
+  other — Import failed
+
+5. BATCH FILE (run_importer.bat)
+--------------------------------------------------------------------------------
+The .bat wrapper must NOT list specific .ods filenames. It should simply call
+python run_import.py without arguments so the automatic 1-hour discovery rule
+applies.
+
+6. DATA MODIFICATIONS
+--------------------------------------------------------------------------------
+The import script modifies product data (prices, images, new products). No
+separate "commit" step should be required — changes are written directly by
+the import pipeline.
+
+================================================================================

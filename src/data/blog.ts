@@ -1,0 +1,283 @@
+import type { Metadata } from 'next';
+
+export type BlogLanguage = 'et' | 'en';
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  category: string;
+  categoryEt: string;
+  categoryEn: string;
+  title: Record<BlogLanguage, string>;
+  excerpt: Record<BlogLanguage, string>;
+  content: Record<BlogLanguage, string>;
+  date: string;
+  readTime: string;
+  author: string;
+  image: string;
+  imageAlt: Record<BlogLanguage, string>;
+  tags: string[];
+  seo: {
+    title: Record<BlogLanguage, string>;
+    description: Record<BlogLanguage, string>;
+    canonical: string;
+  };
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: '1',
+    slug: 'koduserver-oma-pilv-ja-failikeskus',
+    category: 'koduserver',
+    categoryEt: 'Koduserver',
+    categoryEn: 'Home Server',
+    title: {
+      et: 'Koduserveri lahendus: oma pilv ja failikeskus',
+      en: 'Home Server Solution: Your Own Cloud and File Center',
+    },
+    excerpt: {
+      et: 'Kuidas ehitada oma koduserver Raspberry Pi või vana arvuti põhjal. Failide jagamine, varukoopiad, mediaserver ja privaatne pilv ilma kuusmaksueta.',
+      en: 'How to build a home server based on Raspberry Pi or an old computer. File sharing, backups, media server, and private cloud without monthly fees.',
+    },
+    content: {
+      et: `<h2>Miks ehitada oma koduserver?</h2><p>Koduserver annab sul täieliku juurdekäiku oma andmetele ilma kuu- või aastamaksu peale.</p><h2>Mis tarvitset?</h2><ul><li>Raspberry Pi 4 või 5 (või vana arvuti, kus on vähemalt 2 GB Mälu)</li><li>MicroSD kaart (mīnimum 32 GB)</li><li>Virtetoitekaabel ja võrgu-kaabel</li><li>Suur kõvaketas või SSD</li></ul><h2>Juhend samm-sammult</h2><ol><li>Paigalda Raspberry Pi OS lite versioon microSD kaardile.</li><li>Lülita SSH sisse.</li><li>Paigalda Samba failiserveri.</li><li>Paigalda Nextcloud või OwnCloud privaatse pilviks.</li><li>Seadista automaatsed varukoopiad.</li><li>Käivita mediaserver (Plex, Jellyfin või Emby).</li></ol><h2>Kulu ja säästmised</h2><p>Algsed kulud on umbes 80–150 €. Võrda seda kuumakulu pilveteenusega, ja koduserver maksab ennasti ära 1–1,5 aastas.</p><p>Soovite abi? <a href="/kontakt" className="text-[#d99b26] font-bold">Kontaktige Canman IT-teenustega</a>.</p>`,
+      en: `<h2>Why build your own home server?</h2><p>A home server gives you full control over your data without monthly or annual fees.</p><h2>What you need</h2><ul><li>Raspberry Pi 4 or 5 (or an old computer with at least 2 GB RAM)</li><li>MicroSD card (minimum 32 GB)</li><li>Power cable and network cable</li><li>Large hard drive or SSD</li></ul><h2>Step-by-step guide</h2><ol><li>Install Raspberry Pi OS Lite onto the microSD card.</li><li>Enable SSH.</li><li>Install Samba file server.</li><li>Install Nextcloud or OwnCloud for your private cloud.</li><li>Set up automatic backups.</li><li>Run a media server (Plex, Jellyfin, or Emby).</li></ol><h2>Cost and savings</h2><p>Initial costs are around €80–150. Compared to a cloud service subscription, the home server pays for itself in 1–1.5 years.</p><p>Need help? <a href="/kontakt" className="text-[#d99b26] font-bold">Contact Canman IT Services</a>.</p>`,
+    },
+    date: '2026-11-15',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/home-server.jpg',
+    imageAlt: { et: 'Koduserver Raspberry Pi ja kõvaketas', en: 'Home server Raspberry Pi and hard drive' },
+    tags: ['koduserver', 'Raspberry Pi', 'varukoopia', 'pilv'],
+    seo: {
+      title: { et: 'Koduserveri lahendus – oma pilv ja failikeskus | Canman', en: 'Home Server Solution – Your Own Cloud | Canman' },
+      description: { et: 'Juheid koduserveri ehitamiseks Raspberry Pi põhjal.', en: 'Step-by-step guide to building a home server with Raspberry Pi.' },
+      canonical: 'https://canman.eu/blog/koduserver-oma-pilv-ja-failikeskus',
+    },
+  },
+  {
+    id: '2',
+    slug: 'linux-server-debian-algajatele',
+    category: 'server',
+    categoryEt: 'Serverid',
+    categoryEn: 'Servers',
+    title: {
+      et: 'Linuxi server Debiani peal: juhend algajatele',
+      en: 'Linux Server on Debian: Guide for Beginners',
+    },
+    excerpt: {
+      et: 'Debiani paigaldus, SSH seadistus, tulemüür (UFW) ja veebiserveri (Nginx/Apache) käivitamine samm-sammult.',
+      en: 'Debian installation, SSH setup, firewall (UFW), and running a web server (Nginx/Apache) step by step.',
+    },
+    content: {
+      et: `<h2>Miks Debian?</h2><p>Debian on üks stabiirstest ja turvalisematest Linuxi distrooditest.</p><h2>Paigaldus</h2><ol><li>Laadi alla Debian ISO ametlikust veebisaidilt.</li><li>Kirivita see USB-mälukaardile.</li><li>Käivita arvuti USB-st ja vali "Graphical Install".</li><li>Vali keel, klaviatuuri jaotus ja võrgu seaded.</li><li>Loo kasutajakonto ja seadista root parool.</li><li>Vali tarkvara: "SSH server", "standard system utilities" ja "web server".</li></ol><h2>SSH seadistamine</h2><pre><code>ssh kasutaja@serveri-ip-aadress</code></pre><h2>Tulemüür (UFW)</h2><pre><code>sudo ufw allow ssh<br>sudo ufw allow http<br>sudo ufw allow https<br>sudo ufw enable</code></pre><h2>Veebiserver (Nginx)</h2><pre><code>sudo apt update<br>sudo apt install nginx<br>sudo systemctl start nginx<br>sudo systemctl enable nginx</code></pre><p>Nginx on nüüd kättesaadav brauseris aadressil <code>http://serveri-ip</code>.</p>`,
+      en: `<h2>Why Debian?</h2><p>Debian is one of the most stable and secure Linux distributions.</p><h2>Installation</h2><ol><li>Download the Debian ISO from the official website.</li><li>Flash it to a USB drive.</li><li>Boot from USB and select "Graphical Install".</li><li>Choose language, keyboard layout, and network settings.</li><li>Create a user account and set the root password.</li><li>Select software: "SSH server", "standard system utilities", and "web server".</li></ol><h2>SSH setup</h2><pre><code>ssh username@server-ip-address</code></pre><h2>Firewall (UFW)</h2><pre><code>sudo ufw allow ssh<br>sudo ufw allow http<br>sudo ufw allow https<br>sudo ufw enable</code></pre><h2>Web server (Nginx)</h2><pre><code>sudo apt update<br>sudo apt install nginx<br>sudo systemctl start nginx<br>sudo systemctl enable nginx</code></pre><p>Nginx is now available at <code>http://server-ip</code>.</p>`,
+    },
+    date: '2026-11-10',
+    readTime: '7 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/debian-server.jpg',
+    imageAlt: { et: 'Debian serveri ekraan', en: 'Debian server screen' },
+    tags: ['Linux', 'Debian', 'SSH', 'veebiserver', 'Nginx'],
+    seo: {
+      title: { et: 'Linuxi server Debiani peal – juhend algajatele | Canman', en: 'Linux Server on Debian – Beginner Guide | Canman' },
+      description: { et: 'Debiani paigaldus, SSH, UFW tulemüür ja Nginx veebiserver samm-sammult.', en: 'Debian installation, SSH, UFW firewall, and Nginx web server step by step.' },
+      canonical: 'https://canman.eu/blog/linux-server-debian-algajatele',
+    },
+  },
+  {
+    id: '3',
+    slug: 'lenovo-sulearvutid-2026-uudised',
+    category: 'arvutid',
+    categoryEt: 'Arvutid',
+    categoryEn: 'Computers',
+    title: {
+      et: 'Lenovo sülearvutite uudised 2026: ThinkPad, IdeaPad, Legion',
+      en: 'Lenovo Laptop News 2026: ThinkPad, IdeaPad, Legion',
+    },
+    excerpt: {
+      et: 'Ülevaade Lenovo uuestest sülearvutitest: ekraanid, protsessorid ja akude eluiga.',
+      en: 'Overview of Lenovo\'s new laptops: screens, processors, and battery life.',
+    },
+    content: {
+      et: `<h2>Lenovo 2026 mudelid</h2><p>Lenovo on esitanud uusi sülearvuteid 2026. aasta mudelitega, mis hõlmavad ThinkPad, IdeaPad ja Legion sarju.</p><h3>ThinkPad sarja</h3><p>Äriklaseli sülearvutid, mis on ditseeritud nende kestvuse, klaviatuuri kvaliteedi ja turvalisuse tuvastustehnoloogiate pools.</p><h3>IdeaPad sarja</h3><p>Kodukasutusele mõeldud arvutid, mis pakuvad hästi hinnakvaliteedi suhet ja puudutavate ekraanide valikut.</p><h3>Legion sarja</h3><p>Mänguarvutid, milles on tugevad graafikakaardid ja kiirendatud ekraanid (144 Hz+).</p><h2>Mida valida?</h2><ul><li><strong>Töö ja äri:</strong> ThinkPad T-sarja</li><li><strong>Kodu ja õppimine:</strong> IdeaPad 3 või 5</li><li><strong>Mängud:</strong> Legion 5 või 7</li></ul><p>Canman pakub kontrollitud kasutatud Lenovo arvuteid garantiiga. <a href="/pood" className="text-[#d99b26] font-bold">Vaata valimat</a>.</p>`,
+      en: `<h2>Lenovo 2026 Models</h2><p>Lenovo has introduced new laptop models for 2026, covering ThinkPad, IdeaPad, and Legion series.</p><h3>ThinkPad series</h3><p>Business-class laptops known for durability, keyboard quality, and security technologies.</p><h3>IdeaPad series</h3><p>Home-use computers with good price-to-quality ratio and touchscreen options.</p><h3>Legion series</h3><p>Gaming laptops with powerful graphics cards and high-refresh-rate screens (144 Hz+).</p><h2>What to choose?</h2><ul><li><strong>Work and business:</strong> ThinkPad T-series</li><li><strong>Home and study:</strong> IdeaPad 3 or 5</li><li><strong>Gaming:</strong> Legion 5 or 7</li></ul><p>Canman offers tested used Lenovo computers with warranty. <a href="/pood" className="text-[#d99b26] font-bold">View our selection</a>.</p>`,
+    },
+    date: '2026-11-05',
+    readTime: '4 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/lenovo-laptops.jpg',
+    imageAlt: { et: 'Lenovo sülearvutid', en: 'Lenovo laptops' },
+    tags: ['Lenovo', 'ThinkPad', 'IdeaPad', 'Legion', 'sülearvutid'],
+    seo: {
+      title: { et: 'Lenovo sülearvutid 2026 – ThinkPad, IdeaPad, Legion | Canman', en: 'Lenovo Laptops 2026 – ThinkPad, IdeaPad, Legion | Canman' },
+      description: { et: 'Ülevaade Lenovo 2026 sülearvutite valikust: ThinkPad, IdeaPad ja Legion mudelid.', en: 'Overview of Lenovo 2026 laptop selection: ThinkPad, IdeaPad, and Legion models.' },
+      canonical: 'https://canman.eu/blog/lenovo-sulearvutid-2026-uudised',
+    },
+  },
+  {
+    id: '4',
+    slug: 'intel-uued-protsessorid-2026',
+    category: 'riistvara',
+    categoryEt: 'Riistvara',
+    categoryEn: 'Hardware',
+    title: {
+      et: 'Inteli uued protsessorid 2026: Core Ultra ja i-sarjad',
+      en: "Intel's New Processors 2026: Core Ultra and i-series",
+    },
+    excerpt: {
+      et: 'Mis on uut Inteli uuemates protsessori-sarjades ja mida valida oma arvutisse.',
+      en: "What's new in Intel's latest processor series and what to choose for your computer.",
+    },
+    content: {
+      et: `<h2>Intel 2026 protsessorid</h2><p>Intel on esitanud uusi protsessori-sarju 2026. aastal, sealhulgas Core Ultra ja värskendatud i-sarjad (i3, i5, i7, i9).</p><h3>Core Ultra</h3><p>Uue põlvkonna protsessorid, milles on eraldisatud NPU tehisintellekti töödeks ja P- ja E-yded jõudluse optimeerimiseks.</p><h3>i-sarjad</h3><p>Klassikalised protsessorid, mis on sobivad igavusele kasutusele ja mänguarvutitele.</p><h2>Mida valida?</h2><ul><li><strong>Põhiajaline kasutamine:</strong> Intel Core i3 või i5</li><li><strong>Töölaua arvutid ja multimeedia:</strong> Intel Core i7</li><li><strong>Mängud ja ressurssid claiming töö:</strong> Intel Core i9 või Core Ultra</li></ul><p>Küsi meilt pakkumist uue arvutiga või protsessori vahetusega. <a href="/kontakt" className="text-[#d99b26] font-bold">Kontaktige meid</a>.</p>`,
+      en: `<h2>Intel 2026 Processors</h2><p>Intel has introduced new processor series in 2026, including Core Ultra and updated i-series (i3, i5, i7, i9).</p><h3>Core Ultra</h3><p>Next-generation processors with a dedicated NPU for AI tasks and P- and E-cores for performance optimization.</p><h3>i-series</h3><p>Classic processors suitable for everyday use and gaming computers.</p><h2>What to choose?</h2><ul><li><strong>Everyday use:</strong> Intel Core i3 or i5</li><li><strong>Desktop computers and multimedia:</strong> Intel Core i7</li><li><strong>Gaming and demanding work:</strong> Intel Core i9 or Core Ultra</li></ul><p>Ask us for a quote for a new computer or processor replacement. <a href="/kontakt" className="text-[#d99b26] font-bold">Contact us</a>.</p>`,
+    },
+    date: '2026-10-28',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/intel-processors.jpg',
+    imageAlt: { et: 'Intel protsessorid', en: 'Intel processors' },
+    tags: ['Intel', 'Core Ultra', 'protsessorid', 'riistvara'],
+    seo: {
+      title: { et: 'Inteli uued protsessorid 2026 – Core Ultra ja i-sarjad | Canman', en: "Intel's New Processors 2026 – Core Ultra and i-series | Canman" },
+      description: { et: 'Inteli 2026 protsessori-sarjad: Core Ultra, i3/i5/i7/i9, P- ja E-yded.', en: "Intel's 2026 processor series: Core Ultra, i3/i5/i7/i9, P- and E-cores." },
+      canonical: 'https://canman.eu/blog/intel-uued-protsessorid-2026',
+    },
+  },
+  {
+    id: '5',
+    slug: 'multimeedia-seadmed-2026',
+    category: 'lisaseadmed',
+    categoryEt: 'Lisaseadmed',
+    categoryEn: 'Accessories',
+    title: {
+      et: 'Multimedia seadmed 2026: kõlarid, klahviväljad ja monitorid',
+      en: 'Multimedia Devices 2026: Speakers, Headphones, and Monitors',
+    },
+    excerpt: {
+      et: 'Kuidas valida õiged kõlarid, klahviväljad, monitorid ja kaabelid kodutoele või kontorile.',
+      en: 'How to choose the right speakers, headphones, monitors, and cables for home or office.',
+    },
+    content: {
+      et: `<h2>Multimeedia seadmete valik 2026</h2><p>Õige multimeedia seadmete valik parandab töötaset, mängukogemust ja vabaaja kvaliteeti.</p><h3>Kõlarid</h3><p>Vali stereo süsteem kodutoele või kompaktse klahviväljade valikubüroo kasutamiseks.</p><h3>Klahviväljad</h3><p>Langeta- ja langeta-vabade mudelite valik, mille hulka on ka mängimiseks sobivad variandid.</p><h3>Monitorid</h3><p>22–27 tolliseid monitore soovitatakse kodutoele, 27–32 tolliseid disaineridele ja mängijatele.</p><h2>Kabelid ja ühendused</h2><p>HDMI, DisplayPort, USB-C ja Thunderbolt on levinud liidendid, mille valiku peab vastama seadme väljunditele.</p><p><a href="/pood/monitorid" className="text-[#d99b26] font-bold">Vaata monitorite valikut</a> • <a href="/pood/kaabel" className="text-[#d99b26] font-bold">Vaata kaabelite valikut</a></p>`,
+      en: `<h2>Multimedia Device Selection 2026</h2><p>Choosing the right multimedia devices improves work comfort, gaming experience, and leisure quality.</p><h3>Speakers</h3><p>Choose a stereo system for home use or a compact set for office use.</p><h3>Headphones</h3><p>Wired and wireless models, including gaming variants.</p><h3>Monitors</h3><p>22–27 inch monitors recommended for home use, 27–32 inch for designers and gamers.</p><h2>Cables and connections</h2><p>HDMI, DisplayPort, USB-C, and Thunderbolt are common interfaces that must match device outputs.</p><p><a href="/pood/monitorid" className="text-[#d99b26] font-bold">View monitor selection</a> • <a href="/pood/kaabel" className="text-[#d99b26] font-bold">View cable selection</a></p>`,
+    },
+    date: '2026-10-20',
+    readTime: '3 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/multimedia.jpg',
+    imageAlt: { et: 'Multimeedia seadmed', en: 'Multimedia devices' },
+    tags: ['monitorid', 'klaaviatuurid', 'kõlarid', 'kaabelid'],
+    seo: {
+      title: { et: 'Multimeedia seadmed 2026 – kõlarid, klahviväljad ja monitorid | Canman', en: 'Multimedia Devices 2026 – Speakers, Headphones, and Monitors | Canman' },
+      description: { et: 'Kuidas valida õiged kõlarid, klahviväljad, monitorid ja kaabelid kodutoele või kontorile.', en: 'How to choose the right speakers, headphones, monitors, and cables for home or office.' },
+      canonical: 'https://canman.eu/blog/multimeedia-seadmed-2026',
+    },
+  },
+  {
+    id: '6',
+    slug: 'arvutitohustuse-parandamine-viljutavad-nipid',
+    category: 'nipid',
+    categoryEt: 'Nipid',
+    categoryEn: 'Tips',
+    title: {
+      et: 'Arvuti toimustuse parandamine: 7 viljutavat nippi',
+      en: 'Improve Computer Performance: 7 Helpful Tips',
+    },
+    excerpt: {
+      et: 'Kiirendage oma arvutit lihtsate sammuga, mis ei vajava kallist riistvara vahetamist.',
+      en: 'Speed up your computer with simple steps that don’t require expensive hardware replacement.',
+    },
+    content: {
+      et: `<h2>Miks arvutid aeganevad?</h2><p>Aja kulu kogunevad ajutised failid, käivitamisel käivuvad programmid ja kettale küllane andmed aeglistavad arvutit.</p><h2>1. Käivitusprogrammid</h2><p>Lülita välja programmid, mis käivituvad automaatselt arvuti käivitamisel.</p><h2>2. Kettastuht</h2><p>Kustuta ajutised failid ja kasutage "Disk Cleanup" või vanade ketade osas "Defragment and Optimize Drives".</p><h2>3. SSD uuendamine</h2><p>Kõige suurem jõudluse tõus saab SSD ketkest. Vanade HDD asemal SSD vähendab käivitusaega minutidest sekunditesse.</p><h2>4. Mälu (RAM)</h2><p>8 GB on minimeem, 16 GB soovitatav suurematele rakendustele.</p><h2>5. Vírusi ja tarkvara</h2><p>Käivita täiskaitse skaneerimine ja uninstallige kasutamata programmid.</p><h2>6. Termopasta ja puhastus</h2><p>Kui arvuti kuumeneb, võib tolmust puhastus ja termopasta vahetus aidata.</p><h2>7. Operatsioonisüsteemi uuendused</h2><p>Pidage Windows ja draiverid ajantasel.</p><p>Soovite professionaalset arvutitohustust? <a href="/teenused" className="text-[#d99b26] font-bold">Vaata IT-teenuseid</a>.</p>`,
+      en: `<h2>Why computers slow down</h2><p>Over time, temporary files, startup programs, and full hard drives slow down your computer.</p><h2>1. Startup programs</h2><p>Disable programs that start automatically when your computer boots.</p><h2>2. Disk cleanup</h2><p>Delete temporary files and use "Disk Cleanup" or "Defragment and Optimize Drives".</p><h2>3. SSD upgrade</h2><p>The biggest performance boost comes from SSDs. Replacing old HDDs with SSDs reduces boot time from minutes to seconds.</p><h2>4. Memory (RAM)</h2><p>8 GB is minimum, 16 GB recommended for larger applications.</p><h2>5. Viruses and software</h2><p>Run a full antivirus scan and uninstall unused programs.</p><h2>6. Thermal paste and cleaning</h2><p>If your computer overheats, dust cleaning and thermal paste replacement can help.</p><h2>7. OS updates</h2><p>Keep Windows and drivers up to date.</p><p>Need professional computer optimization? <a href="/teenused" className="text-[#d99b26] font-bold">View IT Services</a>.</p>`,
+    },
+    date: '2026-10-15',
+    readTime: '4 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/computer-tips.jpg',
+    imageAlt: { et: 'Arvuti toimustuse parandamine', en: 'Computer performance improvement' },
+    tags: ['toimustamine', 'SSD', 'nipid', 'hooldus'],
+    seo: {
+      title: { et: 'Arvuti toimustuse parandamine – 7 nippi | Canman', en: 'Improve Computer Performance – 7 Tips | Canman' },
+      description: { et: 'Kiirendage oma arvutit lihtsate sammuga ilma kallist riistvara vahetamata.', en: 'Speed up your computer with simple steps without expensive hardware replacement.' },
+      canonical: 'https://canman.eu/blog/arvutitohustuse-parandamine-viljutavad-nipid',
+    },
+  },
+];
+
+export function getBlogPostBySlug(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
+export function getAllBlogSlugs(): string[] {
+  return BLOG_POSTS.map((post) => post.slug);
+}
+
+export function getBlogMetadata(lang: BlogLanguage, slug?: string): Metadata {
+  if (slug) {
+    const post = getBlogPostBySlug(slug);
+    if (!post) {
+      return {
+        title: 'Blogipostitus ei leitud | Canman',
+        description: 'Otsitav blogipostitus pole olemas.',
+      };
+    }
+    return {
+      title: post.seo.title[lang],
+      description: post.seo.description[lang],
+      alternates: {
+        canonical: post.seo.canonical,
+        languages: {
+          et: 'https://canman.eu/blog/' + post.slug,
+          en: 'https://canman.eu/en/blog/' + post.slug,
+        },
+      },
+      openGraph: {
+        title: post.seo.title[lang],
+        description: post.seo.description[lang],
+        type: 'article',
+        publishedTime: post.date,
+        authors: [post.author],
+        images: [
+          {
+            url: post.image,
+            width: 1200,
+            height: 630,
+            alt: post.imageAlt[lang],
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: post.seo.title[lang],
+        description: post.seo.description[lang],
+        images: [post.image],
+      },
+    };
+  }
+  return {
+    title: 'IT Blogi – IT uudised ja juhendid | Canman',
+    description: 'Praktikalisi artikleid koduserverite, Linuxi serverite, arvutihardware ja IT-uudiste kohta.',
+    openGraph: {
+      title: 'IT Blogi – IT uudised ja juhendid | Canman',
+      description: 'Praktikalisi artikleid koduserverite, Linuxi serverite, arvutihardware ja IT-uudiste kohta.',
+      type: 'website',
+      images: [
+        {
+          url: '/images/blog/blog-hero.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'Canman IT Blogi',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'IT Blogi – IT uudised ja juhendid | Canman',
+      description: 'Praktikalisi artikleid koduserverite, Linuxi serverite, arvutihardware ja IT-uudiste kohta.',
+      images: ['/images/blog/blog-hero.jpg'],
+    },
+  };
+}

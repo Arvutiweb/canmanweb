@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useThemePalette } from '../context/ThemePaletteContext';
@@ -218,21 +219,23 @@ export function Header() {
               <span className="font-medium">Arvutiõpetus & Nipid</span>
             </button>
 
-            <button
-              onClick={() => scrollTo('uudised')}
+            <Link
+              href="/blog"
               className="hover:text-white hover:underline flex items-center gap-1 transition"
+              prefetch={false}
             >
               <Newspaper className="w-3 h-3 text-[#d99b26]" />
               <span className="font-medium">Arvutiuudised</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => scrollTo('blogi')}
+            <Link
+              href="/blog"
               className="hover:text-white hover:underline flex items-center gap-1 transition"
+              prefetch={false}
             >
               <FileText className="w-3 h-3 text-[#d99b26]" />
               <span className="font-medium">IT Blogi</span>
-            </button>
+            </Link>
 
             <button
               onClick={() => scrollTo('ostujuhend')}
@@ -322,8 +325,20 @@ export function Header() {
             <p className="text-[11px] font-bold text-[#d99b26] mb-1.5">SEO & Teemad:</p>
             <div className="grid grid-cols-2 gap-1.5 text-[11px] text-[#F2D6C5]/90">
               <button onClick={() => scrollTo('arvutiopetus')} className="text-left py-1 hover:underline">📚 Arvutiõpetus & Nipid</button>
-              <button onClick={() => scrollTo('uudised')} className="text-left py-1 hover:underline">📰 Arvutiuudised</button>
-              <button onClick={() => scrollTo('blogi')} className="text-left py-1 hover:underline">✍️ IT Blogi</button>
+              <Link
+                href="/blog"
+                className="text-left py-1 hover:underline block"
+                prefetch={false}
+              >
+                📰 Arvutiuudised
+              </Link>
+              <Link
+                href="/blog"
+                className="text-left py-1 hover:underline block"
+                prefetch={false}
+              >
+                ✍️ IT Blogi
+              </Link>
               <button onClick={() => scrollTo('ostujuhend')} className="text-left py-1 hover:underline">💡 Ostujuhendid</button>
               <button onClick={() => scrollTo('kkk')} className="text-left py-1 hover:underline">❓ KKK</button>
             </div>

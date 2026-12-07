@@ -1377,7 +1377,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
                 <a
-                  href="#"
+                  href="/blog/koduserver-oma-pilv-ja-failikeskus"
                   className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1"
                 >
                   {local('Loe edasi →', 'Read more →', lang)}
@@ -1399,7 +1399,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
                 <a
-                  href="#"
+                  href="/blog/linux-server-debian-algajatele"
                   className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1"
                 >
                   {local('Loe edasi →', 'Read more →', lang)}
@@ -1421,7 +1421,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
                 <a
-                  href="#"
+                  href="/blog/lenovo-sulearvutid-2026-uudised"
                   className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1"
                 >
                   {local('Loe edasi →', 'Read more →', lang)}
@@ -1443,7 +1443,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
                 <a
-                  href="#"
+                  href="/blog/intel-uued-protsessorid-2026"
                   className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1"
                 >
                   {local('Loe edasi →', 'Read more →', lang)}
@@ -1465,7 +1465,7 @@ export default function Home() {
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
                 <a
-                  href="#"
+                  href="/blog/multimeedia-seadmed-2026"
                   className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1"
                 >
                   {local('Loe edasi →', 'Read more →', lang)}
@@ -1507,7 +1507,7 @@ export default function Home() {
                 {local('Uus artikkel selgitab, kuidas ehitada koduserver Raspberry Pi põhjal failide jagamiseks, varukoopiate tegemiseks ja mediaserveriks.', 'New article explains how to build a home server based on Raspberry Pi for file sharing, backups, and media server.', lang)}
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <a href="#" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
+                <a href="/blog/koduserver-oma-pilv-ja-failikeskus" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
                   {local('Loe uudist →', 'Read news →', lang)}
                   <ArrowRight className="w-3 h-3" />
                 </a>
@@ -1526,7 +1526,7 @@ export default function Home() {
                 {local('Juhend Debiani paigaldamiseks, SSH seadistamiseks ja tulemüüri konfigureerimiseks.', 'Guide for installing Debian, setting up SSH, and configuring the firewall.', lang)}
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <a href="#" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
+                <a href="/blog/linux-server-debian-algajatele" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
                   {local('Loe uudist →', 'Read news →', lang)}
                   <ArrowRight className="w-3 h-3" />
                 </a>
@@ -1545,7 +1545,7 @@ export default function Home() {
                 {local('Ülevaade Lenovo uuestest sülearvutitest: ekraanid, protsessorid ja akude eluiga.', 'Overview of Lenovo\'s new laptops: screens, processors, and battery life.', lang)}
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <a href="#" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
+                <a href="/blog/lenovo-sulearvutid-2026-uudised" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
                   {local('Loe uudist →', 'Read news →', lang)}
                   <ArrowRight className="w-3 h-3" />
                 </a>
@@ -1564,7 +1564,7 @@ export default function Home() {
                 {local('Mis on uut Inteli uuemates protsessori-sarjades ja mida valida oma arvutisse.', 'What\'s new in Intel\'s latest processor series and what to choose for your computer.', lang)}
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <a href="#" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
+                <a href="/blog/intel-uued-protsessorid-2026" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
                   {local('Loe uudist →', 'Read news →', lang)}
                   <ArrowRight className="w-3 h-3" />
                 </a>
@@ -1583,7 +1583,7 @@ export default function Home() {
                 {local('Kuidas valida õiged kõlarid, klahviväljad, monitorid ja kaabelid kodutoele või kontorile.', 'How to choose the right speakers, headphones, monitors, and cables for home or office.', lang)}
               </p>
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <a href="#" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
+                <a href="/blog/multimeedia-seadmed-2026" className="text-xs font-bold text-[#5c4720] hover:underline flex items-center gap-1">
                   {local('Loe uudist →', 'Read news →', lang)}
                   <ArrowRight className="w-3 h-3" />
                 </a>

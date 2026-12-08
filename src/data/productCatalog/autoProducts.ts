@@ -66,6 +66,9 @@ export const autoProducts: any[] = [
       "Printerid, toonerid",
       "Toonerid laserprindile"
     ],
+    "categoryOrder": 9,
+    "categoryHighlight": false,
+    "categoryColor": "",
     "tags": "Xerox",
     "color": "",
     "specs": {},
@@ -436,11 +439,11 @@ export const autoProducts: any[] = [
     "name": "Monitor 24\" Sam SyncMaster SA450 HD reg. kõrgusega",
     "slug": "monitor-24-sam-syncmaster-sa450-hd-reg-korgusega-555005",
     "brand": "Samsung",
-    "price": 20.0,
-    "regularPrice": 20.0,
+    "price": 19.0,
+    "regularPrice": 19.0,
     "salePrice": 15.0,
     "finalPrice": 15.0,
-    "stock": 0,
+    "stock": 1,
     "condition": "kasut.",
     "category": "Monitorid",
     "categories": "Monitorid > Monitorid 22”-25”",
@@ -467,7 +470,9 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Mon_Sam_S24E450b.webp",
     "imageUrl": "/images/Mon_Sam_S24E450b.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "5",
+    "categoryHighlight": "false"
   },
   {
     "id": "525250",
@@ -3538,11 +3543,11 @@ export const autoProducts: any[] = [
     "name": "Cartrige NT-C4092",
     "slug": "cartrige-nt-c4092-635604",
     "brand": "",
-    "price": 11.0,
-    "regularPrice": 11.0,
-    "salePrice": null,
-    "finalPrice": 11.0,
-    "stock": 1,
+    "price": 18.0,
+    "regularPrice": 18.0,
+    "salePrice": 12.0,
+    "finalPrice": 12.0,
+    "stock": 0,
     "condition": "uus",
     "category": "Printerid, toonerid",
     "categories": "Printerid, toonerid > Toonerid laserprindile",
@@ -3557,19 +3562,20 @@ export const autoProducts: any[] = [
       "Printerid, toonerid",
       "Toonerid laserprindile"
     ],
-    "tags": "Catridge",
+    "categoryOrder": 9,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "HP",
     "color": "",
     "specs": {},
     "shortDescription": "Cartrige NT-C4092 LaseJet 1100/3200 Canon 800/810/1110/1120",
     "description": "",
     "images": [
-      "/images/placeholder.webp"
+      "/images/Toner_Cartrige_NT-C4092.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
-    "rawImages": [],
-    "categoryOrder": "9",
-    "categoryHighlight": "false"
+    "image": "/images/Toner_Cartrige_NT-C4092.webp",
+    "imageUrl": "/images/Toner_Cartrige_NT-C4092.webp",
+    "rawImages": []
   },
   {
     "id": "410006",
@@ -3696,7 +3702,7 @@ export const autoProducts: any[] = [
     "regularPrice": 34.0,
     "salePrice": 22.0,
     "finalPrice": 22.0,
-    "stock": 1,
+    "stock": 0,
     "condition": "uus",
     "category": "Printerid, toonerid",
     "categories": "Printerid, toonerid > Toonerid laserprindile",
@@ -3711,16 +3717,19 @@ export const autoProducts: any[] = [
       "Printerid, toonerid",
       "Toonerid laserprindile"
     ],
+    "categoryOrder": 9,
+    "categoryHighlight": false,
+    "categoryColor": "",
     "tags": "Samsung",
     "color": "",
     "specs": {},
     "shortDescription": "Cartridge-Samsung-ML1710D3",
     "description": "Cartridge-Samsung-ML1710D3",
     "images": [
-      "/images/Cartridge-Samsung-ML1710D3.webp"
+      "/images/Toner_Cartridge-Samsung-ML1710D3.webp"
     ],
-    "image": "/images/Cartridge-Samsung-ML1710D3.webp",
-    "imageUrl": "/images/Cartridge-Samsung-ML1710D3.webp",
+    "image": "/images/Toner_Cartridge-Samsung-ML1710D3.webp",
+    "imageUrl": "/images/Toner_Cartridge-Samsung-ML1710D3.webp",
     "rawImages": []
   },
   {
@@ -3737,16 +3746,19 @@ export const autoProducts: any[] = [
     "stock": 0,
     "condition": "uus",
     "category": "Monitorid",
-    "categories": "",
-    "categorySlug": "",
+    "categories": "Monitorid > Monitorid -19”",
+    "categorySlug": "monitorid/monitorid-19",
     "categoryL1": "Monitorid",
     "topCategory": "Monitorid",
-    "categoryL2": "",
-    "subCategory": "",
+    "categoryL2": "Monitorid -19”",
+    "subCategory": "Monitorid -19”",
     "categoryL3": "",
     "categoryL4": "",
-    "categoryPath": [],
-    "tags": "",
+    "categoryPath": [
+      "Monitorid",
+      "Monitorid -19”"
+    ],
+    "tags": "ACER",
     "color": "",
     "specs": {},
     "shortDescription": "",
@@ -3756,7 +3768,9 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
     "imageUrl": "/images/Monitor_Acer_18-5-Wide_LCD.webp",
-    "rawImages": []
+    "rawImages": [],
+    "categoryOrder": "5",
+    "categoryHighlight": "false"
   },
   {
     "id": "340075",

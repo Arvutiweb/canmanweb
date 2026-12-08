@@ -41,6 +41,9 @@ export default function BlogClient() {
                   {post.category === 'riistvara' && <span className="w-6 h-6">⚙️</span>}
                   {post.category === 'lisaseadmed' && <span className="w-6 h-6">🔊</span>}
                   {post.category === 'nipid' && <span className="w-6 h-6">💡</span>}
+                  {post.category === 'it-uudised' && <span className="w-6 h-6">📰</span>}
+                  {post.category === 'windows-uuendused' && <span className="w-6 h-6">🔄</span>}
+                  {post.category === 'windows-parandus' && <span className="w-6 h-6">🛠️</span>}
                 </div>
                 <span className="text-[10px] font-bold text-[#d99b26] uppercase tracking-wider mb-2 block">
                   {lang === 'et' ? post.categoryEt : post.categoryEn}

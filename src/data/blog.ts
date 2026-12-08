@@ -205,6 +205,96 @@ export const BLOG_POSTS: BlogPost[] = [
       canonical: 'https://canman.eu/blog/arvutitohustuse-parandamine-viljutavad-nipid',
     },
   },
+  {
+    id: '7',
+    slug: 'it-uudised-2026-arvutitehnika-maailm',
+    category: 'it-uudised',
+    categoryEt: 'IT Uudised',
+    categoryEn: 'IT News',
+    title: {
+      et: 'IT uudised 2026: arvutitehnika maailmas toimuvad muudatused',
+      en: 'IT News 2026: Changes in the Computer Technology World',
+    },
+    excerpt: {
+      et: 'Ülevaade 2026. aasta olulisematest IT-uudistest: tehisintellekt, arvutite riistvara ja tarkanduse arendused.',
+      en: 'Overview of the most important IT news of 2026: artificial intelligence, computer hardware, and software developments.',
+    },
+    content: {
+      et: `<h2>IT uudised 2026</h2><p>2026. aastal toimuvad arvutitehnika alal olulised muudatused, mis mõjutavad nii ettevõtteid kui ka eraisikuid.</p><h3>Tehisintellekt ja masinõpe</h3><p>Tehisintellekt on muutunud igapäevasemaks tööriistaks. Uued AI-põhised rakendused aidata töötöid automaatiseerida ja andmeid analüüsida kiiremini.</p><h3>Arvutite riistvara</h3><p>Uued protsessorid ja graafikakaardid pakuvad suuremmat jõudlust ja energiatõhusust. SSD ketkest on tulnud standard, mis vähendab käivitusaega oluliselt.</p><h3>Tarkvara ja turvalisus</h3><p>Operatsioonisüsteemide uuendused keskenduvad turvalisusele ja privaatsusele. Windows 11 ja Linuxi distroodid saavad uusi turvavorme.</p><h2>Mida oodata?</h2><ul><li>Enam AI-põhiseid tööriistu igapäevasesse kasutusele</li><li>Kiiremaid ja energiatõhusamaid arvuteid</li><li>Paremad turvavõimalused andmete kaitsmiseks</li></ul><p>Soovite IT-uudiste kohta rohkem teada saada? <a href="/kontakt" className="text-[#d99b26] font-bold">Kontaktige Canman IT-teenustega</a>.</p>`,
+      en: `<h2>IT News 2026</h2><p>In 2026, significant changes are taking place in computer technology that affect both businesses and individuals.</p><h3>Artificial Intelligence and Machine Learning</h3><p>Artificial intelligence has become an everyday tool. New AI-based applications help automate work tasks and analyze data faster.</p><h3>Computer Hardware</h3><p>New processors and graphics cards offer greater performance and energy efficiency. SSDs have become the standard, significantly reducing boot times.</p><h3>Software and Security</h3><p>Operating system updates focus on security and privacy. Windows 11 and Linux distributions receive new security features.</p><h2>What to expect?</h2><ul><li>More AI-based tools for everyday use</li><li>Faster and more energy-efficient computers</li><li>Better security options for data protection</li></ul><p>Want to know more about IT news? <a href="/kontakt" className="text-[#d99b26] font-bold">Contact Canman IT Services</a>.</p>`,
+    },
+    date: '2026-12-01',
+    readTime: '6 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/it-news-2026.jpg',
+    imageAlt: { et: 'IT uudised 2026', en: 'IT News 2026' },
+    tags: ['IT-uudised', 'tehisintellekt', 'riistvara', 'turvalisus'],
+    seo: {
+      title: { et: 'IT uudised 2026 – arvutitehnika muudatused | Canman', en: 'IT News 2026 – Computer Technology Changes | Canman' },
+      description: { et: 'Ülevaade 2026. aasta olulisematest IT-uudistest.', en: 'Overview of the most important IT news of 2026.' },
+      canonical: 'https://canman.eu/blog/it-uudised-2026-arvutitehnika-maailm',
+    },
+  },
+  {
+    id: '8',
+    slug: 'windows-uuenduste-parandamine-juhend',
+    category: 'windows-uuendused',
+    categoryEt: 'Windows Uuendused',
+    categoryEn: 'Windows Updates',
+    title: {
+      et: 'Windows uuenduste parandamine: juhend samm-sammult',
+      en: 'Fixing Windows Updates: Step-by-Step Guide',
+    },
+    excerpt: {
+      et: 'Kuidas parandada Windows uuenduste probleeme: uuenduste ei käivitu, viga ja muud tavalised probleemid.',
+      en: 'How to fix Windows update problems: updates not starting, errors, and other common issues.',
+    },
+    content: {
+      et: `<h2>Miks Windows uuendused ei tööta?</h2><p>Windows uuenduste probleemid on levinud. Selles juhendis näitame, kuidas neid parandada.</p><h2>1. Käivita Windows uuenduste tõrkeotsing</h2><p>Avage Seaded → Uuenduste ja turvalisuse osakond → Tõrkeotsingud → Muud tõrkeotsingud → Windows Uuendused.</p><h2>2. Käivita teenused uuenduste jaoks</h2><pre><code>net stop wuauserv<br>net stop cryptSvc<br>net stop bits<br>net stop msiserver<br>ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old<br>ren C:\\Windows\\System32\\catroot2 catroot2.old<br>net start wuauserv<br>net start cryptSvc<br>net start bits<br>net start msiserver</code></pre><h2>3. Käivita SFC ja DISM</h2><pre><code>sfc /scannow<br>DISM /Online /Cleanup-Image /RestoreHealth</code></pre><h2>4. Taasta arvuti</h2><p>Kui mikigi ei aitab, kasutage "Taasta arvuti" funktsiooni Seadetes.</p><p>Soovite abi Windows uuenduste parandamisel? <a href="/teenused" className="text-[#d99b26] font-bold">Vaata IT-teenuseid</a>.</p>`,
+      en: `<h2>Why Windows Updates Don't Work</h2><p>Windows update problems are common. In this guide, we show how to fix them.</p><h2>1. Run Windows Update Troubleshooter</h2><p>Go to Settings → Update & Security → Troubleshoot → Additional troubleshooters → Windows Update.</p><h2>2. Restart update services</h2><pre><code>net stop wuauserv<br>net stop cryptSvc<br>net stop bits<br>net stop msiserver<br>ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old<br>ren C:\\Windows\\System32\\catroot2 catroot2.old<br>net start wuauserv<br>net start cryptSvc<br>net start bits<br>net start msiserver</code></pre><h2>3. Run SFC and DISM</h2><pre><code>sfc /scannow<br>DISM /Online /Cleanup-Image /RestoreHealth</code></pre><h2>4. Reset the PC</h2><p>If nothing else helps, use the "Reset this PC" feature in Settings.</p><p>Need help fixing Windows updates? <a href="/teenused" className="text-[#d99b26] font-bold">View IT Services</a>.</p>`,
+    },
+    date: '2026-11-25',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/windows-updates.jpg',
+    imageAlt: { et: 'Windows uuenduste parandamine', en: 'Fixing Windows Updates' },
+    tags: ['Windows', 'uuendused', 'tõrkeotsing', 'juhend'],
+    seo: {
+      title: { et: 'Windows uuenduste parandamine – juhend | Canman', en: 'Fixing Windows Updates – Guide | Canman' },
+      description: { et: 'Kuidas parandada Windows uuenduste probleeme samm-sammult.', en: 'How to fix Windows update problems step by step.' },
+      canonical: 'https://canman.eu/blog/windows-uuenduste-parandamine-juhend',
+    },
+  },
+  {
+    id: '9',
+    slug: 'windows-parandus-tavalised-probleemid',
+    category: 'windows-parandus',
+    categoryEt: 'Windows Parandus',
+    categoryEn: 'Windows Repair',
+    title: {
+      et: 'Windows parandus: tavalised probleemid ja lahendused',
+      en: 'Windows Repair: Common Problems and Solutions',
+    },
+    excerpt: {
+      et: 'Kuidas parandada Windows arvutite tavalisi probleeme: sinine ekraan, aeglane töötamine ja käivitamise viga.',
+      en: 'How to fix common Windows computer problems: blue screen, slow performance, and boot errors.',
+    },
+    content: {
+      et: `<h2>Tavalised Windows probleemid</h2><p>Windows arvutitel võib esineda erinevaid probleeme. Selles artiklis käsitleme kõige levinumaid ja nende lahendusi.</p><h2>1. Sinine ekraan (BSOD)</h2><p>Sinine ekraan ilmub, kui süsteem kohtub kriitilise viga. Proovige arvuti taaskäivitada ja kontrollige hiljuti installitud riistvara.</p><h2>2. Aeglane töötamine</h2><p>Kustuta ajutised failid, lülita välja tarbitamatud käivitusprogrammid ja kontrollige kettaruumi.</p><h2>3. Käivitamise viga</h2><p>Kui arvuti ei käivitu, proovige käivitada turvarežiimis (Safe Mode) ja kasutada süsteemitaastet.</p><h2>4. Draiverite probleemid</h2><p>Uuendage draivereid Seadmete halduri kaudu või tootja veebisaidilt.</p><h2>5. Tarkvara konflikti</h2><p>Eemaldage hiljuti installitud tarkvara, mis võib põhjustada konflikte.</p><p>Soovite professionaalset Windows parandust? <a href="/teenused" className="text-[#d99b26] font-bold">Vaata IT-teenuseid</a>.</p>`,
+      en: `<h2>Common Windows Problems</h2><p>Windows computers can experience various problems. In this article, we cover the most common ones and their solutions.</p><h2>1. Blue Screen (BSOD)</h2><p>A blue screen appears when the system encounters a critical error. Try restarting the computer and checking recently installed hardware.</p><h2>2. Slow Performance</h2><p>Delete temporary files, disable unused startup programs, and check disk space.</p><h2>3. Boot Errors</h2><p>If the computer won't boot, try starting in Safe Mode and use System Restore.</p><h2>4. Driver Problems</h2><p>Update drivers via Device Manager or from the manufacturer's website.</p><h2>5. Software Conflicts</h2><p>Uninstall recently installed software that may cause conflicts.</p><p>Need professional Windows repair? <a href="/teenused" className="text-[#d99b26] font-bold">View IT Services</a>.</p>`,
+    },
+    date: '2026-11-20',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/windows-repair.jpg',
+    imageAlt: { et: 'Windows parandus', en: 'Windows Repair' },
+    tags: ['Windows', 'parandus', 'BSOD', 'juhend'],
+    seo: {
+      title: { et: 'Windows parandus – tavalised probleemid | Canman', en: 'Windows Repair – Common Problems | Canman' },
+      description: { et: 'Kuidas parandada Windows arvutite tavalisi probleeme.', en: 'How to fix common Windows computer problems.' },
+      canonical: 'https://canman.eu/blog/windows-parandus-tavalised-probleemid',
+    },
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

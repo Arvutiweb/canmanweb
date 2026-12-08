@@ -26,6 +26,13 @@ export default function BlogClient() {
             <p className="text-sm text-stone-600 mt-2">
               {local('Praktikalisi artikleid koduserverite, Linuxi serverite, arvutihardware ja IT-uudiste kohta.', 'Practical articles on home servers, Linux servers, computer hardware, and IT news.')}
             </p>
+            <Link
+              href="/"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-[#5c4720] text-white text-sm font-bold rounded-lg hover:bg-[#382b12] transition-colors"
+            >
+              <span>←</span>
+              {local('Tagasi peamenüüsse', 'Back to Main Menu')}
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

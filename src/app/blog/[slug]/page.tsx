@@ -79,6 +79,13 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
         <div className="mt-12 pt-8 border-t border-stone-200">
           <LinkBack />
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#5c4720] text-white text-sm font-bold rounded-lg hover:bg-[#382b12] transition-colors mb-4"
+          >
+            <span>←</span>
+            {local('Tagasi peamenüüsse', 'Back to Main Menu')}
+          </Link>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {getRelatedPosts(post.category).map((related) => (
               <article

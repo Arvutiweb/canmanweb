@@ -281,6 +281,11 @@ def apply_price_update(product, row, cols):
     if "price" in updates:
         product["price"] = updates["price"]
         product["regularPrice"] = updates["price"]
+        # If the ODS row does not provide a sale price, clear any existing
+        # sale price so the final price falls back to the new regular price.
+        if "sale" not in updates:
+            product.pop("sale_price", None)
+            product["salePrice"] = None
     if "sale" in updates:
         sale_price = updates["sale"]
         regular_price = product.get("regularPrice", product.get("price"))

@@ -21,7 +21,7 @@ RECENT_ODS_WINDOW_HOURS = 1
 
 # SKUID, mille puhul ID=p (hindade/lao uuendamine) ei muuda andmeid veebis;
 # käsk käsitletakse töötatuks ja ID-märker liigutatakse "ido" veerku.
-WEB_PRICE_UPDATE_SKIP_SKUS = {"555005"}
+WEB_PRICE_UPDATE_SKIP_SKUS = set()
 
 
 def discover_recent_ods_files(scan_dir, hours):

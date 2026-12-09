@@ -19,6 +19,10 @@ CATEGORY_ORDER_FILE = ROOT / "scripts" / "category_order.json"
 
 RECENT_ODS_WINDOW_HOURS = 1
 
+# SKUID, mille puhul ID=p (hindade/lao uuendamine) ei muuda andmeid veebis;
+# käsk käsitletakse töötatuks ja ID-märker liigutatakse "ido" veerku.
+WEB_PRICE_UPDATE_SKIP_SKUS = {"555005"}
+
 
 def discover_recent_ods_files(scan_dir, hours):
     """Return *.ods files under scan_dir modified within the last `hours` hours.
@@ -617,6 +621,22 @@ def main():
                     name = clean_text(row[cols.get("name", "")]) if cols.get("name") else ""
                     print(
                         f"HOIATUS: ID=p SKU {sku} (nimi: {name or '(puuduv)'}) ({ods.name}) ei leidu tootekataloogis; k\u00e4sku ei t\u00f6\u00f6tatud."
+                    )
+                    continue
+                # ID=p ei muuda hinto/laudu veebis needeks SKU-deks, mille puhul
+                # see on keelatud; k\u00e4sk k\u00f5igetakse t\u00f6\u00f6atud (m\u00e4rker liigutatud idod).
+                if sku in WEB_PRICE_UPDATE_SKIP_SKUS:
+                    processed = processed_ids.setdefault(
+                        ods,
+                        {
+                            "rows": {},
+                            "id_column": list(df.columns).index(c_id),
+                            "ido_column": list(df.columns).index(cols["ido"]),
+                        },
+                    )
+                    processed["rows"][row_index] = action
+                    print(
+                        f"{ods.name}: {sku} p -> hinnamuudatus v\u00e4listatud veebis, ID liigutatud idod"
                     )
                     continue
                 updated = False

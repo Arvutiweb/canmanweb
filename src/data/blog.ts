@@ -295,6 +295,36 @@ export const BLOG_POSTS: BlogPost[] = [
       canonical: 'https://canman.eu/blog/windows-parandus-tavalised-probleemid',
     },
   },
+  {
+    id: '10',
+    slug: 'intel-core-ultra-vs-core-i',
+    category: 'riistvara',
+    categoryEt: 'Riistvara',
+    categoryEn: 'Hardware',
+    title: {
+      et: 'Intel Core Ultra vs Core i: erinevused ja millal valida',
+      en: 'Intel Core Ultra vs Core i: Differences and When to Choose',
+    },
+    excerpt: {
+      et: 'Inteli Core Ultra ja Core i protsessorite erinevused: NPU, P- ja E-yded, mängud, töölaukasutus ja mis valida oma arvutisse.',
+      en: "Differences between Intel's Core Ultra and Core i processors: NPU, P- and E-cores, gaming, desktop use, and what to choose for your computer.",
+    },
+    content: {
+      et: `<h2>Intel Core Ultra vs Core i – erinevused</h2><p>Inteli 2026. aasta valikus on kaks peamist protsessori-sarja: Core Ultra ja klassikaline Core i (i3, i5, i7, i9). Nende vahel on olulisi erinevusi, mille tunnetamine aidab valida sobiv arvuti. <a href="/" className="text-[#d99b26] font-bold">Tagasi Canman avalehele</a>.</p><h3>Core Ultra – AI ja uue põlvkonna jõudlus</h3><p>Core Ultra protsessorites on sisseehitatud NPU tehisintellekti tööde jaoks, P- ja E-yded jõudluse ja energiatõhususe tasakaalustamiseks ning tuki uudele DDR5 mälu ja Thunderbolt 4-ile. Sobib parimalt töölaua arvutitesse, kus tarvita AI-rakendusi, videotöötlust või multitasemelist töötamist.</p><h3>Core i – klassikaline valik igapäevasele ja mängudele</h3><p>Core i3, i5, i7 ja i9 on hinnalt kesksemad ja sobivad hästi kontori- ja kodukasutusse, veebisirvimisele, dokumendite töötlemisele ja mänguarvutitesse. Core i5 on populaarne valik keskmisele töölauale, i7 raskemale multimeediale ja i9 mängudesse ning ressursikohustavatele töödele.</p><h2>Mida valida?</h2><ul><li><strong>Kontor- ja kodukasutus, veeb, Office:</strong> Intel Core i3 või i5</li><li><strong>Töölaua arvutid, multimeedia, fototoötlus:</strong> Intel Core i7</li><li><strong>Mängud, 3D, video ja AI-töö:</strong> Intel Core i9 või Core Ultra</li></ul><p>Soovite abi sobiva protsessori valimisel või arvuti kokkuvõtte koostamisel? <a href="/kontakt" className="text-[#d99b26] font-bold">Kontaktige meid</a>.</p><p>Vali sobiv arvutivariant: <a href="/pood" className="text-[#d99b26] font-bold">Vaata Canman poodi</a>.</p>`,
+      en: `<h2>Intel Core Ultra vs Core i – Differences</h2><p>Intel's 2026 lineup features two main processor series: Core Ultra and the classic Core i (i3, i5, i7, i9). There are important differences between them that help you choose the right computer. <a href="/" className="text-[#d99b26] font-bold">Back to Canman homepage</a>.</p><h3>Core Ultra – AI and next-generation performance</h3><p>Core Ultra processors include a built-in NPU (neural processing unit) for AI tasks, P- and E-cores to balance performance and energy efficiency, and support for newer DDR5 memory and Thunderbolt 4. Best suited for desktops that run AI applications, video editing, or multitasking workloads.</p><h3>Core i – classic choice for everyday use and gaming</h3><p>Core i3, i5, i7, and i9 are more affordable and fit office and home use, web browsing, document work, and gaming computers. Core i5 is a popular pick for mid-range desktops, i7 for heavier multimedia, and i9 for gaming and resource-intensive work.</p><h2>What to choose?</h2><ul><li><strong>Office and home use, web, Office:</strong> Intel Core i3 or i5</li><li><strong>Desktop computers, multimedia, photo editing:</strong> Intel Core i7</li><li><strong>Gaming, 3D, video, and AI work:</strong> Intel Core i9 or Core Ultra</li></ul><p>Need help choosing the right processor or building a computer? <a href="/kontakt" className="text-[#d99b26] font-bold">Contact us</a>.</p><p>Choose the right computer variant: <a href="/pood" className="text-[#d99b26] font-bold">View Canman store</a>.</p>`,
+    },
+    date: '2026-12-02',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/intel-core-ultra.jpg',
+    imageAlt: { et: 'Intel Core Ultra ja Core i protsessorid', en: 'Intel Core Ultra and Core i processors' },
+    tags: ['Intel', 'Core Ultra', 'Core i', 'protsessorid', 'riistvara'],
+    seo: {
+      title: { et: 'Intel Core Ultra vs Core i – mille valida? | Canman', en: 'Intel Core Ultra vs Core i – Which to Choose? | Canman' },
+      description: { et: 'Inteli Core Ultra ja Core i protsessorite erinevused: NPU, P- ja E-yded, mängud ja töölaukasutus.', en: "Differences between Intel's Core Ultra and Core i processors: NPU, P- and E-cores, gaming, and desktop use." },
+      canonical: 'https://canman.eu/blog/intel-core-ultra-vs-core-i',
+    },
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

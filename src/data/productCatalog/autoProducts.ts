@@ -471,7 +471,8 @@ export const autoProducts: any[] = [
     "imageUrl": "/images/Mon_Sam_S24E450b.webp",
     "rawImages": [],
     "categoryOrder": "5",
-    "categoryHighlight": "false"
+    "categoryHighlight": "false",
+    "salePrice": null
   },
   {
     "id": "525250",

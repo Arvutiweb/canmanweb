@@ -79,10 +79,13 @@ export default function Home() {
   const [searchScope, setSearchScope] = useState<'all' | 'category' | 'sku'>('all');
   const [conditionFilter, setConditionFilter] = useState<'all' | Condition>('all');
   const [selectedBrand, setSelectedBrand] = useState('');
+  const [brandPopupOpen, setBrandPopupOpen] = useState(false);
+  const brandPopupRef = useRef<HTMLDivElement>(null);
   const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(0);
   const [sortBy, setSortBy] = useState('popular');
   const [discountFilter, setDiscountFilter] = useState<'all' | 'discount' | 'latest'>('all');
+  const [showAllProducts, setShowAllProducts] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<OrderDetails | null>(null);
@@ -146,6 +149,17 @@ export default function Home() {
     }
   }, []);
 
+  // Close brand popup when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (brandPopupOpen && brandPopupRef.current && !brandPopupRef.current.contains(e.target as Node)) {
+        setBrandPopupOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [brandPopupOpen]);
+
   const handleSetDefaultCategory = (category: string) => {
     setDefaultCategory(category);
     try {
@@ -172,6 +186,7 @@ export default function Home() {
     setMaxPrice(0);
     setSortBy('popular');
     setDiscountFilter('all');
+    setShowAllProducts(false);
     setProcessorFilter('');
     setMemoryFilter('');
     setDiskFilter('');
@@ -254,9 +269,11 @@ export default function Home() {
   }, [searchQuery, selectedL1, selectedL2, selectedL3, conditionFilter, selectedBrand, minPrice, maxPrice, sortBy, processorFilter, memoryFilter, diskFilter, operatingSystemFilter]);
 
   const displayedProducts = useMemo(() => {
-    let result = !selectedL1 && !selectedL2 && !selectedL3 && !searchQuery.trim() && defaultCategory
-      ? filteredProducts.filter((product: any) => getMainCategoryName(product) === defaultCategory)
-      : filteredProducts;
+    let result = showAllProducts
+      ? filteredProducts
+      : (!selectedL1 && !selectedL2 && !selectedL3 && !searchQuery.trim() && defaultCategory
+        ? filteredProducts.filter((product: any) => getMainCategoryName(product) === defaultCategory)
+        : filteredProducts);
 
     // Discount filter: show only products with an active sale price
     if (discountFilter === 'discount' || discountFilter === 'latest') {
@@ -281,7 +298,7 @@ export default function Home() {
     }
 
     return result;
-  }, [filteredProducts, selectedL1, selectedL2, selectedL3, searchQuery, defaultCategory, discountFilter]);
+  }, [filteredProducts, selectedL1, selectedL2, selectedL3, searchQuery, defaultCategory, discountFilter, showAllProducts]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -1213,9 +1230,9 @@ export default function Home() {
             {/* Quick filter buttons row below search */}
             <div className="flex flex-wrap gap-2 mt-3 sm:mt-2">
               <button
-                onClick={() => setSortBy('popular')}
+                onClick={() => { handleResetFilters(); setShowAllProducts(true); }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  sortBy === 'popular'
+                  sortBy === 'popular' && showAllProducts
                     ? 'bg-[#d99b26] text-stone-950 shadow-sm'
                     : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
                 }`}
@@ -1223,14 +1240,14 @@ export default function Home() {
                 {t('shop_btn_popular')}
               </button>
               <button
-                onClick={() => setSelectedBrand('')}
+                onClick={() => setBrandPopupOpen(!brandPopupOpen)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  !selectedBrand
+                  selectedBrand
                     ? 'bg-[#d99b26] text-stone-950 shadow-sm'
                     : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
                 }`}
               >
-                {selectedBrand ? selectedBrand : t('shop_btn_brands')}
+                {selectedBrand || t('shop_btn_brands')}
               </button>
               <button
                 onClick={() => setDiscountFilter(discountFilter === 'discount' ? 'all' : 'discount')}
@@ -1249,6 +1266,35 @@ export default function Home() {
                 {t('shop_btn_clear')}
               </button>
             </div>
+
+            {/* Brand popup list */}
+            {brandPopupOpen && (
+              <div ref={brandPopupRef} className="relative inline-block">
+                <div className="absolute z-50 mt-1 w-48 bg-white border border-stone-200 rounded-lg shadow-lg py-2">
+                  <div
+                    onClick={() => setSelectedBrand('')}
+                    onMouseDown={(e) => e.preventDefault()}
+                    className="px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 cursor-pointer flex items-center justify-between"
+                  >
+                    <span>Kõik</span>
+                    {selectedBrand === '' && <span className="text-[#d99b26] font-bold">✓</span>}
+                  </div>
+                  {availableBrands.map((b: string) => (
+                    <div
+                      key={b}
+                      onClick={() => { setSelectedBrand(b); setBrandPopupOpen(false); }}
+                      onMouseDown={(e) => e.preventDefault()}
+                      className={`px-4 py-2 text-xs cursor-pointer hover:bg-stone-50 ${
+                        selectedBrand === b ? 'bg-stone-100 font-bold text-[#5c4720]' : 'text-stone-700'
+                      }`}
+                    >
+                      {b}
+                      {selectedBrand === b && <span className="text-[#d99b26] font-bold">✓</span>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Search scope radio buttons (compact) */}
             <div className="flex items-center gap-2 text-xs mt-2 sm:mt-1">

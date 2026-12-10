@@ -4697,9 +4697,9 @@ export const autoProducts: any[] = [
   {
     "id": "515125",
     "sku": "515125",
-    "title": "Videokaart GigaByte GTX9080 4GB",
-    "name": "Videokaart GigaByte GTX9080 4GB",
-    "slug": "videokaart-gigabyte-gtx9080-4gb-515125",
+    "title": "Videokaart GigaByte GTX980 4GB",
+    "name": "Videokaart GigaByte GTX980 4GB",
+    "slug": "videokaart-gigabyte-gtx980-4gb-515125",
     "brand": "Gigabyte",
     "price": 285.0,
     "regularPrice": 285.0,
@@ -4720,15 +4720,15 @@ export const autoProducts: any[] = [
       "Lauarvuti osad",
       "Graafika kaardid"
     ],
-    "categoryOrder": 8,
-    "categoryHighlight": false,
+    "categoryOrder": "8",
+    "categoryHighlight": "false",
     "categoryColor": "",
     "tags": "VGA",
     "color": "",
     "specs": {
       "RAM": "4GB"
     },
-    "shortDescription": "Videokaart GigaByte GTX9080 4GB",
+    "shortDescription": "Videokaart GigaByte GTX980 4GB",
     "description": "",
     "images": [
       "/images/VGA_GTX_980.webp",

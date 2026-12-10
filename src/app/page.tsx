@@ -1270,7 +1270,7 @@ export default function Home() {
             {/* Brand popup list */}
             {brandPopupOpen && (
               <div ref={brandPopupRef} className="relative inline-block">
-                <div className="absolute z-50 mt-1 w-48 bg-white border border-stone-200 rounded-lg shadow-lg py-2">
+                <div className="absolute z-50 mt-1 w-48 bg-white border border-stone-200 rounded-lg shadow-lg py-2" style={{ left: '-8cm' }}>
                   <div
                     onClick={() => setSelectedBrand('')}
                     onMouseDown={(e) => e.preventDefault()}

@@ -2065,12 +2065,12 @@ export const autoProducts: any[] = [
     "tags": "Ordi Type-O7gen Game",
     "color": "Black",
     "specs": {
-      "CPU": "Intel i7-7800",
+      "CPU": "Intel i7-5820K",
       "RAM": "8 GB",
       "Disk": "SSD 240 GB"
     },
     "shortDescription": "Ordi Type-O7gen Game GeForce 9080 4GB",
-    "description": "ORDI Type O i7-7800, 8GB RAM, 256GB NVMe, GeForce 9080 DDR5 4GB",
+    "description": "ORDI Type O i7-5820K, 8GB RAM, 256GB NVMe, GeForce 9080 DDR5 4GB",
     "images": [
       "/images/Ordi-Type-O-7gen_Game.webp",
       "/images/Ordi-Type-O-7gen_Game_taga.webp",

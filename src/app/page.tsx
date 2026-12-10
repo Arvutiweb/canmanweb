@@ -83,6 +83,7 @@ export default function Home() {
   const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(0);
   const [sortBy, setSortBy] = useState('popular');
+  const [discountFilter, setDiscountFilter] = useState<'all' | 'discount' | 'latest'>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<OrderDetails | null>(null);
@@ -171,6 +172,7 @@ export default function Home() {
     setMinPrice(0);
     setMaxPrice(0);
     setSortBy('popular');
+    setDiscountFilter('all');
     setProcessorFilter('');
     setMemoryFilter('');
     setDiskFilter('');
@@ -253,11 +255,34 @@ export default function Home() {
   }, [searchQuery, selectedL1, selectedL2, selectedL3, conditionFilter, selectedBrand, minPrice, maxPrice, sortBy, processorFilter, memoryFilter, diskFilter, operatingSystemFilter]);
 
   const displayedProducts = useMemo(() => {
-    const categoryFilteredProducts = !selectedL1 && !selectedL2 && !selectedL3 && !searchQuery.trim() && defaultCategory
+    let result = !selectedL1 && !selectedL2 && !selectedL3 && !searchQuery.trim() && defaultCategory
       ? filteredProducts.filter((product: any) => getMainCategoryName(product) === defaultCategory)
       : filteredProducts;
-    return categoryFilteredProducts;
-  }, [filteredProducts, selectedL1, selectedL2, selectedL3, searchQuery, defaultCategory]);
+
+    // Discount filter: show only products with an active sale price
+    if (discountFilter === 'discount' || discountFilter === 'latest') {
+      result = result.filter((product: any) => {
+        const sp = Number(product.salePrice || product.sale_price || 0);
+        const reg = Number(product.regularPrice || product.price || 0);
+        return sp > 0 && sp < reg;
+      });
+    }
+
+    // 'latest discounts' keeps discounted products at the top
+    if (discountFilter === 'latest') {
+      result = result.sort((a: any, b: any) => {
+        const spA = Number(a.salePrice || a.sale_price || 0);
+        const regA = Number(a.regularPrice || a.price || 0);
+        const spB = Number(b.salePrice || b.sale_price || 0);
+        const regB = Number(b.regularPrice || b.price || 0);
+        const discA = spA > 0 && spA < regA ? 1 : 0;
+        const discB = spB > 0 && spB < regB ? 1 : 0;
+        return discB - discA;
+      });
+    }
+
+    return result;
+  }, [filteredProducts, selectedL1, selectedL2, selectedL3, searchQuery, defaultCategory, discountFilter]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -1260,6 +1285,41 @@ export default function Home() {
                 availableBrands={availableBrands}
                 onReset={handleResetFilters}
               />
+
+              {/* Quick discount filter buttons */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                <button
+                  onClick={() => setDiscountFilter('all')}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    discountFilter === 'all'
+                      ? 'bg-[#5c4720] text-white shadow-sm'
+                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  {t('shop_filter_all')}
+                </button>
+                <button
+                  onClick={() => setDiscountFilter('discount')}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    discountFilter === 'discount'
+                      ? 'bg-[#d99b26] text-stone-950 shadow-sm'
+                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  {t('shop_filter_discount')}
+                </button>
+                <button
+                  onClick={() => setDiscountFilter('latest')}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                    discountFilter === 'latest'
+                      ? 'bg-[#87682f] text-white shadow-sm'
+                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  {t('shop_filter_latest_discount')}
+                </button>
+              </div>
+
               <ProductGrid
                 products={displayedProducts as any}
                 onSelectProduct={(p: any) => setSelectedProduct(p)}

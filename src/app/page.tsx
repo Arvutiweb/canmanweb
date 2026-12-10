@@ -1227,77 +1227,8 @@ export default function Home() {
               />
             </label>
 
-            {/* Quick filter buttons row below search */}
-            <div className="flex flex-wrap gap-2 mt-3 sm:mt-2">
-              <button
-                onClick={() => { handleResetFilters(); setShowAllProducts(true); }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  sortBy === 'popular' && showAllProducts
-                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
-                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
-                }`}
-              >
-                {t('shop_btn_popular')}
-              </button>
-              <button
-                onClick={() => setBrandPopupOpen(!brandPopupOpen)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  selectedBrand
-                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
-                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
-                }`}
-              >
-                {selectedBrand || t('shop_btn_brands')}
-              </button>
-              <button
-                onClick={() => setDiscountFilter(discountFilter === 'discount' ? 'all' : 'discount')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  discountFilter === 'discount'
-                    ? 'bg-[#87682f] text-white shadow-sm'
-                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
-                }`}
-              >
-                {t('shop_btn_discount')}
-              </button>
-              <button
-                onClick={handleResetFilters}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/20 text-white hover:bg-white/20 transition-all"
-              >
-                {t('shop_btn_clear')}
-              </button>
-            </div>
-
-            {/* Brand popup list */}
-            {brandPopupOpen && (
-              <div ref={brandPopupRef} className="relative inline-block">
-                <div className="absolute z-50 mt-1 w-48 bg-white border border-stone-200 rounded-lg shadow-lg py-2" style={{ left: '-8cm' }}>
-                  <div
-                    onClick={() => setSelectedBrand('')}
-                    onMouseDown={(e) => e.preventDefault()}
-                    className="px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 cursor-pointer flex items-center justify-between"
-                  >
-                    <span>Kõik</span>
-                    {selectedBrand === '' && <span className="text-[#d99b26] font-bold">✓</span>}
-                  </div>
-                  {availableBrands.map((b: string) => (
-                    <div
-                      key={b}
-                      onClick={() => { setSelectedBrand(b); setBrandPopupOpen(false); }}
-                      onMouseDown={(e) => e.preventDefault()}
-                      className={`px-4 py-2 text-xs cursor-pointer hover:bg-stone-50 ${
-                        selectedBrand === b ? 'bg-stone-100 font-bold text-[#5c4720]' : 'text-stone-700'
-                      }`}
-                    >
-                      {b}
-                      {selectedBrand === b && <span className="text-[#d99b26] font-bold">✓</span>}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Search scope radio buttons (compact) */}
-            <div className="flex items-center gap-2 text-xs mt-2 sm:mt-1">
+            {/* Search scope radio buttons (under search field) */}
+            <div className="flex items-center gap-2 text-xs mt-2 sm:mt-1 w-full sm:w-auto">
               <label className="flex items-center gap-1 cursor-pointer select-none text-[10px]">
                 <input
                   type="radio"
@@ -1332,6 +1263,75 @@ export default function Home() {
                 <span className="text-white/90">{t('search_scope_sku')}</span>
               </label>
             </div>
+
+            {/* Quick filter buttons row below search */}
+            <div className="flex flex-wrap gap-2 mt-3 sm:mt-2">
+              <button
+                onClick={() => { handleResetFilters(); setShowAllProducts(true); }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  sortBy === 'popular' && showAllProducts
+                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {t('shop_btn_popular')}
+              </button>
+              <button
+                onClick={() => setBrandPopupOpen(!brandPopupOpen)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  selectedBrand
+                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {selectedBrand || t('shop_btn_brands')}
+              </button>
+              <button
+                onClick={() => { setSearchQuery(''); setDiscountFilter(discountFilter === 'discount' ? 'all' : 'discount'); }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  discountFilter === 'discount'
+                    ? 'bg-[#87682f] text-white shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {t('shop_btn_discount')}
+              </button>
+              <button
+                onClick={handleResetFilters}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/20 text-white hover:bg-white/20 transition-all"
+              >
+                {t('shop_btn_clear')}
+              </button>
+            </div>
+
+            {/* Brand popup list */}
+            {brandPopupOpen && (
+              <div ref={brandPopupRef} className="relative inline-block">
+                <div className="absolute z-50 mt-1 w-48 bg-white border border-stone-200 rounded-lg shadow-lg py-2" style={{ left: '-8cm' }}>
+                  <div
+                    onClick={() => setSelectedBrand('')}
+                    onMouseDown={(e) => e.preventDefault()}
+                    className="px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 cursor-pointer flex items-center justify-between"
+                  >
+                    <span>Kõik</span>
+                    {selectedBrand === '' && <span className="text-[#d99b26] font-bold">✓</span>}
+                  </div>
+                  {availableBrands.map((b: string) => (
+                    <div
+                      key={b}
+                      onClick={() => { setSelectedBrand(b); setBrandPopupOpen(false); setSearchQuery(''); }}
+                      onMouseDown={(e) => e.preventDefault()}
+                      className={`px-4 py-2 text-xs cursor-pointer hover:bg-stone-50 ${
+                        selectedBrand === b ? 'bg-stone-100 font-bold text-[#5c4720]' : 'text-stone-700'
+                      }`}
+                    >
+                      {b}
+                      {selectedBrand === b && <span className="text-[#d99b26] font-bold">✓</span>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Catalog Layout: Left Category Sidebar + Right Product Grid */}

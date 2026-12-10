@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { autoProducts } from '../data/productCatalog/autoProducts';
 
 export type Product = {
   id?: string | number;
@@ -11,6 +12,11 @@ export type Product = {
   finalPrice: number|null;
   brand: string;
   images: string[];
+  image?: string;
+  imageUrl?: string;
+  Images?: string[];
+  rawImages?: string[];
+  shortSpec?: string;
   description: string;
 };
 
@@ -56,6 +62,18 @@ export function getAllProducts() {
       productsById.set(String(identity), product);
     });
   });
+
+  // Kaasa ka autoProducts.ts (ODS-importiga lisatud tooted)
+  // JSON-failide tooted võetakse ettepanekutele; autoProducts täidab ainult SKU-de, mida JSON-is ei ole.
+  const jsonSkus = new Set<string>();
+  for (const p of Array.from(productsById.values())) {
+    if (p.sku) jsonSkus.add(String(p.sku));
+  }
+  for (const p of autoProducts as Product[]) {
+    if (p.sku && !jsonSkus.has(String(p.sku))) {
+      productsById.set(String(p.sku), p);
+    }
+  }
 
   return Array.from(productsById.values());
 }

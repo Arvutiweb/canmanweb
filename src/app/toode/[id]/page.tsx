@@ -1,32 +1,12 @@
 // src/app/toode/[id]/page.tsx
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProductIdParams } from '@/lib/staticProductParams';
+import { getAllProducts } from '@/lib/products';
 import ProductImageGallery from './ProductImageGallery';
 
 export function generateStaticParams() {
   return getProductIdParams();
-}
-
-function getAllProducts(){
-  const base = path.join(process.cwd(),'src/data/products');
-  if(!fs.existsSync(base)) return [];
-  let all:any[]=[];
-  const walk=(dir:string)=>{
-    const items=fs.readdirSync(dir);
-    for(const it of items){
-      const full=path.join(dir,it);
-      const stat=fs.statSync(full);
-      if(stat.isDirectory()) walk(full);
-      else if(it.endsWith('.json')){
-        try{ const d=JSON.parse(fs.readFileSync(full,'utf8')); if(Array.isArray(d)) all.push(...d); }catch{}
-      }
-    }
-  }
-  walk(base);
-  return all;
 }
 
 export default function ToodePage({params}:{params:{id:string}}){

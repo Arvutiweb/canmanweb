@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { autoProducts } from '../data/productCatalog/autoProducts';
 
 const productsDirectory = path.join(process.cwd(), 'src', 'data', 'products');
 
@@ -91,6 +92,15 @@ export function getProductIdParams(): { id: string }[] {
         if (typeof value === 'string' || typeof value === 'number') {
           ids.add(String(value));
         }
+      }
+    }
+  }
+
+  // Kaasa ka autoProducts.ts (ODS-importiga lisatud tooted)
+  for (const product of autoProducts as { id?: unknown; sku?: unknown }[]) {
+    for (const value of [product.id, product.sku]) {
+      if (typeof value === 'string' || typeof value === 'number') {
+        ids.add(String(value));
       }
     }
   }

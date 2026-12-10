@@ -1201,19 +1201,59 @@ export default function Home() {
             </h2>
             <label className="relative block w-full sm:max-w-2xl sm:flex-1">
               <span className="sr-only">{t('search_placeholder')}</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={t('shop_search')}
-                className="w-full rounded-xl border border-white/30 bg-white py-3.5 pl-12 pr-4 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-[#d99b26] focus:ring-4 focus:ring-[#d99b26]/30 sm:py-4"
+                className="w-full rounded-xl border border-white/30 bg-white py-2 pl-10 pr-4 text-xs text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-[#d99b26] focus:ring-3 focus:ring-[#d99b26]/30 sm:py-2.5"
               />
             </label>
 
-            {/* Search scope radio buttons */}
-            <div className="flex items-center gap-2 text-sm mt-2 sm:mt-0">
-              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+            {/* Quick filter buttons row below search */}
+            <div className="flex flex-wrap gap-2 mt-3 sm:mt-2">
+              <button
+                onClick={() => setSortBy('popular')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  sortBy === 'popular'
+                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {t('shop_btn_popular')}
+              </button>
+              <button
+                onClick={() => setSelectedBrand('')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  !selectedBrand
+                    ? 'bg-[#d99b26] text-stone-950 shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {selectedBrand ? selectedBrand : t('shop_btn_brands')}
+              </button>
+              <button
+                onClick={() => setDiscountFilter(discountFilter === 'discount' ? 'all' : 'discount')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  discountFilter === 'discount'
+                    ? 'bg-[#87682f] text-white shadow-sm'
+                    : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'
+                }`}
+              >
+                {t('shop_btn_discount')}
+              </button>
+              <button
+                onClick={handleResetFilters}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/20 text-white hover:bg-white/20 transition-all"
+              >
+                {t('shop_btn_clear')}
+              </button>
+            </div>
+
+            {/* Search scope radio buttons (compact) */}
+            <div className="flex items-center gap-2 text-xs mt-2 sm:mt-1">
+              <label className="flex items-center gap-1 cursor-pointer select-none text-[10px]">
                 <input
                   type="radio"
                   name="searchScope"
@@ -1222,9 +1262,9 @@ export default function Home() {
                   onChange={() => setSearchScope('all')}
                   className="accent-white text-white"
                 />
-                <span className="text-white">{t('search_scope_all')}</span>
+                <span className="text-white/90">{t('search_scope_all')}</span>
               </label>
-              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+              <label className="flex items-center gap-1 cursor-pointer select-none text-[10px]">
                 <input
                   type="radio"
                   name="searchScope"
@@ -1233,9 +1273,9 @@ export default function Home() {
                   onChange={() => setSearchScope('category')}
                   className="accent-white text-white"
                 />
-                <span className="text-white">{t('search_scope_category')}</span>
+                <span className="text-white/90">{t('search_scope_category')}</span>
               </label>
-              <label className="flex items-center gap-1 cursor-pointer select-none text-xs sm:text-sm">
+              <label className="flex items-center gap-1 cursor-pointer select-none text-[10px]">
                 <input
                   type="radio"
                   name="searchScope"
@@ -1244,7 +1284,7 @@ export default function Home() {
                   onChange={() => setSearchScope('sku')}
                   className="accent-white text-white"
                 />
-                <span className="text-white">{t('search_scope_sku')}</span>
+                <span className="text-white/90">{t('search_scope_sku')}</span>
               </label>
             </div>
           </div>

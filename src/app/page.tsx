@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Header } from '../components/Header';
 import { CategorySidebar } from '../components/CategorySidebar';
-import { FiltersBar } from '../components/FiltersBar';
 import ProductGrid from '../components/ProductGrid';
 import { ProductModal } from '../components/ProductModal';
 import { CartDrawer } from '../components/CartDrawer';
@@ -1317,49 +1316,6 @@ export default function Home() {
               />
             </div>
             <div className="flex-1 min-w-0 w-full overflow-hidden">
-              <FiltersBar
-                sortBy={sortBy}
-                setSortBy={setSortBy}
-                selectedBrand={selectedBrand}
-                setSelectedBrand={setSelectedBrand}
-                availableBrands={availableBrands}
-                onReset={handleResetFilters}
-              />
-
-              {/* Quick discount filter buttons */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                <button
-                  onClick={() => setDiscountFilter('all')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    discountFilter === 'all'
-                      ? 'bg-[#5c4720] text-white shadow-sm'
-                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
-                  }`}
-                >
-                  {t('shop_filter_all')}
-                </button>
-                <button
-                  onClick={() => setDiscountFilter('discount')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    discountFilter === 'discount'
-                      ? 'bg-[#d99b26] text-stone-950 shadow-sm'
-                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
-                  }`}
-                >
-                  {t('shop_filter_discount')}
-                </button>
-                <button
-                  onClick={() => setDiscountFilter('latest')}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    discountFilter === 'latest'
-                      ? 'bg-[#87682f] text-white shadow-sm'
-                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
-                  }`}
-                >
-                  {t('shop_filter_latest_discount')}
-                </button>
-              </div>
-
               <ProductGrid
                 products={displayedProducts as any}
                 onSelectProduct={(p: any) => setSelectedProduct(p)}

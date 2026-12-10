@@ -2043,10 +2043,10 @@ export const autoProducts: any[] = [
     "name": "Ordi Type-O7gen Game",
     "slug": "ordi-type-o7gen-game-320130",
     "brand": "ORDI",
-    "price": 135.0,
-    "regularPrice": 135.0,
-    "salePrice": 130.0,
-    "finalPrice": 130.0,
+    "price": 170.0,
+    "regularPrice": 170.0,
+    "salePrice": 155.0,
+    "finalPrice": 155.0,
     "stock": 1,
     "condition": "kasut.",
     "category": "Desktop kasutatud",
@@ -2082,7 +2082,8 @@ export const autoProducts: any[] = [
     "rawImages": [],
     "categoryOrder": "4",
     "categoryHighlight": "false",
-    "categoryColor": "#AF7644"
+    "categoryColor": "#AF7644",
+    "sale_price": 155.0
   },
   {
     "id": "320124",

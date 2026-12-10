@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 114 toodet
+// 17 failist, 115 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -4692,6 +4692,51 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Klaviatuuri_vedeliku_kaitse_kile.webp",
     "imageUrl": "/images/Klaviatuuri_vedeliku_kaitse_kile.webp",
+    "rawImages": []
+  },
+  {
+    "id": "515125",
+    "sku": "515125",
+    "title": "Videokaart GigaByte GTX9080 4GB",
+    "name": "Videokaart GigaByte GTX9080 4GB",
+    "slug": "videokaart-gigabyte-gtx9080-4gb-515125",
+    "brand": "Gigabyte",
+    "price": 285.0,
+    "regularPrice": 285.0,
+    "salePrice": 55.0,
+    "finalPrice": 55.0,
+    "stock": 1,
+    "condition": "kasut",
+    "category": "Lauarvuti osad",
+    "categories": "Lauarvuti osad > Graafika kaardid",
+    "categorySlug": "lauarvuti-osad/graafika-kaardid",
+    "categoryL1": "Lauarvuti osad",
+    "topCategory": "Lauarvuti osad",
+    "categoryL2": "Graafika kaardid",
+    "subCategory": "Graafika kaardid",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Lauarvuti osad",
+      "Graafika kaardid"
+    ],
+    "categoryOrder": 8,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "VGA",
+    "color": "",
+    "specs": {
+      "RAM": "4GB"
+    },
+    "shortDescription": "Videokaart GigaByte GTX9080 4GB",
+    "description": "",
+    "images": [
+      "/images/VGA_GTX_980.webp",
+      "/images/VGA_GTX_980_taga.webp",
+      "/images/VGA_GTX_980_pordid.webp"
+    ],
+    "image": "/images/VGA_GTX_980.webp",
+    "imageUrl": "/images/VGA_GTX_980.webp",
     "rawImages": []
   }
 ];

@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 115 toodet
+// 17 failist, 116 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -4742,6 +4742,53 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/VGA_GTX_980.webp",
     "imageUrl": "/images/VGA_GTX_980.webp",
+    "rawImages": []
+  },
+  {
+    "id": "340031",
+    "sku": "340031",
+    "title": "DELL Latitude E6410",
+    "name": "DELL Latitude E6410",
+    "slug": "dell-latitude-e6410-340031",
+    "brand": "DELL",
+    "price": 70.0,
+    "regularPrice": 70.0,
+    "salePrice": 42.0,
+    "finalPrice": 42.0,
+    "stock": 1,
+    "condition": "kasut.",
+    "category": "Sülearvutid kasut.",
+    "categories": "Sülearvutid kasut. > Laptop 14\"",
+    "categorySlug": "sulearvutid-kasut/laptop-14",
+    "categoryL1": "Sülearvutid kasut.",
+    "topCategory": "Sülearvutid kasut.",
+    "categoryL2": "Laptop 14\"",
+    "subCategory": "Laptop 14\"",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Sülearvutid kasut.",
+      "Laptop 14\""
+    ],
+    "categoryOrder": 2,
+    "categoryHighlight": true,
+    "categoryColor": "#AF7644",
+    "tags": "Latitude",
+    "color": "",
+    "specs": {
+      "CPU": "i5-520M",
+      "RAM": "4GB",
+      "Disk": "500GB"
+    },
+    "shortDescription": "Latitude E6410 i5-520, 4GB 500GB DVDRW, DP video port, ID kaardi lugeja",
+    "description": "Latitude E6410 14,1\" i5-560 DDR3-4GB 500GB WIN10P DVDRW ID Card Screen WXGA 1400x900 matte",
+    "images": [
+      "/images/DELL_E6410.webp",
+      "/images/DELL_E6410_alt.webp",
+      "/images/DELL_E6410_pealt.webp"
+    ],
+    "image": "/images/DELL_E6410.webp",
+    "imageUrl": "/images/DELL_E6410.webp",
     "rawImages": []
   }
 ];

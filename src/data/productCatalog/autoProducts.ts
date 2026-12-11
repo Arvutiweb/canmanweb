@@ -2637,10 +2637,10 @@ export const autoProducts: any[] = [
     "name": "DELL Latitude E6410",
     "slug": "dell-latitude-e6410-340001",
     "brand": "DELL",
-    "price": 40.0,
-    "regularPrice": 40.0,
-    "salePrice": null,
-    "finalPrice": 40.0,
+    "price": 70.0,
+    "regularPrice": 70.0,
+    "salePrice": 45.0,
+    "finalPrice": 45.0,
     "stock": 1,
     "condition": "kasut.",
     "category": "Sülearvutid kasut.",
@@ -2656,21 +2656,26 @@ export const autoProducts: any[] = [
       "Sülearvutid kasut.",
       "Laptop 14\""
     ],
+    "categoryOrder": 2,
+    "categoryHighlight": true,
+    "categoryColor": "#AF7644",
     "tags": "Latitude",
     "color": "",
-    "specs": {},
-    "shortDescription": "Latitude E6410 i5-560",
+    "specs": {
+      "CPU": "i5-520M",
+      "RAM": "4GB",
+      "Disk": "500GB"
+    },
+    "shortDescription": "Latitude E6410 i5-520, 4GB 500GB DVDRW, DP video port, ID kaardi lugeja",
     "description": "Latitude E6410 14,1\" i5-560 DDR3-4GB 500GB WIN10P DVDRW ID Card Screen WXGA 1400x900 matte",
     "images": [
-      "/images/E6410_4_250.webp",
-      "/images/E6410_RU.webp"
+      "/images/DELL_E6410.webp",
+      "/images/DELL_E6410_alt.webp",
+      "/images/DELL_E6410_pealt.webp"
     ],
-    "image": "/images/E6410_4_250.webp",
-    "imageUrl": "/images/E6410_4_250.webp",
-    "rawImages": [],
-    "categoryOrder": "2",
-    "categoryHighlight": "true",
-    "categoryColor": "#AF7644"
+    "image": "/images/DELL_E6410.webp",
+    "imageUrl": "/images/DELL_E6410.webp",
+    "rawImages": []
   },
   {
     "id": "340019",

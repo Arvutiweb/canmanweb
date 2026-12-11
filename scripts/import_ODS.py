@@ -605,19 +605,10 @@ def main():
         if not c_id or not c_sku or not c_images:
             continue
 
-        c_ido = cols.get("ido")
         for row_index, row in df.iterrows():
             action = clean_text(row[c_id]).lower()
             if action not in ("i", "n", "p", "t"):
-                # Fallback: check ido column when id is empty
-                if c_ido:
-                    ido_action = clean_text(row[c_ido]).lower()
-                    if ido_action in ("i", "n", "p", "t"):
-                        action = ido_action
-                    else:
-                        continue
-                else:
-                    continue
+                continue
             sku = clean_text(row[c_sku])
             if not sku:
                 continue

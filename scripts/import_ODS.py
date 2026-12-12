@@ -424,7 +424,33 @@ def set_cell_text(cell, value):
         cell.addElement(P(text=value))
 
 
-def move_processed_ids(ods, processed_rows, id_column, ido_column):
+def build_sku_to_row_map(rows, sku_column_index):
+    """Build a mapping from SKU value -> ODF table row index.
+
+    Scans all table rows and extracts the SKU from the given column index.
+    Returns {sku: table_row_index}.
+    """
+    mapping = {}
+    for table_row_idx, row in enumerate(rows):
+        cell_idx = 0
+        sku = None
+        for cell in list(row.childNodes):
+            if not getattr(cell, "qname", None) or cell.qname[1] not in (
+                "table-cell",
+                "covered-table-cell",
+            ):
+                continue
+            repeat = int(cell.getAttribute("numbercolumnsrepeated") or 1)
+            if cell_idx <= sku_column_index < cell_idx + repeat:
+                sku = extractText(cell).strip()
+                break
+            cell_idx += repeat
+        if sku:
+            mapping[sku] = table_row_idx
+    return mapping
+
+
+def move_processed_ids(ods, processed_rows, id_column, ido_column, sku_column_index):
     if not processed_rows:
         return
 
@@ -433,30 +459,40 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column):
     if not tables:
         raise ValueError(f"Töölehte ei leitud: {ods}")
     rows = tables[0].getElementsByType(TableRow)
-    for data_index, action in processed_rows.items():
-        row_index = data_index + 1
-        if row_index >= len(rows):
-            print(f"HOIATUS: ODS-rida {row_index + 1} puudub failis {ods}, jätame vahele.")
+
+    sku_to_row = build_sku_to_row_map(rows, sku_column_index)
+
+    moved = 0
+    skipped = 0
+    for data_index, (action, sku) in processed_rows.items():
+        if sku not in sku_to_row:
+            print(f"HOIATUS: SKU {sku} ei leidu ODS tabelis failis {ods}, jätame vahele.")
+            skipped += 1
             continue
-        row = rows[row_index]
-        id_cell = get_cell_at(row, id_column, row_index + 1)
-        ido_cell = get_cell_at(row, ido_column, row_index + 1)
+        table_row_idx = sku_to_row[sku]
+        row = rows[table_row_idx]
+        id_cell = get_cell_at(row, id_column, table_row_idx + 1)
+        ido_cell = get_cell_at(row, ido_column, table_row_idx + 1)
         previous = extractText(ido_cell).strip()
         actions = [item.strip() for item in previous.split(",") if item.strip()]
         if action.casefold() not in {item.casefold() for item in actions}:
             actions.append(action)
         set_cell_text(ido_cell, ",".join(actions))
         set_cell_text(id_cell, "")
+        moved += 1
 
     try:
         document.save(str(ods))
     except PermissionError as error:
         print(f"HOIATUS: ei saanud salvestada {ods}; sulge fail Excelis/LibreOfficis ja proovi uuesti.")
         return
-    print(f"{ods.name}: moved {len(processed_rows)} processed ID marker(s) to ido")
+    if skipped:
+        print(f"{ods.name}: moved {moved} processed ID marker(s) to ido ({skipped} SKU ei leitud tabelis)")
+    else:
+        print(f"{ods.name}: moved {moved} processed ID marker(s) to ido")
 
 
-def fix_failed_ids(ods, failed_rows, id_column):
+def fix_failed_ids(ods, failed_rows, id_column, sku_column_index):
     """Change ID marker from 'n' to 'nX' (e.g. 'nP') for rows where validation failed.
     
     X is the first letter of the problematic column (P=Price, C=Category, N=Name).
@@ -469,25 +505,34 @@ def fix_failed_ids(ods, failed_rows, id_column):
     tables = document.spreadsheet.getElementsByType(Table)
     if not tables:
         raise ValueError(f"Töölehte ei leitud: {ods}")
-    rows = tables[0].getElementsByType(TableRow)
-    for data_index, col_letter in failed_rows.items():
-        row_index = data_index + 1
-        if row_index >= len(rows):
-            print(f"HOIATUS: ODS-rida {row_index + 1} puudub failis {ods}, jätame vahele.")
+    sku_to_row = build_sku_to_row_map(rows, sku_column_index)
+
+    fixed = 0
+    skipped = 0
+    for data_index, (col_letter, sku) in failed_rows.items():
+        if sku not in sku_to_row:
+            print(f"HOIATUS: SKU {sku} ei leidu ODS tabelis failis {ods}, jätame vahele.")
+            skipped += 1
             continue
-        row = rows[row_index]
-        id_cell = get_cell_at(row, id_column, row_index + 1)
+        table_row_idx = sku_to_row[sku]
+        row = rows[table_row_idx]
+        id_cell = get_cell_at(row, id_column, table_row_idx + 1)
         current_id = extractText(id_cell).strip().lower()
         if current_id == "n":
             new_id = f"n{col_letter}"
             set_cell_text(id_cell, new_id)
-            print(f"{ods.name}: rida {row_index + 1} ID 'n' -> '{new_id}' (validation failed)")
+            print(f"{ods.name}: rida {table_row_idx + 1} ID 'n' -> '{new_id}' (validation failed)")
+            fixed += 1
 
     try:
         document.save(str(ods))
     except PermissionError as error:
         print(f"HOIATUS: ei saanud salvestada {ods}; sulge fail Excelis/LibreOfficis ja proovi uuesti.")
         return
+    if skipped:
+        print(f"{ods.name}: fixed {fixed} failed ID marker(s) ({skipped} SKU ei leitud tabelis)")
+    elif fixed:
+        print(f"{ods.name}: fixed {fixed} failed ID marker(s)")
 
 
 def main():
@@ -628,9 +673,10 @@ def main():
                             "rows": {},
                             "id_column": list(df.columns).index(c_id),
                             "ido_column": list(df.columns).index(cols["ido"]),
+                            "sku_column": list(df.columns).index(c_sku),
                         },
                     )
-                    processed["rows"][row_index] = action
+                    processed["rows"][row_index] = (action, sku)
                     print(
                         f"{ods.name}: {sku} p -> hinnamuudatus v\u00e4listatud veebis, ID liigutatud idod"
                     )
@@ -651,12 +697,15 @@ def main():
                             "rows": {},
                             "id_column": list(df.columns).index(c_id),
                             "ido_column": list(df.columns).index(cols["ido"]),
+                            "sku_column": list(df.columns).index(c_sku),
                         },
                     )
-                    processed["rows"][row_index] = action
+                    processed["rows"][row_index] = (action, sku)
                     print(f"{ods.name}: {sku} p -> hind/ladu uuendatud")
                 continue
             if action == "t":
+                raw = str(row[c_images]).strip() if c_images else ""
+                parts = [x.strip() for x in raw.replace(";", ",").split(",") if x.strip()]
                 if sku not in sku_map:
                     # SKU not found: create a new product from ODS row (same as ID=n)
                     print(f"HOIATUS: ID=t SKU {sku} ({ods.name}) ei leidu tootekataloogis; loon uue toote.")
@@ -670,9 +719,10 @@ def main():
                             "rows": {},
                             "id_column": list(df.columns).index(c_id),
                             "ido_column": list(df.columns).index(cols["ido"]),
+                            "sku_column": list(df.columns).index(c_sku),
                         },
                     )
-                    processed["rows"][row_index] = action
+                    processed["rows"][row_index] = (action, sku)
                     print(f"{ods.name}: {sku} t -> uus toode lisatud (SKU puudus kataloogis)")
                     continue
                 updated = False
@@ -691,9 +741,12 @@ def main():
                         "rows": {},
                         "id_column": list(df.columns).index(c_id),
                         "ido_column": list(df.columns).index(cols["ido"]),
+
+                        "sku_column": list(df.columns).index(c_sku),
+
                     },
                 )
-                processed["rows"][row_index] = action
+                processed["rows"][row_index] = (action, sku)
                 if updated:
                     print(f"{ods.name}: {sku} t -> tekstid/kategooriad uuendatud")
                 else:
@@ -712,9 +765,10 @@ def main():
                         {
                             "rows": {},
                             "id_column": list(df.columns).index(c_id),
+                            "sku_column": list(df.columns).index(c_sku),
                         },
                     )
-                    failed["rows"][row_index] = col_letter
+                    failed["rows"][row_index] = (col_letter, sku)
                     continue
 
             if action in ("n", "i") and sku not in sku_map:
@@ -728,9 +782,12 @@ def main():
                         "rows": {},
                         "id_column": list(df.columns).index(c_id),
                         "ido_column": list(df.columns).index(cols["ido"]),
+
+                        "sku_column": list(df.columns).index(c_sku),
+
                     },
                 )
-                processed["rows"][row_index] = action
+                processed["rows"][row_index] = (action, sku)
                 print(f"{ods.name}: {sku} {action} -> uus toode lisatud")
                 continue
             if action == "n" and sku in sku_map:
@@ -751,9 +808,12 @@ def main():
                         "rows": {},
                         "id_column": list(df.columns).index(c_id),
                         "ido_column": list(df.columns).index(cols["ido"]),
+
+                        "sku_column": list(df.columns).index(c_sku),
+
                     },
                 )
-                processed["rows"][row_index] = action
+                processed["rows"][row_index] = (action, sku)
                 print(f"{ods.name}: {sku} n -> olemasoleva toodu andmed uuendatud")
                 continue
             if action == "i" and sku in sku_map:
@@ -778,9 +838,12 @@ def main():
                         "rows": {},
                         "id_column": list(df.columns).index(c_id),
                         "ido_column": list(df.columns).index(cols["ido"]),
+
+                        "sku_column": list(df.columns).index(c_sku),
+
                     },
                 )
-                processed["rows"][row_index] = action
+                processed["rows"][row_index] = (action, sku)
                 if updated:
                     print(f"{ods.name}: {sku} i -> pildid uuendatud")
                 else:
@@ -813,9 +876,12 @@ def main():
                     "rows": {},
                     "id_column": list(df.columns).index(c_id),
                     "ido_column": list(df.columns).index(cols["ido"]),
+
+                    "sku_column": list(df.columns).index(c_sku),
+
                 },
             )
-            processed["rows"][row_index] = action
+            processed["rows"][row_index] = (action, sku)
             print(f"{ods.name}: {sku} {action} -> {imgs}")
 
     for jf in updated_json_files:
@@ -844,10 +910,11 @@ def main():
             processed["rows"],
             processed["id_column"],
             processed["ido_column"],
+            processed["sku_column"],
         )
 
     for ods, failed in failed_ids.items():
-        fix_failed_ids(ods, failed["rows"], failed["id_column"])
+        fix_failed_ids(ods, failed["rows"], failed["id_column"], failed["sku_column"])
 
 if __name__ == "__main__":
     main()

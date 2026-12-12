@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 121 toodet
+// 17 failist, 123 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5002,6 +5002,90 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/LifeBook_Port_Replicator_ports.webp",
     "imageUrl": "/images/LifeBook_Port_Replicator_ports.webp",
+    "rawImages": []
+  },
+  {
+    "id": "461502",
+    "sku": "461502",
+    "title": "Antenn Parabool 2,4GHz 24db",
+    "name": "Antenn Parabool 2,4GHz 24db",
+    "slug": "antenn-parabool-2-4ghz-24db-461502",
+    "brand": "",
+    "price": 45.0,
+    "regularPrice": 45.0,
+    "salePrice": 18.0,
+    "finalPrice": 18.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Raadio seadmed",
+    "categories": "Raadio seadmed > WiFi antenn",
+    "categorySlug": "raadio-seadmed/wifi-antenn",
+    "categoryL1": "Raadio seadmed",
+    "topCategory": "Raadio seadmed",
+    "categoryL2": "WiFi antenn",
+    "subCategory": "WiFi antenn",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Raadio seadmed",
+      "WiFi antenn"
+    ],
+    "categoryOrder": 14,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Antenn",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Antenn Parabool 2,4GHz 24db",
+    "description": "",
+    "images": [
+      "/images/Antenna_Parabolic_2_4GHz_24db.webp"
+    ],
+    "image": "/images/Antenna_Parabolic_2_4GHz_24db.webp",
+    "imageUrl": "/images/Antenna_Parabolic_2_4GHz_24db.webp",
+    "rawImages": []
+  },
+  {
+    "id": "461501",
+    "sku": "461501",
+    "title": "Uni-directional Yagi-type antenna 14 dB",
+    "name": "Uni-directional Yagi-type antenna 14 dB",
+    "slug": "uni-directional-yagi-type-antenna-14-db-461501",
+    "brand": "",
+    "price": 50.0,
+    "regularPrice": 50.0,
+    "salePrice": 45.0,
+    "finalPrice": 45.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Raadio seadmed",
+    "categories": "Raadio seadmed > WiFi antenn",
+    "categorySlug": "raadio-seadmed/wifi-antenn",
+    "categoryL1": "Raadio seadmed",
+    "topCategory": "Raadio seadmed",
+    "categoryL2": "WiFi antenn",
+    "subCategory": "WiFi antenn",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Raadio seadmed",
+      "WiFi antenn"
+    ],
+    "categoryOrder": 14,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Antenn",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Uni-directional Yagi-type antenna 14 dB",
+    "description": "",
+    "images": [
+      "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
+      "/images/placeholder.webp",
+      "/images/placeholder.webp"
+    ],
+    "image": "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
+    "imageUrl": "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
     "rawImages": []
   }
 ];

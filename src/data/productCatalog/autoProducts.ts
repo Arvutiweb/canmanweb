@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 116 toodet
+// 17 failist, 117 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -4789,6 +4789,49 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/DELL_E6410.webp",
     "imageUrl": "/images/DELL_E6410.webp",
+    "rawImages": []
+  },
+  {
+    "id": "382001",
+    "sku": "382001",
+    "title": "Thinpad Pro Docking Station 40AH",
+    "name": "Thinpad Pro Docking Station 40AH",
+    "slug": "thinpad-pro-docking-station-40ah-382001",
+    "brand": "Lenovo",
+    "price": 35.0,
+    "regularPrice": 35.0,
+    "salePrice": 10.0,
+    "finalPrice": 10.0,
+    "stock": 0,
+    "condition": "kasut.",
+    "category": "Sülearvuti osad kasut.",
+    "categories": "Sülearvuti osad kasut. > Dock",
+    "categorySlug": "sulearvuti-osad-kasut/dock",
+    "categoryL1": "Sülearvuti osad kasut.",
+    "topCategory": "Sülearvuti osad kasut.",
+    "categoryL2": "Dock",
+    "subCategory": "Dock",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Sülearvuti osad kasut.",
+      "Dock"
+    ],
+    "categoryOrder": 7,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Thinpad Pro Docking Station 40AH",
+    "description": "",
+    "images": [
+      "/images/Thinpad_Pro_Docking_Station_40AH.webp",
+      "/images/Thinpad_Pro_Docking_Station_40AH_ports.webp",
+      "/images/Thinpad_Pro_Docking_Station_40AH_label.webp"
+    ],
+    "image": "/images/Thinpad_Pro_Docking_Station_40AH.webp",
+    "imageUrl": "/images/Thinpad_Pro_Docking_Station_40AH.webp",
     "rawImages": []
   }
 ];

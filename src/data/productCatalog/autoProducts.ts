@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 123 toodet
+// 17 failist, 124 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5081,11 +5081,53 @@ export const autoProducts: any[] = [
     "description": "",
     "images": [
       "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
-      "/images/placeholder.webp",
-      "/images/placeholder.webp"
+      "/images/Uni-directional_Yagi-type_antenna_sees.webp",
+      "/images/Uni-directional_Yagi-type_antenna_label.webp"
     ],
     "image": "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
     "imageUrl": "/images/Uni-directional_Yagi-type_antenna_14_dB.webp",
+    "rawImages": []
+  },
+  {
+    "id": "460023",
+    "sku": "460023",
+    "title": "Wireless Repeater 5 GHz",
+    "name": "Wireless Repeater 5 GHz",
+    "slug": "wireless-repeater-5-ghz-460023",
+    "brand": "",
+    "price": 48.0,
+    "regularPrice": 48.0,
+    "salePrice": 45.0,
+    "finalPrice": 45.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Raadio seadmed",
+    "categories": "Raadio seadmed > WiFi repeater",
+    "categorySlug": "raadio-seadmed/wifi-repeater",
+    "categoryL1": "Raadio seadmed",
+    "topCategory": "Raadio seadmed",
+    "categoryL2": "WiFi repeater",
+    "subCategory": "WiFi repeater",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Raadio seadmed",
+      "WiFi repeater"
+    ],
+    "categoryOrder": 14,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "",
+    "description": "",
+    "images": [
+      "/images/placeholder.webp",
+      "/images/placeholder.webp"
+    ],
+    "image": "/images/placeholder.webp",
+    "imageUrl": "/images/placeholder.webp",
     "rawImages": []
   }
 ];

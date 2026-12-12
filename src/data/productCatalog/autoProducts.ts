@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 124 toodet
+// 17 failist, 125 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5101,33 +5101,75 @@ export const autoProducts: any[] = [
     "finalPrice": 45.0,
     "stock": 1,
     "condition": "uus",
-    "category": "Raadio seadmed",
-    "categories": "Raadio seadmed > WiFi repeater",
-    "categorySlug": "raadio-seadmed/wifi-repeater",
-    "categoryL1": "Raadio seadmed",
-    "topCategory": "Raadio seadmed",
-    "categoryL2": "WiFi repeater",
-    "subCategory": "WiFi repeater",
+    "category": "Võrguseadmed",
+    "categories": "Võrguseadmed > Repeater",
+    "categorySlug": "vorguseadmed/repeater",
+    "categoryL1": "Võrguseadmed",
+    "topCategory": "Võrguseadmed",
+    "categoryL2": "Repeater",
+    "subCategory": "Repeater",
     "categoryL3": "",
     "categoryL4": "",
     "categoryPath": [
-      "Raadio seadmed",
-      "WiFi repeater"
+      "Võrguseadmed",
+      "Repeater"
     ],
-    "categoryOrder": 14,
+    "categoryOrder": 50,
     "categoryHighlight": false,
     "categoryColor": "",
-    "tags": "",
+    "tags": "Repeater",
     "color": "",
     "specs": {},
     "shortDescription": "",
     "description": "",
     "images": [
-      "/images/placeholder.webp",
-      "/images/placeholder.webp"
+      "/images/Wireless_Repeater.webp",
+      "/images/Wireless_Repeater_label.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Wireless_Repeater.webp",
+    "imageUrl": "/images/Wireless_Repeater.webp",
+    "rawImages": []
+  },
+  {
+    "id": "461901",
+    "sku": "461901",
+    "title": "Ruuter Inteno 200A Telia",
+    "name": "Ruuter Inteno 200A Telia",
+    "slug": "ruuter-inteno-200a-telia-461901",
+    "brand": "",
+    "price": 75.0,
+    "regularPrice": 75.0,
+    "salePrice": 40.0,
+    "finalPrice": 40.0,
+    "stock": 0,
+    "condition": "kasutatud",
+    "category": "Võrguseadmed",
+    "categories": "Võrguseadmed > Ruuter TV",
+    "categorySlug": "vorguseadmed/ruuter-tv",
+    "categoryL1": "Võrguseadmed",
+    "topCategory": "Võrguseadmed",
+    "categoryL2": "Ruuter TV",
+    "subCategory": "Ruuter TV",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Võrguseadmed",
+      "Ruuter TV"
+    ],
+    "categoryOrder": 50,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Ruuter",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Ruuter Inteno 200A Telia",
+    "description": "",
+    "images": [
+      "/images/Ruuter_Inteno_200A_Telia.webp",
+      "/images/Ruuter_Inteno_200A_Telia_label.webp"
+    ],
+    "image": "/images/Ruuter_Inteno_200A_Telia.webp",
+    "imageUrl": "/images/Ruuter_Inteno_200A_Telia.webp",
     "rawImages": []
   }
 ];

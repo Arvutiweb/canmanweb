@@ -1,4 +1,5 @@
 @echo off
+setlocal enabledelayedexpansion
 chcp 65001 >nul
 cd /d "%~dp0\.."
 set "ROOT=%CD%"
@@ -38,7 +39,7 @@ git diff --cached --quiet >nul 2>&1
 if %ERRORLEVEL%==1 (
     echo Committing data changes...
     git commit -m "chore(data): update product catalog from ODS import"
-    if %ERRORLEVEL%==0 (
+    if !ERRORLEVEL!==0 (
         echo Commit created.
     ) else (
         echo Commit failed.

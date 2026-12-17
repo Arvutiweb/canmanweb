@@ -28,16 +28,16 @@ rem Step 2: Stage ONLY data changes (catalog + ODS id->ido markers),
 rem         not script files (.py/.bat).
 echo.
 echo Staging data changes for commit...
-git add "src/data/productCatalog/autoProducts.ts" >nul 2>&1
-git add "src/data/products" >nul 2>&1
-git add "src/data/productCatalog.json" "src/data/productCatalog.ts" "src/data/products.ts" >nul 2>&1
-git add "scripts\*.ods" >nul 2>&1
+git add "src/data/productCatalog/autoProducts.ts"
+git add "src/data/products"
+git add "src/data/productCatalog.json" "src/data/productCatalog.ts" "src/data/products.ts"
+git add "scripts/*.ods"
 
 rem Step 3: Commit if there are staged data changes
 git diff --cached --quiet >nul 2>&1
 if %ERRORLEVEL%==1 (
     echo Committing data changes...
-    git commit -m "chore(data): update product catalog from ODS import" >nul 2>&1
+    git commit -m "chore(data): update product catalog from ODS import"
     if %ERRORLEVEL%==0 (
         echo Commit created.
     ) else (

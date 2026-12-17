@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 125 toodet
+// 17 failist, 126 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5170,6 +5170,48 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Ruuter_Inteno_200A_Telia.webp",
     "imageUrl": "/images/Ruuter_Inteno_200A_Telia.webp",
+    "rawImages": []
+  },
+  {
+    "id": "555019",
+    "sku": "555019",
+    "title": "Monitor Odyssey G5 27\" (S27AG550EP)",
+    "name": "Monitor Odyssey G5 27\" (S27AG550EP)",
+    "slug": "monitor-odyssey-g5-27-s27ag550ep-555019",
+    "brand": "",
+    "price": 189.0,
+    "regularPrice": 189.0,
+    "salePrice": 135.0,
+    "finalPrice": 135.0,
+    "stock": 1,
+    "condition": "kasut.",
+    "category": "Monitorid",
+    "categories": "Monitorid > Monitorid 26”-29”",
+    "categorySlug": "monitorid/monitorid-26-29",
+    "categoryL1": "Monitorid",
+    "topCategory": "Monitorid",
+    "categoryL2": "Monitorid 26”-29”",
+    "subCategory": "Monitorid 26”-29”",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Monitorid",
+      "Monitorid 26”-29”"
+    ],
+    "categoryOrder": 5,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Samsung",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Samsung Odyssey G5 27\" (S27AG550EP) 2560x1440 (2K/WQHD), 165Hz, 1ms, nõgus (1000R)",
+    "description": "",
+    "images": [
+      "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
+      "/images/Odyssey_G5_27(S27AG550EP).webp"
+    ],
+    "image": "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
+    "imageUrl": "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
     "rawImages": []
   }
 ];

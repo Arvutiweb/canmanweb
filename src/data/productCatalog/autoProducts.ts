@@ -5207,11 +5207,11 @@ export const autoProducts: any[] = [
     "shortDescription": "Samsung Odyssey G5 27\" (S27AG550EP) 2560x1440 (2K/WQHD), 165Hz, 1ms, nõgus (1000R)",
     "description": "",
     "images": [
-      "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
-      "/images/Odyssey_G5_27(S27AG550EP).webp"
+      "/images/Odyssey_G5_27(S27AG550EP).webp",
+      "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp"
     ],
-    "image": "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
-    "imageUrl": "/images/Odyssey_G5_27(S27AG550EP)_pordid.webp",
+    "image": "/images/Odyssey_G5_27(S27AG550EP).webp",
+    "imageUrl": "/images/Odyssey_G5_27(S27AG550EP).webp",
     "rawImages": []
   }
 ];

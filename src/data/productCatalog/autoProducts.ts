@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 126 toodet
+// 17 failist, 127 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -3034,10 +3034,10 @@ export const autoProducts: any[] = [
     "name": "Lenovo X250 used",
     "slug": "lenovo-x250-used-340010",
     "brand": "",
-    "price": 85.0,
-    "regularPrice": 85.0,
-    "salePrice": null,
-    "finalPrice": 85.0,
+    "price": 110.0,
+    "regularPrice": 110.0,
+    "salePrice": 100.0,
+    "finalPrice": 100.0,
     "stock": 1,
     "condition": "kasut.",
     "category": "Sülearvutid kasut.",
@@ -3066,7 +3066,8 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Lenovo-x250.webp",
     "imageUrl": "/images/Lenovo-x250.webp",
-    "rawImages": []
+    "rawImages": [],
+    "sale_price": 100.0
   },
   {
     "id": "340012",
@@ -5212,6 +5213,47 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Odyssey_G5_27(S27AG550EP).webp",
     "imageUrl": "/images/Odyssey_G5_27(S27AG550EP).webp",
+    "rawImages": []
+  },
+  {
+    "id": "340011",
+    "sku": "340011",
+    "title": "Lenovo X240 used",
+    "name": "Lenovo X240 used",
+    "slug": "lenovo-x240-used-340011",
+    "brand": "",
+    "price": 85.0,
+    "regularPrice": 85.0,
+    "salePrice": null,
+    "finalPrice": 85.0,
+    "stock": 1,
+    "condition": "kasut.",
+    "category": "Sülearvutid kasut.",
+    "categories": "Sülearvutid kasut. > Laptop 12\"-13\" used",
+    "categorySlug": "sulearvutid-kasut/laptop-12-13-used",
+    "categoryL1": "Sülearvutid kasut.",
+    "topCategory": "Sülearvutid kasut.",
+    "categoryL2": "Laptop 12\"-13\" used",
+    "subCategory": "Laptop 12\"-13\" used",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Sülearvutid kasut.",
+      "Laptop 12\"-13\" used"
+    ],
+    "categoryOrder": 2,
+    "categoryHighlight": true,
+    "categoryColor": "#AF7644",
+    "tags": "Lenovo",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Lenovo X240, i5-4200U, 8GB RAM, 120 GB SSD",
+    "description": "Lenovo X250 8GB RAM, 240 SSD, 12.5\" HD (1366x768) LED matt, Webcam, Klaviatuur EST valgustusega, Mälukaardilugeja, ID lugeja, VGA, Ethernet (RJ-45), USB 3.0, MiniDP, Dock pesa. Aku umbes 2h. Windows 10 Pro. Uus ”konoomne Windowsi install, mis tästab arvuti väärtust. Eemaldatud ballast, telemeetria, suurendatud turvalisust ja eluiga. Lisatud kontori tarkvara",
+    "images": [
+      "/images/Lenovo-x250.webp"
+    ],
+    "image": "/images/Lenovo-x250.webp",
+    "imageUrl": "/images/Lenovo-x250.webp",
     "rawImages": []
   }
 ];

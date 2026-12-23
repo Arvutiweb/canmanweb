@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 127 toodet
+// 17 failist, 128 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5254,6 +5254,49 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/Lenovo-x250.webp",
     "imageUrl": "/images/Lenovo-x250.webp",
+    "rawImages": []
+  },
+  {
+    "id": "656103",
+    "sku": "656103",
+    "title": "Adapter DP to DVI HP",
+    "name": "Adapter DP to DVI HP",
+    "slug": "adapter-dp-to-dvi-hp-656103",
+    "brand": "",
+    "price": 25.0,
+    "regularPrice": 25.0,
+    "salePrice": 15.0,
+    "finalPrice": 15.0,
+    "stock": 1,
+    "condition": "kasut.",
+    "category": "Adapter",
+    "categories": "Adapter > DVI",
+    "categorySlug": "adapter/dvi",
+    "categoryL1": "Adapter",
+    "topCategory": "Adapter",
+    "categoryL2": "DVI",
+    "subCategory": "DVI",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Adapter",
+      "DVI"
+    ],
+    "categoryOrder": 16,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "Adapter",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Adapter DP to DVI HP",
+    "description": "",
+    "images": [
+      "/images/DP_to_DVI_adapter_HP.webp",
+      "/images/DP_to_DVI_adapter_HP_PN.webp",
+      "/images/DP_to_DVI_adapter_HP_DVI_port.webp"
+    ],
+    "image": "/images/DP_to_DVI_adapter_HP.webp",
+    "imageUrl": "/images/DP_to_DVI_adapter_HP.webp",
     "rawImages": []
   }
 ];

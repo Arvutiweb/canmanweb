@@ -2684,10 +2684,10 @@ export const autoProducts: any[] = [
     "name": "DELL Latitude E6420",
     "slug": "dell-latitude-e6420-340019",
     "brand": "DELL",
-    "price": 50.0,
-    "regularPrice": 50.0,
+    "price": 60.0,
+    "regularPrice": 60.0,
     "salePrice": null,
-    "finalPrice": 50.0,
+    "finalPrice": 60.0,
     "stock": 1,
     "condition": "kasut.",
     "category": "Sülearvutid kasut.",
@@ -2703,6 +2703,9 @@ export const autoProducts: any[] = [
       "Sülearvutid kasut.",
       "Laptop 14\""
     ],
+    "categoryOrder": 2,
+    "categoryHighlight": true,
+    "categoryColor": "#AF7644",
     "tags": "Latitude",
     "color": "",
     "specs": {
@@ -2710,7 +2713,7 @@ export const autoProducts: any[] = [
       "RAM": "4GB",
       "Disk": "500GB"
     },
-    "shortDescription": "Latitude E6430 14\" i5",
+    "shortDescription": "Latitude E6430 14\" matt i5-2520M, 8GB, 500GB, DVDRW, HDMI, ID kaardi lugeja",
     "description": "Latitude E6420 14\" i5-2520M DDR3-4GB 500GB WIN10P DVDRW ID Card Screen WXGA 1366x768 matte",
     "images": [
       "/images/dell-E6420_w10.webp",
@@ -2718,10 +2721,7 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/dell-E6420_w10.webp",
     "imageUrl": "/images/dell-E6420_w10.webp",
-    "rawImages": [],
-    "categoryOrder": "2",
-    "categoryHighlight": "true",
-    "categoryColor": "#AF7644"
+    "rawImages": []
   },
   {
     "id": "340005",

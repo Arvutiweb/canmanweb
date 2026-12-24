@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+import zipfile
 
 import pandas as pd
 from odf.opendocument import load
@@ -51,6 +52,25 @@ def discover_recent_ods_files(scan_dir, hours):
             continue
     recent.sort(key=lambda p: p.stat().st_mtime)
     return recent
+
+
+def is_valid_ods(path):
+    """Return True if `path` is a readable ODF spreadsheet archive.
+
+    An ODS file is a ZIP container that must contain META-INF/manifest.xml.
+    Truncated/half-written downloads (e.g. interrupted by "out of memory")
+    or files with a wrong extension fail this check so callers can skip
+    them gracefully instead of crashing with a KeyError.
+    """
+    try:
+        if not path.is_file():
+            return False
+        if not zipfile.is_zipfile(str(path)):
+            return False
+        with zipfile.ZipFile(str(path)) as zf:
+            return "META-INF/manifest.xml" in zf.namelist()
+    except (OSError, zipfile.BadZipFile, RuntimeError):
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -161,7 +181,18 @@ def fix_ods_images_column(ods_path):
     - Ensure every filename ends with .webp
     - Rejoin with ", " separator (comma + space)
     """
-    document = load(str(ods_path))
+    if not is_valid_ods(ods_path):
+        print(
+            f"  {ods_path.name}: ei ole kehtiv ODS fail (puudub META-INF/manifest.xml), jätame vahele"
+        )
+        return
+
+    try:
+        document = load(str(ods_path))
+    except (zipfile.BadZipFile, KeyError, OSError) as error:
+        print(f"  {ods_path.name}: ODS laadimine ebaõnnestus ({error}), jätame vahele")
+        return
+
     tables = document.spreadsheet.getElementsByType(Table)
     if not tables:
         print(f"  {ods_path.name}: töölehte ei leitud, jätame vahele")

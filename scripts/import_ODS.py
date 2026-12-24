@@ -572,7 +572,11 @@ def main():
     spreadsheets = []
     image_rows_found = False
     for ods in ods_files:
-        df = pd.read_excel(ods, engine='odf', dtype=str).fillna("")
+        try:
+            df = pd.read_excel(ods, engine='odf', dtype=str).fillna("")
+        except Exception as error:
+            print(f"HOIATUS: ei saanud lugeda {ods.name} ({error}), jätame vahele")
+            continue
         cols = {c.lower(): c for c in df.columns}
         c_id = cols.get("id")
         c_ido = cols.get("ido")

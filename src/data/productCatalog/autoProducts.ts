@@ -4281,7 +4281,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Kleebis RU punane Minipicto",
     "description": "",
     "images": [
       "/images/Minipicto_RU_puna-valge.webp"
@@ -4322,7 +4322,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto mini EE numbritega puna-valge",
     "description": "",
     "images": [
       "/images/Minipicto_mini_EE_numbritega_puna-valge.webp"
@@ -4363,7 +4363,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto mini EE numbritega must-valge",
     "description": "",
     "images": [
       "/images/Minipicto_mini_EE_numbritega_must-valge.webp"
@@ -4404,7 +4404,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto EE numbritega valge-must",
     "description": "",
     "images": [
       "/images/Minipicto_EE_numbritega_valge-must.webp"
@@ -4445,7 +4445,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto Nordic Island valge-must",
     "description": "",
     "images": [
       "/images/Minipicto_Nordic_Island_valge-must.webp"
@@ -4486,7 +4486,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto EE numbritega must-valge",
     "description": "",
     "images": [
       "/images/Minipicto_EE_numbritega_must-valge.webp"
@@ -4527,7 +4527,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto EE numbritega lilla-valge",
     "description": "",
     "images": [
       "/images/Minipicto_EE_numbritega_lilla-valge.webp"
@@ -4568,7 +4568,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Minipicto EE numbritega hall matt",
     "description": "",
     "images": [
       "/images/Minipicto_EE_numbritega_hall_matt.webp"
@@ -4609,7 +4609,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Mini RU tähed puna-valge riba",
     "description": "",
     "images": [
       "/images/Mini_RU_tähed_puna-valge_riba.webp"
@@ -4650,7 +4650,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Mini RU EE tähed puna-must valge-must",
     "description": "",
     "images": [
       "/images/Mini_RU_EE_tähed_puna-must_valge-must.webp"
@@ -4691,7 +4691,7 @@ export const autoProducts: any[] = [
     "tags": "",
     "color": "",
     "specs": {},
-    "shortDescription": "",
+    "shortDescription": "Klaviatuuri vedeliku kaitsekile",
     "description": "",
     "images": [
       "/images/Klaviatuuri_vedeliku_kaitse_kile.webp"

@@ -3946,10 +3946,10 @@ export const autoProducts: any[] = [
     "shortDescription": "KB_Lenovo_PPQ-SK-8821B_Nordic",
     "description": "",
     "images": [
-      "/images/placeholder.webp"
+      "/images/KB_Lenovo_PPQ-SK-8821B_Nordic.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/KB_Lenovo_PPQ-SK-8821B_Nordic.webp",
+    "imageUrl": "/images/KB_Lenovo_PPQ-SK-8821B_Nordic.webp",
     "rawImages": []
   },
   {
@@ -5417,11 +5417,11 @@ export const autoProducts: any[] = [
     "shortDescription": "Monitor ViewSonic VG2433Smh, 24-tollise Full HD 1920 × 1080 eraldusvõimega monitoriga, millel on tavaliselt HDMI-, DVI- ja VGA-sisendid ning sisseehitatud kõlarid",
     "description": "",
     "images": [
-      "/images/placeholder.webp",
+      "/images/Monitor_ViewSonic_VG2433Smh.webp",
       "/images/Monitor_ViewSonic_VG2433Smh_ports.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Monitor_ViewSonic_VG2433Smh.webp",
+    "imageUrl": "/images/Monitor_ViewSonic_VG2433Smh.webp",
     "rawImages": []
   },
   {

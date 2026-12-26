@@ -147,12 +147,12 @@ def set_cell_text(cell, value):
 def convert_images():
     """Convert images from incoming/ to public/images/ via convert-to-webp.py."""
     converter = SCRIPTS / "convert-to-webp.py"
-    print(f"Käivitame piltide teisenduse: {converter.name}")
+    print(f"Käivitame piltide teisenduse: {converter.name}", flush=True)
     result = subprocess.run([sys.executable, str(converter)], cwd=ROOT, check=False)
     if result.returncode == 0:
-        print("Piltide teisendamine valmis.")
+        print("Piltide teisendamine valmis.", flush=True)
     else:
-        print(f"Piltide teisendamine lõpetas koodiga {result.returncode}.")
+        print(f"Piltide teisendamine lõpetas koodiga {result.returncode}.", flush=True)
     return result.returncode
 
 
@@ -242,18 +242,24 @@ def fix_ods_images_column(ods_path):
         if new_value != raw:
             set_cell_text(cell, new_value)
             changed += 1
-            print(f"  {ods_path.name}: rida {row_index + 1} pildid normalizeeritud: {new_value}")
+            print(f"  {ods_path.name}: rida {row_index + 1} pildid normalizeeritud: {new_value}", flush=True)
 
     if changed:
         try:
             document.save(str(ods_path))
-            print(f"  {ods_path.name}: salvestatud, {changed} rida uuendatud")
+            print(f"  {ods_path.name}: salvestatud, {changed} rida uuendatud", flush=True)
         except PermissionError as error:
-            raise PermissionError(
-                f"Cannot update {ods_path}; close the spreadsheet in Excel/LibreOffice and retry."
-            ) from error
+            print(
+                f"  {ods_path.name}: HAALETEVE – fail on avatud Excelis/LibreOfficis, jätame vahele: {error}",
+                flush=True,
+            )
+        except Exception as error:
+            print(
+                f"  {ods_path.name}: HAALETEVE – salvestamine ebaõnnestus, jätame vahele: {error}",
+                flush=True,
+            )
     else:
-        print(f"  {ods_path.name}: muudatusi ei tarvitud")
+        print(f"  {ods_path.name}: muudatusi ei tarvitud", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -311,19 +317,20 @@ def main():
     convert_images()
 
     # Step 2: Normalize ODS Images columns
-    print("\n" + "=" * 60)
-    print("Samm 2/3: ODS 'Images' veergu normalizeerimine (', ' ja .webp)")
-    print("=" * 60)
+    print("\n" + "=" * 60, flush=True)
+    print("Samm 2/3: ODS 'Images' veergu normalizeerimine (', ' ja .webp)", flush=True)
+    print("=" * 60, flush=True)
     for ods in ods_files:
+        print(f"  -> Töötlen faili: {ods.name}", flush=True)
         fix_ods_images_column(ods)
 
     # Step 3: Import ODS data
-    print("\n" + "=" * 60)
-    print("Samm 3/3: ODS andmete importimine")
-    print("=" * 60)
+    print("\n" + "=" * 60, flush=True)
+    print("Samm 3/3: ODS andmete importimine", flush=True)
+    print("=" * 60, flush=True)
     import_ods_data(ods_files)
 
-    print("\nKogu importi voog valmis.")
+    print("\nKogu importi voog valmis.", flush=True)
 
 
 if __name__ == "__main__":

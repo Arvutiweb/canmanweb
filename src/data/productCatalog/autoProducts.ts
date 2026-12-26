@@ -1,5 +1,5 @@
 // AUTO-GENERATED - ära muuda käsitsi! Genereeritud 2026-09-14T20:02:56.700Z
-// 17 failist, 133 toodet
+// 17 failist, 136 toodet
 export const autoProducts: any[] = [
   {
     "id": "565043",
@@ -5507,6 +5507,129 @@ export const autoProducts: any[] = [
     ],
     "image": "/images/KB_DELL_KB212-B_US_slim_USB_black.webp",
     "imageUrl": "/images/KB_DELL_KB212-B_US_slim_USB_black.webp",
+    "rawImages": []
+  },
+  {
+    "id": "459103",
+    "sku": "459103",
+    "title": "Kaabel   Dual-Link DVI HP 3,5m",
+    "name": "Kaabel   Dual-Link DVI HP 3,5m",
+    "slug": "kaabel-dual-link-dvi-hp-3-5m-459103",
+    "brand": "",
+    "price": 16.0,
+    "regularPrice": 16.0,
+    "salePrice": 12.0,
+    "finalPrice": 12.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Kaabel",
+    "categories": "Kaabel > DVI",
+    "categorySlug": "kaabel/dvi",
+    "categoryL1": "Kaabel",
+    "topCategory": "Kaabel",
+    "categoryL2": "DVI",
+    "subCategory": "DVI",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Kaabel",
+      "DVI"
+    ],
+    "categoryOrder": 12,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Kaabel   Dual-Link DVI HP 3,5m",
+    "description": "",
+    "images": [
+      "/images/placeholder.webp"
+    ],
+    "image": "/images/placeholder.webp",
+    "imageUrl": "/images/placeholder.webp",
+    "rawImages": []
+  },
+  {
+    "id": "458053",
+    "sku": "458053",
+    "title": "Kaabel USB-B 3.0 USB to USB HUB 1m",
+    "name": "Kaabel USB-B 3.0 USB to USB HUB 1m",
+    "slug": "kaabel-usb-b-3-0-usb-to-usb-hub-1m-458053",
+    "brand": "",
+    "price": 4.0,
+    "regularPrice": 4.0,
+    "salePrice": null,
+    "finalPrice": 4.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Kaabel",
+    "categories": "Kaabel > USB 3,0",
+    "categorySlug": "kaabel/usb-3-0",
+    "categoryL1": "Kaabel",
+    "topCategory": "Kaabel",
+    "categoryL2": "USB 3,0",
+    "subCategory": "USB 3,0",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Kaabel",
+      "USB 3,0"
+    ],
+    "categoryOrder": 12,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Kaabel USB-B 3.0 USB to USB HUB 1m",
+    "description": "",
+    "images": [
+      "/images/placeholder.webp"
+    ],
+    "image": "/images/placeholder.webp",
+    "imageUrl": "/images/placeholder.webp",
+    "rawImages": []
+  },
+  {
+    "id": "459104",
+    "sku": "459104",
+    "title": "Kaabel HDMI HP 1m",
+    "name": "Kaabel HDMI HP 1m",
+    "slug": "kaabel-hdmi-hp-1m-459104",
+    "brand": "",
+    "price": 6.0,
+    "regularPrice": 6.0,
+    "salePrice": null,
+    "finalPrice": 6.0,
+    "stock": 1,
+    "condition": "uus",
+    "category": "Kaabel",
+    "categories": "Kaabel > HDMI",
+    "categorySlug": "kaabel/hdmi",
+    "categoryL1": "Kaabel",
+    "topCategory": "Kaabel",
+    "categoryL2": "HDMI",
+    "subCategory": "HDMI",
+    "categoryL3": "",
+    "categoryL4": "",
+    "categoryPath": [
+      "Kaabel",
+      "HDMI"
+    ],
+    "categoryOrder": 12,
+    "categoryHighlight": false,
+    "categoryColor": "",
+    "tags": "HP",
+    "color": "",
+    "specs": {},
+    "shortDescription": "Kaabel HDMI HP 1m",
+    "description": "",
+    "images": [
+      "/images/HDMI_cabel_HP_1m.webp"
+    ],
+    "image": "/images/HDMI_cabel_HP_1m.webp",
+    "imageUrl": "/images/HDMI_cabel_HP_1m.webp",
     "rawImages": []
   }
 ];

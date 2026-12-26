@@ -458,7 +458,8 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column, sku_column_in
     tables = document.spreadsheet.getElementsByType(Table)
     if not tables:
         raise ValueError(f"Töölehte ei leitud: {ods}")
-    rows = tables[0].getElementsByType(TableRow)
+    rows = list(tables[0].getElementsByType(TableRow))
+    total_rows = len(rows)
 
     sku_to_row = build_sku_to_row_map(rows, sku_column_index)
 
@@ -470,6 +471,16 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column, sku_column_in
             skipped += 1
             continue
         table_row_idx = sku_to_row[sku]
+
+        # Kaitse: kirjutame ainult olemasolu reale, kosnever uuele reale
+        if table_row_idx < 0 or table_row_idx >= total_rows:
+            print(
+                f"HOIATUS: SKU {sku} ridadeks {table_row_idx + 1} on väljaspool "
+                f"tabeli vahemikku (1..{total_rows}), jätame vahele."
+            )
+            skipped += 1
+            continue
+
         row = rows[table_row_idx]
         id_cell = get_cell_at(row, id_column, table_row_idx + 1)
         ido_cell = get_cell_at(row, ido_column, table_row_idx + 1)
@@ -480,6 +491,9 @@ def move_processed_ids(ods, processed_rows, id_column, ido_column, sku_column_in
         set_cell_text(ido_cell, ",".join(actions))
         set_cell_text(id_cell, "")
         moved += 1
+        print(
+            f"  {ods.name}: rida {table_row_idx + 1} SKU {sku} — id='{action}' liigutatud idod, id tühjendatud"
+        )
 
     try:
         document.save(str(ods))
@@ -505,6 +519,9 @@ def fix_failed_ids(ods, failed_rows, id_column, sku_column_index):
     tables = document.spreadsheet.getElementsByType(Table)
     if not tables:
         raise ValueError(f"Töölehte ei leitud: {ods}")
+    rows = list(tables[0].getElementsByType(TableRow))
+    total_rows = len(rows)
+
     sku_to_row = build_sku_to_row_map(rows, sku_column_index)
 
     fixed = 0
@@ -515,6 +532,16 @@ def fix_failed_ids(ods, failed_rows, id_column, sku_column_index):
             skipped += 1
             continue
         table_row_idx = sku_to_row[sku]
+
+        # Kaitse: kirjutame ainult olemasolu reale, kosnever uuele reale
+        if table_row_idx < 0 or table_row_idx >= total_rows:
+            print(
+                f"HOIATUS: SKU {sku} ridadeks {table_row_idx + 1} on väljaspool "
+                f"tabeli vahemikku (1..{total_rows}), jätame vahele."
+            )
+            skipped += 1
+            continue
+
         row = rows[table_row_idx]
         id_cell = get_cell_at(row, id_column, table_row_idx + 1)
         current_id = extractText(id_cell).strip().lower()

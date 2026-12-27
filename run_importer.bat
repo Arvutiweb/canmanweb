@@ -57,8 +57,18 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+:: Automaatne push, et muudatused saaksid kohe canman.eu-le
+git push
+if %errorlevel% neq 0 (
+    echo.
+    echo HOIATUS: Commit tehtud, kuid push ebaonnestus.
+    echo  Pushi saab teha hiljem käsitsi: git push
+    pause
+    exit /b 1
+)
+
 echo.
 echo ============================================
-echo  VALMIS - import ja commit tehtud.
+echo  VALMIS - import, commit ja push tehtud.
 echo ============================================
 pause

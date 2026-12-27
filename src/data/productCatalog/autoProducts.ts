@@ -5544,6 +5544,7 @@ export const autoProducts: any[] = [
     "shortDescription": "Kaabel   Dual-Link DVI HP 3,5m",
     "description": "",
     "images": [
+      "/images/placeholder.webp",
       "/images/placeholder.webp"
     ],
     "image": "/images/placeholder.webp",
@@ -5585,10 +5586,10 @@ export const autoProducts: any[] = [
     "shortDescription": "Kaabel USB-B 3.0 USB to USB HUB 1m",
     "description": "",
     "images": [
-      "/images/placeholder.webp"
+      "/images/Kaabel_USB-B_3.0_USB_to_USB_HUB_1m_.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Kaabel_USB-B_3.0_USB_to_USB_HUB_1m_.webp",
+    "imageUrl": "/images/Kaabel_USB-B_3.0_USB_to_USB_HUB_1m_.webp",
     "rawImages": []
   },
   {

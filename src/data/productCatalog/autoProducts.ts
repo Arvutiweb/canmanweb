@@ -5544,11 +5544,10 @@ export const autoProducts: any[] = [
     "shortDescription": "Kaabel   Dual-Link DVI HP 3,5m",
     "description": "",
     "images": [
-      "/images/placeholder.webp",
-      "/images/placeholder.webp"
+      "/images/Kaabel_Dual-Link_DVI_HP_3m.webp"
     ],
-    "image": "/images/placeholder.webp",
-    "imageUrl": "/images/placeholder.webp",
+    "image": "/images/Kaabel_Dual-Link_DVI_HP_3m.webp",
+    "imageUrl": "/images/Kaabel_Dual-Link_DVI_HP_3m.webp",
     "rawImages": []
   },
   {

@@ -325,6 +325,108 @@ export const BLOG_POSTS: BlogPost[] = [
       canonical: 'https://canman.eu/blog/intel-core-ultra-vs-core-i',
     },
   },
+  {
+    id: '11',
+    slug: 'windows-fast-startup-ssd',
+    category: 'nipid',
+    categoryEt: 'Nipid',
+    categoryEn: 'Tips',
+    title: {
+      et: 'Windows Fast Startup: miks see ei sobi SSD-ketkidele ja kuidas see lülitada välja',
+      en: 'Windows Fast Startup: Why It Is Not Suitable for SSD Drives and How to Turn It Off',
+    },
+    excerpt: {
+      et: 'Microsofti soovitatud Kiire käitus (Fast Startup) võib olla kahjakul SSD-ketkidele ja vabale kettaruumile. Selgitame, miks see tuleb lülitada välja ja kuidas see õigesti teha.',
+      en: "Microsoft's recommended Fast Startup can be harmful to SSD drives and free disk space. We explain why it should be turned off and how to do it correctly.",
+    },
+    content: {
+      et: `<h2>Mis on Windows Fast Startup?</h2>
+<p>Fast Startup (estnisest sageli „kiire käitus“ või „kiire algus“) on Windows 10 ja Windows 11 sisseehitatud funktsioon, mis on mõeldud arvuti käivitamise kiirendamiseks. Tekniliselt on see „hibridkäivitamine“: sammutamisel salvestab Windows süsteemi oleku ja käivitatud teenuste oleku kettale faili <code>hiberfil.sys</code>, samamoodi nagu hibernaadil. Käivitamisel laadib süsteem oleku tagasi, mistõttu arvuti käima saab sekundites. <a href="/" className="text-[#d99b26] font-bold">Tagasi Canman avalehele</a>.</p>
+<h2>Miks Microsoft seda soovitab?</h2>
+<p>Fast Startup on Windowsis vaikimisi sisse lülitatud ja Microsoft esitleb seda soovitatuna valikuna. Ideel on kiire käivitusaeg. See on mõistlik vanadele arvutitele, kus on tavaline kõvaketas (HDD), kuid SSD-ketkiga arvutitel see ei anna olulist eelise.</p>
+<h2>Miks Fast Startup ei ole kasulik SSD-le?</h2>
+<ul>
+<li><strong>SSD käivub juba kiiresti.</strong> Kiire käituse annab suurimad eelised HDD-ketkide puhul, kus käivitusaega saab vähendada minutitest sekunditesse. SSD-põhisel arvutitel erinevus on nii väike, et seda enamasti ei märgi.</li>
+<li><strong>hiberfil.sys võtab kettaruumi.</strong> Kiire käituse jaoks loodud hibernaatifail võib võtta endale mitmeid gigabaiti kettaruumi. Väikese SSD-ketka puhul see on tarbitu ruum, mida peaks kasutama oma failidele.</li>
+<li><strong>Taritu kirjutuste koorma SSD-le.</strong> Igal sammutamisel kirjutab Windows süsteemi oleku SSD-le. See lisab taritu kirjutuste koormat SSD-le.</li>
+</ul>
+<h2>Muud Fast Startup puudused</h2>
+<ul>
+<li><strong>Dual-boot (Windows + Linux).</strong> Kiire käituse korral lukustab Windows kettasegamendi, mistõttu Linux ei saa Windowsi osakonnale juurde pääseda.</li>
+<li><strong>Windows uuendused.</strong> Fast Startup võib põhjustada probleeme Windows uuenduste installimisel ja käivitamisel.</li>
+<li><strong>Täielik taaskäivitamine on erinev.</strong> Arvuti taaskäivitamisel toimub alati täielik käivitamine, aga tavaline sammutamine ei ole selline.</li>
+</ul>
+<h2>Kuidas lülitada Fast Startup välja?</h2>
+<p>Kiire käituse lülitamiseks on kaks kasutatamatut viisi.</p>
+<h3>Valik 1: Juhtmiskatlas (soovitatav)</h3>
+<ol>
+<li>Ava <strong>Juhtmiskataloog</strong> → <strong>Voimavõimalused</strong>.</li>
+<li>Klõpsa vasakul menüül <strong>„Valige, mida võimunupud teevad“</strong>.</li>
+<li>Klõpsa <strong>„Muuda seadeid, mis on praegu saadaval“</strong> (võib vajada administraatori õigusi).</li>
+<li>Eemalda märkrubriki <strong>„Lülita sisse kiire käitus (soovitatud)“</strong>.</li>
+<li>Klõpsa <strong>„Salvesta muudatused“</strong>.</li>
+</ol>
+<h3>Valik 2: Käsurea (kiirem)</h3>
+<ol>
+<li>Ava <strong>Käsurea</strong> (Command Prompt) administraatorina.</li>
+<li>Sisesta käsk ja vajuta Enter:</li>
+</ol>
+<pre><code>powercfg -h off</code></pre>
+<p>Käsk lülitab kokku hibernaadi ja kiire käituse välja ja kustutab faili <code>hiberfil.sys</code>, vabastades kettaruumi.</p>
+<h2>Kokkuvõte</h2>
+<p>Fast Startup on mõistlik vanade arvutitel, kus on tavaline kõvaketas. Kui arvutis on SSD, on kiire käitus enamasti vajaduseta: see ei kiirenda käivitamist mõtteliselt, aga võtab ruumi ja lisab taritu kirjutuste koormat SSD-le. Soovitame seda lülitada välja, eriti väikese SSD-ketka arvutitel ja kui kasutate dual-booti.</p>
+<p>Soovite abi Windowsi seadistamisega või arvuti toimustamisega? <a href="/kontakt" className="text-[#d99b26] font-bold">Kontaktige Canman IT-teenustega</a>.</p>
+<p>Vajate SSD-ketka uuendamiseks? <a href="/pood" className="text-[#d99b26] font-bold">Vaata Canman poodi</a>.</p>`,
+      en: `<h2>What Is Windows Fast Startup?</h2>
+<p>Fast Startup is a built-in feature of Windows 10 and Windows 11, designed to speed up computer boot time. Technically it is a “hybrid boot”: when shutting down, Windows saves the system state and the state of running services to the disk file <code>hiberfil.sys</code>, similar to hibernation. On boot, the system loads the state back, so the computer is up in seconds.</p>
+<h2>Why Microsoft Recommends It</h2>
+<p>Fast Startup is enabled by default in Windows and Microsoft presents it as a recommended option. The idea is a faster boot time. This makes sense for older computers with a regular hard drive (HDD), but for computers with an SSD it no longer provides a meaningful advantage.</p>
+<h2>Why Fast Startup Is Not Useful for SSDs</h2>
+<ul>
+<li><strong>An SSD already boots quickly.</strong> Fast Startup gives the biggest benefits with HDDs, where boot time can be reduced from minutes to seconds. On an SSD-based computer the difference is so small that it is usually not noticeable.</li>
+<li><strong>hiberfil.sys takes up disk space.</strong> The hibernation file created for Fast Startup can occupy several gigabytes of disk space. On a small SSD this is wasted space that should be used for your files.</li>
+<li><strong>Unnecessary write load on the SSD.</strong> On every shutdown, Windows writes the system state to the SSD. This adds unnecessary write load to the SSD.</li>
+</ul>
+<h2>Other Fast Startup Downsides</h2>
+<ul>
+<li><strong>Dual-boot (Windows + Linux).</strong> With Fast Startup on, Windows locks the disk partition, so Linux cannot access the Windows partition.</li>
+<li><strong>Windows updates.</strong> Fast Startup can cause problems when installing and booting Windows updates.</li>
+<li><strong>A full restart is different.</strong> Restarting the computer always performs a full boot, but a normal shutdown is not one – this can create unexpected results.</li>
+</ul>
+<h2>How to Turn Off Fast Startup?</h2>
+<p>There are two common ways to turn off Fast Startup.</p>
+<h3>Option 1: Control Panel (recommended)</h3>
+<ol>
+<li>Open <strong>Control Panel</strong> → <strong>Power Options</strong>.</li>
+<li>Click <strong>“Choose what the power buttons do”</strong> in the left menu.</li>
+<li>Click <strong>“Change settings that are currently unavailable”</strong> (may require administrator rights).</li>
+<li>Uncheck <strong>“Turn on fast startup (recommended)”</strong>.</li>
+<li>Click <strong>“Save changes”</strong>.</li>
+</ol>
+<h3>Option 2: Command Prompt (faster)</h3>
+<ol>
+<li>Open <strong>Command Prompt</strong> as administrator.</li>
+<li>Enter the command and press Enter:</li>
+</ol>
+<pre><code>powercfg -h off</code></pre>
+<p>The command turns off both hibernation and Fast Startup and deletes the <code>hiberfil.sys</code> file, freeing up disk space.</p>
+<h2>Conclusion</h2>
+<p>Fast Startup makes sense on older computers with a regular hard drive. If the computer has an SSD, Fast Startup is usually unnecessary: it does not meaningfully speed up booting, but takes up space and adds unnecessary write load to the SSD. We recommend turning it off, especially on computers with a small SSD and if you use dual-boot.</p>
+<p>Need help configuring Windows or optimizing your computer? <a href="/kontakt" className="text-[#d99b26] font-bold">Contact Canman IT Services</a>.</p>
+<p>Need to upgrade to an SSD? <a href="/pood" className="text-[#d99b26] font-bold">View Canman store</a>.</p>`,
+    },
+    date: '2027-01-01',
+    readTime: '5 min',
+    author: 'Canman Tiim',
+    image: '/images/blog/windows-fast-startup.jpg',
+    imageAlt: { et: 'Windows Fast Startup ja SSD ketas', en: 'Windows Fast Startup and SSD drive' },
+    tags: ['Windows', 'SSD', 'Fast Startup', 'kiire käitus', 'nipid'],
+    seo: {
+      title: { et: 'Windows Fast Startup: miks see ei sobi SSD-ketkidele | Canman', en: 'Windows Fast Startup: Why Not for SSD Drives | Canman' },
+      description: { et: 'Microsofti soovitatud Kiire käitus (Fast Startup) võib olla kahjakul SSD-ketkidele. Selgitame, miks see tuleb lülitada välja.', en: "Microsoft's recommended Fast Startup can be harmful to SSD drives. We explain why it should be turned off." },
+      canonical: 'https://canman.eu/blog/windows-fast-startup-ssd',
+    },
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
